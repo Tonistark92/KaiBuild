@@ -1,0 +1,37 @@
+package tech.techouse.kaibuild.core.domain.util
+
+
+import android.util.Log
+import com.google.android.datatransport.BuildConfig
+
+object AppLogger {
+    private const val TAG = "KaiBuild_APP"
+    var isDebuggable = BuildConfig.DEBUG
+
+    fun d(message: String) {
+        if (isDebuggable) {
+            Log.d(TAG, message)
+        }
+    }
+
+    fun i(message: String) {
+        if (isDebuggable) {
+            Log.i(TAG, message)
+        }
+    }
+
+    fun e(
+        message: String,
+        throwable: Throwable? = null,
+    ) {
+        if (isDebuggable) {
+            Log.e(TAG, message, throwable)
+        }
+    }
+
+    fun w(message: String) {
+        if (isDebuggable) {
+            Log.w(TAG, message)
+        }
+    }
+}

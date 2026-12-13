@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Session Expired -->
+    <string name="session_expired_title">Session Expired</string>
+    <string name="session_expired_message">Your session has expired. Please log in again to continue.</string>
+
+    <!-- Account Blocked -->
+    <string name="account_blocked_title">Account Blocked</string>
+    <string name="account_blocked_message">Your account has been blocked. Please contact support for assistance.</string>
+
+    <string name="login">Login</string>
+
+</resources>

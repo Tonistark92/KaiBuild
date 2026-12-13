@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <!-- Session Expired -->
+        <string name="session_expired_title">انتهت صلاحية الجلسة</string>
+        <string name="session_expired_message">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى للمتابعة.</string>
+
+        <!-- Account Blocked -->
+        <string name="account_blocked_title">تم حظر الحساب</string>
+        <string name="account_blocked_message">تم حظر حسابك. يُرجى التواصل مع الدعم للحصول على المساعدة.</string>
+
+
+    <string name="login">تسجيل الدخول</string>
+</resources>
