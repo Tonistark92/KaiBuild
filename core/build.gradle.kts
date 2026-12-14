@@ -1,10 +1,8 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.library)
-//    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
@@ -56,6 +54,8 @@ android {
 
         buildConfigField("String", "REMOTE_URL", configString("REMOTE_URL"))
         buildConfigField("String", "DEBUG_REMOTE_URL", configString("DEBUG_REMOTE_URL"))
+        buildConfigField("String", "KAIBUILD_DATASTORE_NAME","\"kaibuild_datastore\""
+        )
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -116,7 +116,7 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.material.icons)
 
-    // Images & Animations
+    // Images & lottie
     api(libs.coil.compose)
     implementation(libs.lottie.compose)
 
@@ -137,7 +137,6 @@ dependencies {
     // Preferences — DataStore
     api(libs.datastore.preferences.core)
     api(libs.datastore.preferences)
-    implementation(libs.places)
 
     // Retrofit
     implementation(libs.retrofit)

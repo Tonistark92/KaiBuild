@@ -26,3 +26,5 @@ rootProject.name = "KaiBuild"
 include(":app")
 include(":core")
 include(":designsystem")
+include(":navigation")
+include(":features:splash")

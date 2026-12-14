@@ -7,7 +7,7 @@ import androidx.annotation.RequiresExtension
 import androidx.paging.PagingSource
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
-import tech.techouse.kaibuild.core.data.model.base.ApiError
+import tech.techouse.kaibuild.core.data.model.error.ApiError
 import tech.techouse.kaibuild.core.data.model.base.BaseResponse
 import tech.techouse.kaibuild.core.data.model.base.Pagination
 import tech.techouse.kaibuild.core.domain.model.error.AppException

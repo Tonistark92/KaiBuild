@@ -1,12 +1,12 @@
-package com.kaitech.core.presentation.error
+package tech.techouse.kaibuild.core.presentation.error
 
-import com.kaitech.core.domain.error.ApiError
 import androidx.annotation.StringRes
-import com.kaitech.core.R
-import com.kaitech.core.domain.error.AppException
-import com.kaitech.core.domain.error.FieldError
-import tech.techouse.kaibuild.core.presentation.error.ErrorKind
-import tech.techouse.kaibuild.core.presentation.error.ErrorMessageUiPresenter
+import com.kaitech.core.presentation.error.UiText
+import tech.techouse.kaibuild.core.R
+import tech.techouse.kaibuild.core.data.datasource.remote.util.StatusCodes
+import tech.techouse.kaibuild.core.data.model.error.ApiError
+import tech.techouse.kaibuild.core.domain.model.error.AppException
+import tech.techouse.kaibuild.core.domain.model.error.FieldError
 
 fun AppException.fromExceptionToMessage(
     featureOverride: (AppException) -> ErrorMessageUiPresenter? = { null },
@@ -57,6 +57,14 @@ fun AppException.fromExceptionToMessage(
         is AppException.Remote.InvalidResponse ->
             ErrorMessageUiPresenter.of(ErrorKind.Server, R.string.error_server)
         // ApiRejected, Forbidden, NotFound, Conflict, HttpFailure: show what the server said
+        is AppException.Remote.ApiRejected -> when (statusCode) {
+            StatusCodes.UN_AUTHORIZED ->
+                apiError.fromExceptionToMessage(ErrorKind.Unauthorized, R.string.error_unauthorized)
+            StatusCodes.BLOCKED ->
+                ErrorMessageUiPresenter.of(ErrorKind.Blocked, R.string.account_blocked_message)
+            else ->
+                apiError.fromExceptionToMessage(ErrorKind.Rejected, R.string.error_generic)
+        }
         else ->
             apiError.fromExceptionToMessage(ErrorKind.Rejected, R.string.error_generic)
     }

@@ -1,10 +1,6 @@
-package com.kaitech.core.presentation.base
+package tech.techouse.kaibuild.core.presentation.base
 
 import com.kaitech.core.presentation.error.UiText
-import com.kaitech.core.presentation.utils.UIMessage
-import com.kaitech.core.presentation.utils.UIMessageDuration
-import com.kaitech.core.presentation.utils.UIMessageType
-import com.kaitech.core.presentation.utils.navigation.NavigationEvent
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,11 +10,8 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import java.util.concurrent.atomic.AtomicBoolean
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-class UIRepo @Inject constructor() {
+class UIRepo {
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()

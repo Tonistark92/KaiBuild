@@ -1,22 +1,9 @@
-import java.io.FileInputStream
-import java.util.Properties
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.detekt)
 }
-val localProperties = Properties().apply {
-    rootProject.file("local.properties").takeIf { it.canRead() }?.let { file ->
-        FileInputStream(file).use { load(it) }
-    }
-}
-fun signingValue(name: String): String? =
-    (localProperties.getProperty(name) ?: providers.gradleProperty(name).orNull)
-        ?.trim()
-        ?.takeIf { it.isNotEmpty() }
 
 android {
     namespace = "tech.techouse.kaibuild"
@@ -28,7 +15,8 @@ android {
 
     defaultConfig {
         applicationId = "tech.techouse.kaibuild"
-        minSdk = 24
+        minSdk = 26
+        //noinspection OldTargetApi
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -76,7 +64,8 @@ android {
 
 dependencies {
     implementation(project(":core"))
-//    implementation(project(":navigation"))
+    implementation(project(":features:splash"))
+    implementation(project(":navigation"))
     implementation(project(":designsystem"))
     // Compose BOM
     implementation(platform(libs.androidx.compose.bom))
@@ -91,6 +80,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.navigation.runtime.ktx)
     // navigation
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)

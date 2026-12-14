@@ -1,13 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-        <!-- Session Expired -->
-        <string name="session_expired_title">انتهت صلاحية الجلسة</string>
-        <string name="session_expired_message">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى للمتابعة.</string>
+    <!-- Session Expired -->
+    <string name="session_expired_title">انتهت صلاحية الجلسة</string>
+    <string name="session_expired_message">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى للمتابعة.</string>
 
-        <!-- Account Blocked -->
-        <string name="account_blocked_title">تم حظر الحساب</string>
-        <string name="account_blocked_message">تم حظر حسابك. يُرجى التواصل مع الدعم للحصول على المساعدة.</string>
+    <!-- Account Blocked -->
+    <string name="account_blocked_title">تم حظر الحساب</string>
 
 
     <string name="login">تسجيل الدخول</string>
+
+
+    <!-- أخطاء الشبكة -->
+    <string name="error_no_connection">لا يوجد اتصال بالإنترنت. يُرجى التحقق من اتصالك والمحاولة مرة أخرى.</string>
+    <string name="error_timeout">انتهت مهلة الاتصال. يُرجى المحاولة مرة أخرى.</string>
+    <string name="error_untrusted_connection">تعذّر إنشاء اتصال آمن.</string>
+    <string name="error_network_failed">حدث خطأ في الشبكة. يُرجى المحاولة مرة أخرى.</string>
+
+    <!-- أخطاء الخادم وواجهة API -->
+    <string name="error_unauthorized">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى.</string>
+    <string name="account_blocked_message">تم حظر حسابك. يُرجى التواصل مع الدعم للحصول على المساعدة.</string>
+    <string name="error_check_input_general">يُرجى مراجعة البيانات المدخلة والمحاولة مرة أخرى.</string>
+    <string name="error_too_many_requests">لقد تجاوزت عدد الطلبات المسموح به. يُرجى الانتظار قليلًا والمحاولة مرة أخرى.</string>
+    <string name="error_server">حدث خطأ في الخادم. يُرجى المحاولة لاحقًا.</string>
+    <string name="error_generic">حدث خطأ غير متوقع. يُرجى المحاولة مرة أخرى.</string>
+
+    <!-- أخطاء التحقق من الحقول -->
+    <string name="error_field_required">هذا الحقل مطلوب.</string>
+    <string name="error_field_invalid">يُرجى إدخال قيمة صحيحة.</string>
+    <string name="error_field_too_short">القيمة المدخلة أقصر من المطلوب.</string>
+    <string name="error_field_too_long">القيمة المدخلة أطول من المسموح به.</string>
+    <string name="error_field_weak">القيمة المدخلة ضعيفة.</string>
+    <string name="error_field_mismatch">القيم المدخلة غير متطابقة.</string>
+
+    <!-- أخطاء التخزين والجهاز -->
+    <string name="error_storage">حدث خطأ أثناء الوصول إلى البيانات أو تخزينها. يُرجى المحاولة مرة أخرى.</string>
+    <string name="error_device">حدث خطأ متعلق بالجهاز. يُرجى التحقق من إعدادات الجهاز.</string>
+
+    <string name="alert">تنبيه</string>
+    <string name="ok">حسنًا</string>
+
 </resources>

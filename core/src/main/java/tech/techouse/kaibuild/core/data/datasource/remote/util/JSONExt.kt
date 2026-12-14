@@ -4,6 +4,8 @@ package tech.techouse.kaibuild.core.data.datasource.remote.util
 
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
 import org.json.JSONArray
 import org.json.JSONObject
 import java.lang.reflect.Type
@@ -35,3 +37,11 @@ fun JSONArray.jsonArrayToHashMap(): HashMap<String, String> {
     }
     return hashMap
 }
+
+val json = Json { ignoreUnknownKeys = true }
+
+inline fun <reified T : Any> String.fromJson(): T =
+    json.decodeFromString(this)
+
+inline fun <reified T : Any> String.fromJsonArray(): List<T> =
+    json.decodeFromString(serializer<List<T>>(), this)

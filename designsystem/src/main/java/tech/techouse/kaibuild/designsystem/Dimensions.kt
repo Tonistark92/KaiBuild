@@ -4,44 +4,37 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.dp
 
-object SpacingDimensions {
-    /** gap/0 - 0dp */
+object KaiBuildSpacingDimensions {
     val sp0
         @Composable
         @Stable
         get() = 0.dp
 
-    /** Space/sp - 4dp */
     val sp
         @Composable
         @Stable
         get() = 4.dp
 
-    /** Space/sp 1 - 8dp (common gap) */
     val sp1
         @Composable
         @Stable
         get() = 8.dp
 
-    /** Space/sp 2 - 12dp (common gap) */
     val sp2
         @Composable
         @Stable
         get() = 12.dp
 
-    /** px/4 - 16dp (common gap) */
     val sp4
         @Composable
         @Stable
         get() = 16.dp
 
-    /** px/6 - 24dp (from Figma) */
     val sp6
         @Composable
         @Stable
         get() = 24.dp
 
-    /** Gap - 32dp (common gap) */
     val sp7
         @Composable
         @Stable
@@ -53,7 +46,7 @@ object SpacingDimensions {
         get() = 48.dp
 }
 
-object PaddingDimensions {
+object KaiBuildPaddingDimensions {
     /** px/6 - 24dp (button horizontal padding from Figma) */
     val extraHigh
         @Composable

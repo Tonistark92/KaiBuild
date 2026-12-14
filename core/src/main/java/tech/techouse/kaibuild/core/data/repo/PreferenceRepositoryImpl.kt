@@ -3,15 +3,14 @@ package tech.techouse.kaibuild.core.data.repo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
-import tech.techouse.kaibuild.core.data.datasource.local.PreferenceConstants
-import tech.techouse.kaibuild.core.data.datasource.local.PreferenceDataSource
-import tech.techouse.kaibuild.core.domain.repo.local.PreferenceRepository
+import tech.techouse.kaibuild.core.data.datasource.local.preference.PreferenceConstants
+import tech.techouse.kaibuild.core.data.datasource.local.preference.PreferenceDataSource
+import tech.techouse.kaibuild.core.domain.repo.local.IPreferenceRepository
 import java.util.UUID
-import javax.inject.Inject
 
-class PreferenceRepositoryImpl @Inject constructor(
+class PreferenceRepositoryImpl (
     private val preferenceDataSource: PreferenceDataSource
-) : PreferenceRepository {
+) : IPreferenceRepository {
 
     override suspend fun getToken() = flow {
         preferenceDataSource.getValue(PreferenceConstants.TOKEN, "").collect {
@@ -155,6 +154,21 @@ class PreferenceRepositoryImpl @Inject constructor(
         ).collect {
             emit(it as String)
         }
+    }
+
+    override suspend fun getRefreshToken(): Flow<String> = flow {
+        preferenceDataSource
+            .getValue(PreferenceConstants.REFRESH_TOKEN, "")
+            .collect {
+                emit(it as String)
+            }
+    }
+
+    override suspend fun setRefreshToken(refreshToken: String) {
+        preferenceDataSource.setValue(
+            PreferenceConstants.REFRESH_TOKEN,
+            refreshToken
+        )
     }
 
 

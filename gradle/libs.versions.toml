@@ -91,6 +91,7 @@ remoteCreationCompose = "1.0.0-alpha25"
 lint = "1.0.4"
 animation = "1.13.1"
 places = "6.1.0"
+navigationRuntimeKtx = "2.10.2"
 
 
 [libraries]
@@ -273,12 +274,12 @@ lint = { group = "com.android.security.lint", name = "lint", version.ref = "lint
 detekt-compose-rules = { module = "io.nlopez.compose.rules:detekt", version.ref = "composeRules" }
 androidx-animation = { group = "androidx.compose.animation", name = "animation", version.ref = "animation" }
 places = { group = "com.google.android.libraries.places", name = "places", version.ref = "places" }
+androidx-navigation-runtime-ktx = { group = "androidx.navigation", name = "navigation-runtime-ktx", version.ref = "navigationRuntimeKtx" }
 
 [plugins]
 
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

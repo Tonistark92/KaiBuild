@@ -6,8 +6,36 @@
 
     <!-- Account Blocked -->
     <string name="account_blocked_title">Account Blocked</string>
-    <string name="account_blocked_message">Your account has been blocked. Please contact support for assistance.</string>
 
     <string name="login">Login</string>
 
+
+    <!-- Network errors -->
+    <string name="error_no_connection">No internet connection. Please check your connection and try again.</string>
+    <string name="error_timeout">The request timed out. Please try again.</string>
+    <string name="error_untrusted_connection">A secure connection could not be established.</string>
+    <string name="error_network_failed">A network error occurred. Please try again.</string>
+
+    <!-- Remote / API errors -->
+    <string name="error_unauthorized">Your session has expired. Please log in again.</string>
+    <string name="account_blocked_message">Your account has been blocked. Please contact support for assistance.</string>
+    <string name="error_check_input_general">Please check your input and try again.</string>
+    <string name="error_too_many_requests">Too many requests. Please wait a moment and try again.</string>
+    <string name="error_server">A server error occurred. Please try again later.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+
+    <!-- Field validation -->
+    <string name="error_field_required">This field is required.</string>
+    <string name="error_field_invalid">Please enter a valid value.</string>
+    <string name="error_field_too_short">This value is too short.</string>
+    <string name="error_field_too_long">This value is too long.</string>
+    <string name="error_field_weak">This value is too weak.</string>
+    <string name="error_field_mismatch">The values do not match.</string>
+
+    <!-- Storage / device errors -->
+    <string name="error_storage">A storage error occurred. Please try again.</string>
+    <string name="error_device">A device-related error occurred. Please check your device settings.</string>
+
+    <string name="alert">Alert</string>
+    <string name="ok">OK</string>
 </resources>

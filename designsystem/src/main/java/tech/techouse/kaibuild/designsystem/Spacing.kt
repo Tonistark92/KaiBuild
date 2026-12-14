@@ -4,7 +4,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-data class KaiTechAppSpacing(
+data class KaiBuildAppSpacing(
     val extraSmall: Dp,
     val small: Dp,
     val medium: Dp,
@@ -12,13 +12,13 @@ data class KaiTechAppSpacing(
     val extraLarge: Dp,
 )
 
-val KaiTechSpacing =
-    KaiTechAppSpacing(
-        extraSmall = 4.dp,
-        small = 8.dp,
-        medium = 16.dp,
-        large = 24.dp,
-        extraLarge = 32.dp,
-    )
+val KaiBuildSpacing = KaiBuildAppSpacing(
+    extraSmall = 4.dp,
+    small = 8.dp,
+    medium = 16.dp,
+    large = 24.dp,
+    extraLarge = 32.dp,
+)
 
-internal val LocalKaiTechAppSpacing = staticCompositionLocalOf { KaiTechSpacing }
+internal val LocalKaiBuildAppSpacing =
+    staticCompositionLocalOf { KaiBuildSpacing }

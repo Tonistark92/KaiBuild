@@ -11,7 +11,7 @@ sealed class UIMessage {
         val duration: UIMessageDuration = UIMessageDuration.SHORT,
     ) : UIMessage()
 
-    data class ResourcePresentation(
+    data class Resource(
         val messageResId: Int,
         val type: UIMessageType = UIMessageType.NORMAL,
         val duration: UIMessageDuration = UIMessageDuration.SHORT,

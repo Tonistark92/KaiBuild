@@ -1,7 +1,7 @@
 package tech.techouse.kaibuild.core.domain.model.error
 
 
-import tech.techouse.kaibuild.core.data.model.base.ApiError
+import tech.techouse.kaibuild.core.data.model.error.ApiError
 import kotlin.reflect.KClass
 
 sealed class AppException(
@@ -76,6 +76,12 @@ sealed class AppException(
         class SessionExpired(
             cause: Throwable? = null,
         ) : Remote(401, ApiError.EMPTY, cause)
+
+        class Blocked(
+            apiError: ApiError = ApiError.EMPTY,
+            statusCode: Int = 403,
+            cause: Throwable? = null,
+        ) : Remote(statusCode, apiError, cause)
 
         class Forbidden(
             apiError: ApiError = ApiError.EMPTY,

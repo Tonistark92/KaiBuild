@@ -17,84 +17,84 @@ import androidx.compose.ui.graphics.Color
 // Material 3 Color Schemes
 // ------------------------------------------------------------
 
-private val LightColorScheme =
+private val KaiBuildLightColorScheme =
     lightColorScheme(
-        primary = ColorLightTokens.Primary,
-        onPrimary = ColorLightTokens.OnPrimary,
-        primaryContainer = ColorLightTokens.PrimaryContainer,
-        onPrimaryContainer = ColorLightTokens.OnPrimaryContainer,
-        secondary = ColorLightTokens.Secondary,
-        onSecondary = ColorLightTokens.OnSecondary,
-        secondaryContainer = ColorLightTokens.SecondaryContainer,
-        onSecondaryContainer = ColorLightTokens.OnSecondaryContainer,
-        tertiary = ColorLightTokens.Tertiary,
-        onTertiary = ColorLightTokens.OnTertiary,
-        tertiaryContainer = ColorLightTokens.TertiaryContainer,
-        onTertiaryContainer = ColorLightTokens.OnTertiaryContainer,
-        error = ColorLightTokens.Error,
-        onError = ColorLightTokens.OnError,
-        errorContainer = ColorLightTokens.ErrorContainer,
-        onErrorContainer = ColorLightTokens.OnErrorContainer,
-        background = ColorLightTokens.Background,
-        onBackground = ColorLightTokens.OnBackground,
-        surface = ColorLightTokens.Surface,
-        onSurface = ColorLightTokens.OnSurface,
-        surfaceVariant = ColorLightTokens.SurfaceVariant,
-        onSurfaceVariant = ColorLightTokens.OnSurfaceVariant,
-        outline = ColorLightTokens.Outline,
-        outlineVariant = ColorLightTokens.OutlineVariant,
-        scrim = ColorLightTokens.Scrim,
-        inverseSurface = ColorLightTokens.InverseSurface,
-        inverseOnSurface = ColorLightTokens.InverseOnSurface,
-        inversePrimary = ColorLightTokens.InversePrimary,
-        surfaceTint = ColorLightTokens.Primary,
-        surfaceDim = ColorLightTokens.SurfaceDim,
-        surfaceBright = ColorLightTokens.SurfaceBright,
-        surfaceContainerLowest = ColorLightTokens.SurfaceContainerLowest,
-        surfaceContainerLow = ColorLightTokens.SurfaceContainerLow,
-        surfaceContainer = ColorLightTokens.SurfaceContainer,
-        surfaceContainerHigh = ColorLightTokens.SurfaceContainerHigh,
-        surfaceContainerHighest = ColorLightTokens.SurfaceContainerHighest,
+        primary = KaiBuildLightColorTokens.Primary,
+        onPrimary = KaiBuildLightColorTokens.OnPrimary,
+        primaryContainer = KaiBuildLightColorTokens.PrimaryContainer,
+        onPrimaryContainer = KaiBuildLightColorTokens.OnPrimaryContainer,
+        secondary = KaiBuildLightColorTokens.Secondary,
+        onSecondary = KaiBuildLightColorTokens.OnSecondary,
+        secondaryContainer = KaiBuildLightColorTokens.SecondaryContainer,
+        onSecondaryContainer = KaiBuildLightColorTokens.OnSecondaryContainer,
+        tertiary = KaiBuildLightColorTokens.Tertiary,
+        onTertiary = KaiBuildLightColorTokens.OnTertiary,
+        tertiaryContainer = KaiBuildLightColorTokens.TertiaryContainer,
+        onTertiaryContainer = KaiBuildLightColorTokens.OnTertiaryContainer,
+        error = KaiBuildLightColorTokens.Error,
+        onError = KaiBuildLightColorTokens.OnError,
+        errorContainer = KaiBuildLightColorTokens.ErrorContainer,
+        onErrorContainer = KaiBuildLightColorTokens.OnErrorContainer,
+        background = KaiBuildLightColorTokens.Background,
+        onBackground = KaiBuildLightColorTokens.OnBackground,
+        surface = KaiBuildLightColorTokens.Surface,
+        onSurface = KaiBuildLightColorTokens.OnSurface,
+        surfaceVariant = KaiBuildLightColorTokens.SurfaceVariant,
+        onSurfaceVariant = KaiBuildLightColorTokens.OnSurfaceVariant,
+        outline = KaiBuildLightColorTokens.Outline,
+        outlineVariant = KaiBuildLightColorTokens.OutlineVariant,
+        scrim = KaiBuildLightColorTokens.Scrim,
+        inverseSurface = KaiBuildLightColorTokens.InverseSurface,
+        inverseOnSurface = KaiBuildLightColorTokens.InverseOnSurface,
+        inversePrimary = KaiBuildLightColorTokens.InversePrimary,
+        surfaceTint = KaiBuildLightColorTokens.Primary,
+        surfaceDim = KaiBuildLightColorTokens.SurfaceDim,
+        surfaceBright = KaiBuildLightColorTokens.SurfaceBright,
+        surfaceContainerLowest = KaiBuildLightColorTokens.SurfaceContainerLowest,
+        surfaceContainerLow = KaiBuildLightColorTokens.SurfaceContainerLow,
+        surfaceContainer = KaiBuildLightColorTokens.SurfaceContainer,
+        surfaceContainerHigh = KaiBuildLightColorTokens.SurfaceContainerHigh,
+        surfaceContainerHighest = KaiBuildLightColorTokens.SurfaceContainerHighest,
     )
 
-private val DarkColorScheme =
+private val KaiBuildDarkColorScheme =
     darkColorScheme(
-        primary = ColorDarkTokens.Primary,
-        onPrimary = ColorDarkTokens.OnPrimary,
-        primaryContainer = ColorDarkTokens.PrimaryContainer,
-        onPrimaryContainer = ColorDarkTokens.OnPrimaryContainer,
-        secondary = ColorDarkTokens.Secondary,
-        onSecondary = ColorDarkTokens.OnSecondary,
-        secondaryContainer = ColorDarkTokens.SecondaryContainer,
-        onSecondaryContainer = ColorDarkTokens.OnSecondaryContainer,
-        tertiary = ColorDarkTokens.Tertiary,
-        onTertiary = ColorDarkTokens.OnTertiary,
-        tertiaryContainer = ColorDarkTokens.TertiaryContainer,
-        onTertiaryContainer = ColorDarkTokens.OnTertiaryContainer,
-        error = ColorDarkTokens.Error,
-        onError = ColorDarkTokens.OnError,
-        errorContainer = ColorDarkTokens.ErrorContainer,
-        onErrorContainer = ColorDarkTokens.OnErrorContainer,
-        background = ColorDarkTokens.Background,
-        onBackground = ColorDarkTokens.OnBackground,
-        surface = ColorDarkTokens.Surface,
-        onSurface = ColorDarkTokens.OnSurface,
-        surfaceVariant = ColorDarkTokens.SurfaceVariant,
-        onSurfaceVariant = ColorDarkTokens.OnSurfaceVariant,
-        outline = ColorDarkTokens.Outline,
-        outlineVariant = ColorDarkTokens.OutlineVariant,
-        scrim = ColorDarkTokens.Scrim,
-        inverseSurface = ColorDarkTokens.InverseSurface,
-        inverseOnSurface = ColorDarkTokens.InverseOnSurface,
-        inversePrimary = ColorDarkTokens.InversePrimary,
-        surfaceTint = ColorDarkTokens.Primary,
-        surfaceDim = ColorDarkTokens.SurfaceDim,
-        surfaceBright = ColorDarkTokens.SurfaceBright,
-        surfaceContainerLowest = ColorDarkTokens.SurfaceContainerLowest,
-        surfaceContainerLow = ColorDarkTokens.SurfaceContainerLow,
-        surfaceContainer = ColorDarkTokens.SurfaceContainer,
-        surfaceContainerHigh = ColorDarkTokens.SurfaceContainerHigh,
-        surfaceContainerHighest = ColorDarkTokens.SurfaceContainerHighest,
+        primary = KaiBuildDarkColorTokens.Primary,
+        onPrimary = KaiBuildDarkColorTokens.OnPrimary,
+        primaryContainer = KaiBuildDarkColorTokens.PrimaryContainer,
+        onPrimaryContainer = KaiBuildDarkColorTokens.OnPrimaryContainer,
+        secondary = KaiBuildDarkColorTokens.Secondary,
+        onSecondary = KaiBuildDarkColorTokens.OnSecondary,
+        secondaryContainer = KaiBuildDarkColorTokens.SecondaryContainer,
+        onSecondaryContainer = KaiBuildDarkColorTokens.OnSecondaryContainer,
+        tertiary = KaiBuildDarkColorTokens.Tertiary,
+        onTertiary = KaiBuildDarkColorTokens.OnTertiary,
+        tertiaryContainer = KaiBuildDarkColorTokens.TertiaryContainer,
+        onTertiaryContainer = KaiBuildDarkColorTokens.OnTertiaryContainer,
+        error = KaiBuildDarkColorTokens.Error,
+        onError = KaiBuildDarkColorTokens.OnError,
+        errorContainer = KaiBuildDarkColorTokens.ErrorContainer,
+        onErrorContainer = KaiBuildDarkColorTokens.OnErrorContainer,
+        background = KaiBuildDarkColorTokens.Background,
+        onBackground = KaiBuildDarkColorTokens.OnBackground,
+        surface = KaiBuildDarkColorTokens.Surface,
+        onSurface = KaiBuildDarkColorTokens.OnSurface,
+        surfaceVariant = KaiBuildDarkColorTokens.SurfaceVariant,
+        onSurfaceVariant = KaiBuildDarkColorTokens.OnSurfaceVariant,
+        outline = KaiBuildDarkColorTokens.Outline,
+        outlineVariant = KaiBuildDarkColorTokens.OutlineVariant,
+        scrim = KaiBuildDarkColorTokens.Scrim,
+        inverseSurface = KaiBuildDarkColorTokens.InverseSurface,
+        inverseOnSurface = KaiBuildDarkColorTokens.InverseOnSurface,
+        inversePrimary = KaiBuildDarkColorTokens.InversePrimary,
+        surfaceTint = KaiBuildDarkColorTokens.Primary,
+        surfaceDim = KaiBuildDarkColorTokens.SurfaceDim,
+        surfaceBright = KaiBuildDarkColorTokens.SurfaceBright,
+        surfaceContainerLowest = KaiBuildDarkColorTokens.SurfaceContainerLowest,
+        surfaceContainerLow = KaiBuildDarkColorTokens.SurfaceContainerLow,
+        surfaceContainer = KaiBuildDarkColorTokens.SurfaceContainer,
+        surfaceContainerHigh = KaiBuildDarkColorTokens.SurfaceContainerHigh,
+        surfaceContainerHighest = KaiBuildDarkColorTokens.SurfaceContainerHighest,
     )
 
 // ------------------------------------------------------------
@@ -102,7 +102,7 @@ private val DarkColorScheme =
 // Custom semantic colors not covered by Material 3.
 // ------------------------------------------------------------
 
-data class KaiTechExtendedColors(
+data class KaiBuildExtendedColors(
     val primaryHover: Color,
     val primaryActive: Color,
     val cardBackground: Color,
@@ -153,11 +153,11 @@ data class KaiTechExtendedColors(
     val heroGradientStart: Color,
     val heroGradientEnd: Color,
     val chipBorder: Color,
-    val media: ICompoundMediaColors,
+    val media: KaiBuildMediaColors,
 )
 
 @Immutable
-data class ICompoundMediaColors(
+data class KaiBuildMediaColors(
     val onMedia: Color,
     val onMediaMuted: Color,
     val scrim: Color,
@@ -171,68 +171,68 @@ data class ICompoundMediaColors(
 // Light Extended Colors
 // ------------------------------------------------------------
 
-private val LightExtendedColors =
-    KaiTechExtendedColors(
-        primaryHover = ColorLightTokens.PrimaryHover,
-        primaryActive = ColorLightTokens.PrimaryActive,
-        cardBackground = ColorLightTokens.CardBackground,
-        success = ColorLightTokens.Success,
-        onSuccess = ColorLightTokens.OnSuccess,
-        warning = ColorLightTokens.Warning,
-        onWarning = ColorLightTokens.OnWarning,
-        info = ColorLightTokens.Info,
-        onInfo = ColorLightTokens.OnInfo,
-        border = ColorLightTokens.Border,
-        line = ColorLightTokens.Line,
-        textPrimary = ColorLightTokens.TextPrimary,
-        textBold = ColorLightTokens.TextBold,
-        textRegular = ColorLightTokens.TextRegular,
-        textHint = ColorLightTokens.TextHint,
-        textHeading = ColorLightTokens.TextHeading,
-        iconColor = ColorLightTokens.IconColor,
-        iconTint = ColorLightTokens.IconTint,
-        lightGray = ColorLightTokens.LightGray,
-        gray = ColorLightTokens.Gray,
-        grayBackground = ColorLightTokens.GrayBackground,
-        grayBorder = ColorLightTokens.GrayBorder,
-        navyBlue = ColorLightTokens.NavyBlue,
-        supportiveOrange = ColorLightTokens.SupportiveOrange,
-        orangeBackground = ColorLightTokens.OrangeBackground,
-        orangeDark = ColorLightTokens.OrangeDark,
-        orange = ColorLightTokens.Orange,
-        green = ColorLightTokens.Green,
-        greenBackground = ColorLightTokens.greenBackground,
-        completedGreen = ColorLightTokens.CompletedGreen,
-        secondaryGreen = ColorLightTokens.SecondaryGreen,
-        purple = ColorLightTokens.Purple,
-        red = ColorLightTokens.Red,
-        redLight = ColorLightTokens.RedLight,
-        redDark = ColorLightTokens.RedDark,
-        redErrorBackground = ColorLightTokens.RedErrorBackground,
-        current = ColorLightTokens.Current,
-        placeholderColor = ColorLightTokens.PlaceholderColor,
-        textFieldColor = ColorLightTokens.TextFieldColor,
-        textPrimaryGrayColor = ColorLightTokens.TextPrimaryGrayColor,
-        textDescriptionColor = ColorLightTokens.TextDescriptionColor,
-        darkPrimary = ColorLightTokens.DarkPrimary,
-        navyDark = ColorLightTokens.NavyDark,
-        colorPrimaryLightAccent = ColorLightTokens.ColorPrimaryLightAccent,
-        textSecondary = ColorLightTokens.TextSecondary,
-        borderLight = ColorLightTokens.BorderLight,
-        greenText = ColorLightTokens.GreenText,
-        heroGradientStart = ColorLightTokens.HeroGradientStart,
-        heroGradientEnd = ColorLightTokens.HeroGradientEnd,
-        chipBorder = ColorLightTokens.ChipBorder,
+private val KaiBuildLightExtendedColors =
+    KaiBuildExtendedColors(
+        primaryHover = KaiBuildLightColorTokens.PrimaryHover,
+        primaryActive = KaiBuildLightColorTokens.PrimaryActive,
+        cardBackground = KaiBuildLightColorTokens.CardBackground,
+        success = KaiBuildLightColorTokens.Success,
+        onSuccess = KaiBuildLightColorTokens.OnSuccess,
+        warning = KaiBuildLightColorTokens.Warning,
+        onWarning = KaiBuildLightColorTokens.OnWarning,
+        info = KaiBuildLightColorTokens.Info,
+        onInfo = KaiBuildLightColorTokens.OnInfo,
+        border = KaiBuildLightColorTokens.Border,
+        line = KaiBuildLightColorTokens.Line,
+        textPrimary = KaiBuildLightColorTokens.TextPrimary,
+        textBold = KaiBuildLightColorTokens.TextBold,
+        textRegular = KaiBuildLightColorTokens.TextRegular,
+        textHint = KaiBuildLightColorTokens.TextHint,
+        textHeading = KaiBuildLightColorTokens.TextHeading,
+        iconColor = KaiBuildLightColorTokens.IconColor,
+        iconTint = KaiBuildLightColorTokens.IconTint,
+        lightGray = KaiBuildLightColorTokens.LightGray,
+        gray = KaiBuildLightColorTokens.Gray,
+        grayBackground = KaiBuildLightColorTokens.GrayBackground,
+        grayBorder = KaiBuildLightColorTokens.GrayBorder,
+        navyBlue = KaiBuildLightColorTokens.NavyBlue,
+        supportiveOrange = KaiBuildLightColorTokens.SupportiveOrange,
+        orangeBackground = KaiBuildLightColorTokens.OrangeBackground,
+        orangeDark = KaiBuildLightColorTokens.OrangeDark,
+        orange = KaiBuildLightColorTokens.Orange,
+        green = KaiBuildLightColorTokens.Green,
+        greenBackground = KaiBuildLightColorTokens.greenBackground,
+        completedGreen = KaiBuildLightColorTokens.CompletedGreen,
+        secondaryGreen = KaiBuildLightColorTokens.SecondaryGreen,
+        purple = KaiBuildLightColorTokens.Purple,
+        red = KaiBuildLightColorTokens.Red,
+        redLight = KaiBuildLightColorTokens.RedLight,
+        redDark = KaiBuildLightColorTokens.RedDark,
+        redErrorBackground = KaiBuildLightColorTokens.RedErrorBackground,
+        current = KaiBuildLightColorTokens.Current,
+        placeholderColor = KaiBuildLightColorTokens.PlaceholderColor,
+        textFieldColor = KaiBuildLightColorTokens.TextFieldColor,
+        textPrimaryGrayColor = KaiBuildLightColorTokens.TextPrimaryGrayColor,
+        textDescriptionColor = KaiBuildLightColorTokens.TextDescriptionColor,
+        darkPrimary = KaiBuildLightColorTokens.DarkPrimary,
+        navyDark = KaiBuildLightColorTokens.NavyDark,
+        colorPrimaryLightAccent = KaiBuildLightColorTokens.ColorPrimaryLightAccent,
+        textSecondary = KaiBuildLightColorTokens.TextSecondary,
+        borderLight = KaiBuildLightColorTokens.BorderLight,
+        greenText = KaiBuildLightColorTokens.GreenText,
+        heroGradientStart = KaiBuildLightColorTokens.HeroGradientStart,
+        heroGradientEnd = KaiBuildLightColorTokens.HeroGradientEnd,
+        chipBorder = KaiBuildLightColorTokens.ChipBorder,
         media =
-            ICompoundMediaColors(
-                onMedia = ColorLightTokens.OnMedia,
-                onMediaMuted = ColorLightTokens.OnMediaMuted,
-                scrim = ColorLightTokens.MediaScrim,
-                glass = ColorLightTokens.MediaGlass,
-                glassBorder = ColorLightTokens.MediaGlassBorder,
-                glassChip = ColorLightTokens.MediaGlassChip,
-                indicatorInactive = ColorLightTokens.MediaIndicatorInactive,
-                buttonContainer = ColorLightTokens.MediaButtonContainer,
+            KaiBuildMediaColors(
+                onMedia = KaiBuildLightColorTokens.OnMedia,
+                onMediaMuted = KaiBuildLightColorTokens.OnMediaMuted,
+                scrim = KaiBuildLightColorTokens.MediaScrim,
+                glass = KaiBuildLightColorTokens.MediaGlass,
+                glassBorder = KaiBuildLightColorTokens.MediaGlassBorder,
+                glassChip = KaiBuildLightColorTokens.MediaGlassChip,
+                indicatorInactive = KaiBuildLightColorTokens.MediaIndicatorInactive,
+                buttonContainer = KaiBuildLightColorTokens.MediaButtonContainer,
             ),
     )
 
@@ -240,111 +240,113 @@ private val LightExtendedColors =
 // Dark Extended Colors
 // ------------------------------------------------------------
 
-private val DarkExtendedColors =
-    KaiTechExtendedColors(
-        primaryHover = ColorDarkTokens.PrimaryHover,
-        primaryActive = ColorDarkTokens.PrimaryActive,
-        cardBackground = ColorDarkTokens.CardBackground,
-        success = ColorDarkTokens.Success,
-        onSuccess = ColorDarkTokens.OnSuccess,
-        warning = ColorDarkTokens.Warning,
-        onWarning = ColorDarkTokens.OnWarning,
-        info = ColorDarkTokens.Info,
-        onInfo = ColorDarkTokens.OnInfo,
-        border = ColorDarkTokens.Border,
-        line = ColorDarkTokens.Line,
-        textPrimary = ColorDarkTokens.TextPrimary,
-        textBold = ColorDarkTokens.TextBold,
-        textRegular = ColorDarkTokens.TextRegular,
-        textHint = ColorDarkTokens.TextHint,
-        textHeading = ColorDarkTokens.TextHeading,
-        iconColor = ColorDarkTokens.IconColor,
-        iconTint = ColorDarkTokens.IconTint,
-        lightGray = ColorDarkTokens.LightGray,
-        gray = ColorDarkTokens.Gray,
-        grayBackground = ColorDarkTokens.SurfaceVariant,
-        grayBorder = ColorDarkTokens.GrayBorder,
-        navyBlue = ColorDarkTokens.NavyBlue,
-        supportiveOrange = ColorDarkTokens.SupportiveOrange,
-        orangeBackground = ColorDarkTokens.Warning,
-        orangeDark = ColorDarkTokens.Warning,
-        orange = ColorDarkTokens.Orange,
-        green = ColorDarkTokens.Green,
-        greenBackground = ColorDarkTokens.Success,
-        completedGreen = ColorDarkTokens.CompletedGreen,
-        secondaryGreen = ColorDarkTokens.SecondaryGreen,
-        purple = ColorDarkTokens.Purple,
-        red = ColorDarkTokens.Red,
-        redLight = ColorDarkTokens.Error,
-        redDark = ColorDarkTokens.Error,
-        redErrorBackground = ColorDarkTokens.ErrorContainer,
-        current = ColorDarkTokens.Current,
-        placeholderColor = ColorDarkTokens.PlaceholderColor,
-        textFieldColor = ColorDarkTokens.TextFieldColor,
-        textPrimaryGrayColor = ColorDarkTokens.TextPrimaryGrayColor,
-        textDescriptionColor = ColorDarkTokens.TextDescriptionColor,
-        darkPrimary = ColorDarkTokens.DarkPrimary,
-        navyDark = ColorDarkTokens.NavyDark,
-        colorPrimaryLightAccent = ColorDarkTokens.PrimaryContainer,
-        textSecondary = ColorDarkTokens.TextSecondary,
-        borderLight = ColorDarkTokens.Border,
-        greenText = ColorDarkTokens.Success,
-        heroGradientStart = ColorDarkTokens.HeroGradientStart,
-        heroGradientEnd = ColorDarkTokens.HeroGradientEnd,
-        chipBorder = ColorDarkTokens.ChipBorder,
+private val KaiBuildDarkExtendedColors =
+    KaiBuildExtendedColors(
+        primaryHover = KaiBuildDarkColorTokens.PrimaryHover,
+        primaryActive = KaiBuildDarkColorTokens.PrimaryActive,
+        cardBackground = KaiBuildDarkColorTokens.CardBackground,
+        success = KaiBuildDarkColorTokens.Success,
+        onSuccess = KaiBuildDarkColorTokens.OnSuccess,
+        warning = KaiBuildDarkColorTokens.Warning,
+        onWarning = KaiBuildDarkColorTokens.OnWarning,
+        info = KaiBuildDarkColorTokens.Info,
+        onInfo = KaiBuildDarkColorTokens.OnInfo,
+        border = KaiBuildDarkColorTokens.Border,
+        line = KaiBuildDarkColorTokens.Line,
+        textPrimary = KaiBuildDarkColorTokens.TextPrimary,
+        textBold = KaiBuildDarkColorTokens.TextBold,
+        textRegular = KaiBuildDarkColorTokens.TextRegular,
+        textHint = KaiBuildDarkColorTokens.TextHint,
+        textHeading = KaiBuildDarkColorTokens.TextHeading,
+        iconColor = KaiBuildDarkColorTokens.IconColor,
+        iconTint = KaiBuildDarkColorTokens.IconTint,
+        lightGray = KaiBuildDarkColorTokens.LightGray,
+        gray = KaiBuildDarkColorTokens.Gray,
+        grayBackground = KaiBuildDarkColorTokens.SurfaceVariant,
+        grayBorder = KaiBuildDarkColorTokens.GrayBorder,
+        navyBlue = KaiBuildDarkColorTokens.NavyBlue,
+        supportiveOrange = KaiBuildDarkColorTokens.SupportiveOrange,
+        orangeBackground = KaiBuildDarkColorTokens.Warning,
+        orangeDark = KaiBuildDarkColorTokens.Warning,
+        orange = KaiBuildDarkColorTokens.Orange,
+        green = KaiBuildDarkColorTokens.Green,
+        greenBackground = KaiBuildDarkColorTokens.Success,
+        completedGreen = KaiBuildDarkColorTokens.CompletedGreen,
+        secondaryGreen = KaiBuildDarkColorTokens.SecondaryGreen,
+        purple = KaiBuildDarkColorTokens.Purple,
+        red = KaiBuildDarkColorTokens.Red,
+        redLight = KaiBuildDarkColorTokens.Error,
+        redDark = KaiBuildDarkColorTokens.Error,
+        redErrorBackground = KaiBuildDarkColorTokens.ErrorContainer,
+        current = KaiBuildDarkColorTokens.Current,
+        placeholderColor = KaiBuildDarkColorTokens.PlaceholderColor,
+        textFieldColor = KaiBuildDarkColorTokens.TextFieldColor,
+        textPrimaryGrayColor = KaiBuildDarkColorTokens.TextPrimaryGrayColor,
+        textDescriptionColor = KaiBuildDarkColorTokens.TextDescriptionColor,
+        darkPrimary = KaiBuildDarkColorTokens.DarkPrimary,
+        navyDark = KaiBuildDarkColorTokens.NavyDark,
+        colorPrimaryLightAccent = KaiBuildDarkColorTokens.PrimaryContainer,
+        textSecondary = KaiBuildDarkColorTokens.TextSecondary,
+        borderLight = KaiBuildDarkColorTokens.Border,
+        greenText = KaiBuildDarkColorTokens.Success,
+        heroGradientStart = KaiBuildDarkColorTokens.HeroGradientStart,
+        heroGradientEnd = KaiBuildDarkColorTokens.HeroGradientEnd,
+        chipBorder = KaiBuildDarkColorTokens.ChipBorder,
         media =
-            ICompoundMediaColors(
-                onMedia = ColorLightTokens.OnMedia,
-                onMediaMuted = ColorLightTokens.OnMediaMuted,
-                scrim = ColorLightTokens.MediaScrim,
-                glass = ColorLightTokens.MediaGlass,
-                glassBorder = ColorLightTokens.MediaGlassBorder,
-                glassChip = ColorLightTokens.MediaGlassChip,
-                indicatorInactive = ColorLightTokens.MediaIndicatorInactive,
-                buttonContainer = ColorLightTokens.MediaButtonContainer,
+            KaiBuildMediaColors(
+                onMedia = KaiBuildLightColorTokens.OnMedia,
+                onMediaMuted = KaiBuildLightColorTokens.OnMediaMuted,
+                scrim = KaiBuildLightColorTokens.MediaScrim,
+                glass = KaiBuildLightColorTokens.MediaGlass,
+                glassBorder = KaiBuildLightColorTokens.MediaGlassBorder,
+                glassChip = KaiBuildLightColorTokens.MediaGlassChip,
+                indicatorInactive = KaiBuildLightColorTokens.MediaIndicatorInactive,
+                buttonContainer = KaiBuildLightColorTokens.MediaButtonContainer,
             ),
     )
 
-private val LocalKaiTechColors =
-    staticCompositionLocalOf { LightExtendedColors }
+private val LocalKaiBuildColors =
+    staticCompositionLocalOf { KaiBuildLightExtendedColors }
 
 /**
  * Access extended colors from the current theme
  */
-object ICompoundTheme {
-    val colors: KaiTechExtendedColors
+object KaiBuildTheme {
+
+    val colors: KaiBuildExtendedColors
         @Composable
         @ReadOnlyComposable
-        get() = LocalKaiTechColors.current
+        get() = LocalKaiBuildColors.current
 
-    val colorScheme: ColorScheme // new
-        @Composable @ReadOnlyComposable
+    val colorScheme: ColorScheme
+        @Composable
+        @ReadOnlyComposable
         get() = MaterialTheme.colorScheme
 
-    val spacing: KaiTechAppSpacing
+    val spacing: KaiBuildAppSpacing
         @Composable
         @ReadOnlyComposable
-        get() = LocalKaiTechAppSpacing.current
+        get() = LocalKaiBuildAppSpacing.current
+
+    val shapes: KaiBuildAppShapes
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalKaiBuildAppShapes.current
+
+    val radius: KaiBuildAppRadius
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalKaiBuildAppRadius.current
+
+    val icons: KaiBuildAppIcons
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalKaiBuildAppIcons.current
 
     val typography: Typography
         @Composable
         @ReadOnlyComposable
         get() = MaterialTheme.typography
-
-    val shapes: KaiTechAppShapes
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalKaiTechAppShapes.current
-
-    val radius: KaiTechAppRadius
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalKaiTechAppRadius.current
-
-    val icons: KaiTechAppIcons
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalKaiTechAppIcons.current
 }
 
 // ------------------------------------------------------------
@@ -352,34 +354,34 @@ object ICompoundTheme {
 // ------------------------------------------------------------
 
 @Composable
-fun KaiTechTheme(
+fun KaiBuildTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
     val colorScheme =
         if (darkTheme) {
-            DarkColorScheme
+            KaiBuildDarkColorScheme
         } else {
-            LightColorScheme
+            KaiBuildLightColorScheme
         }
 
     val extendedColors =
         if (darkTheme) {
-            DarkExtendedColors
+            KaiBuildDarkExtendedColors
         } else {
-            LightExtendedColors
+            KaiBuildLightExtendedColors
         }
 
     CompositionLocalProvider(
-        LocalKaiTechColors provides extendedColors,
-        LocalKaiTechAppSpacing provides KaiTechSpacing,
-        LocalKaiTechAppShapes provides KaiTechShapes,
-        LocalKaiTechAppRadius provides KaiTechRadius,
-        LocalKaiTechAppIcons provides KaiTechAppIcons,
+        LocalKaiBuildColors provides extendedColors,
+        LocalKaiBuildAppSpacing provides KaiBuildSpacing,
+        LocalKaiBuildAppShapes provides KaiBuildShapes,
+        LocalKaiBuildAppRadius provides KaiBuildRadius,
+        LocalKaiBuildAppIcons provides KaiBuildAppIcons,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = KaiTechTypography,
+            typography = KaiBuildTypography,
             content = content,
         )
     }

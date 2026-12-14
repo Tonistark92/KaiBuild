@@ -18,7 +18,7 @@ import androidx.compose.ui.graphics.Color
 // ex  MaterialTheme.colorScheme.primary == colorPrimary()
 
 
-object ColorLightTokens {
+object KaiBuildLightColorTokens {
     // Primary — Action blue (§1 Brand)
     val Primary = Color(0xFF1F4263)
     val OnPrimary = Color(0xFFFFFFFF)
@@ -157,7 +157,7 @@ object ColorLightTokens {
     val MediaButtonContainer = Color(0xFFFFFFFF)
 }
 
-object ColorDarkTokens {
+object KaiBuildDarkColorTokens {
     // Primary — Action blue (§1 Brand)
     val Primary = Color(0xFF1F4263)
     val OnPrimary = Color(0xFFFFFFFF)

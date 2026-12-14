@@ -2,8 +2,8 @@ package tech.techouse.kaibuild.core.domain.model.error
 
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
-import tech.techouse.kaibuild.core.data.model.base.ApiError
-import tech.techouse.kaibuild.core.data.model.base.ApiErrorsFieldParser
+import tech.techouse.kaibuild.core.data.model.error.ApiError
+import tech.techouse.kaibuild.core.data.model.error.ApiErrorsFieldParser
 import java.io.IOException
 import java.net.ConnectException
 import java.net.SocketTimeoutException

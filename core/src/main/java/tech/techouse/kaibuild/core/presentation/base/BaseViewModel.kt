@@ -3,9 +3,8 @@ package tech.techouse.kaibuild.core.presentation.base
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kaitech.core.presentation.base.UIRepo
 import com.kaitech.core.presentation.error.UiText
-import com.kaitech.core.presentation.error.fromExceptionToMessage
+import tech.techouse.kaibuild.core.presentation.error.fromExceptionToMessage
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
@@ -14,93 +13,31 @@ import kotlinx.coroutines.plus
 import kotlinx.coroutines.runBlocking
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import org.koin.java.KoinJavaComponent.inject
 import tech.techouse.kaibuild.core.R
-import tech.techouse.kaibuild.core.data.datasource.remote.Resource
-import tech.techouse.kaibuild.core.data.model.base.BaseResponse
-import tech.techouse.kaibuild.core.data.model.base.ErrorMessages
+import tech.techouse.kaibuild.core.data.model.base.Resource
 import tech.techouse.kaibuild.core.domain.model.error.AppException
-import tech.techouse.kaibuild.core.domain.repo.local.PreferenceRepository
+import tech.techouse.kaibuild.core.domain.repo.local.IPreferenceRepository
 import tech.techouse.kaibuild.core.presentation.error.ErrorKind
 import tech.techouse.kaibuild.core.presentation.error.ErrorMessageUiPresenter
 import kotlin.text.toIntOrNull
 import kotlin.text.toLongOrNull
 
-open class BaseViewModel : ViewModel(), ExtensionsActions, KoinComponent {
+open class BaseViewModel : ViewModel(), KoinComponent {
 
     protected var job: Job? = null
 
-    private val exceptionHandler = CoroutineExceptionHandler { _, throwable ->
-        onError(throwable)
+    private val exceptionHandler = CoroutineExceptionHandler { _, throwable -> onError(throwable) }
+    protected val viewModelScopeWithHandler = viewModelScope + exceptionHandler
+
+    protected open val uiRepo: UIRepo by inject()                              // open for tests
+    protected open val preferenceRepository: IPreferenceRepository by inject() // open for tests
+
+    protected fun onLoad(showLoading: Boolean) {
+        if (showLoading) uiRepo.showLoading() else uiRepo.hideLoading()
     }
 
-    protected val viewModelScopeWithHandler =
-        viewModelScope + exceptionHandler
-
-    // Made open for tests.
-    protected open val uiRepo: UIRepo by inject()
-    // made it open for tests
-    protected open val preferenceRepository: PreferenceRepository by inject()
-
-    override fun onLoad(showLoading: Boolean) {
-        if (showLoading) uiRepo.showLoading()
-        else uiRepo.hideLoading()
-    }
-
-    override fun onCommonError(exceptionMsgId: Int) {
-        onLoad(false)
-
-        viewModelScope.launch {
-            uiRepo.showMsg(
-                exceptionMsgId,
-                UIMessageType.ERROR
-            )
-        }
-    }
-
-    override fun onShowSuccessToast(msg: String?) {
-        msg?.takeIf { it.isNotEmpty() }?.let {
-            viewModelScope.launch {
-                uiRepo.showMsg(
-                    it,
-                    UIMessageType.SUCCESS
-                )
-            }
-        }
-    }
-
-    override fun onFail(message: String?, errorMessages: ErrorMessages?) {
-        message?.takeIf { it.isNotEmpty() }?.let {
-            viewModelScope.launch {
-                uiRepo.showMsg(
-                    it,
-                    UIMessageType.ERROR
-                )
-            }
-        }
-    }
-
-    override fun authorizationNeedActive(msg: String, data: BaseResponse<*>) {
-        msg.takeIf { it.isNotEmpty() }?.let {
-            viewModelScope.launch {
-                uiRepo.showMsg(
-                    it,
-                    UIMessageType.ERROR
-                )
-            }
-        }
-        //
-        viewModelScope.launch {
-            logout()
-            uiRepo.emitNavigationEvent(NavigationEvent.NavigateToLogin)
-        }
-    }
-
-    override fun authorizationFail(msg: String?) {
-        handleLogoutUnAuthorizedUser(msg)
-    }
-
-    private fun handleLogoutUnAuthorizedUser(msg: String?) {
+    // 401: session-expired dialog once, then logout
+    protected open fun authorizationFail(msg: String?) {
         if (!uiRepo.tryHandleSessionExpiry()) return
         viewModelScope.launch {
             uiRepo.showDialog(
@@ -109,101 +46,69 @@ open class BaseViewModel : ViewModel(), ExtensionsActions, KoinComponent {
                 messageResId = if (msg.isNullOrBlank()) R.string.session_expired_message else null,
                 positiveButtonResId = R.string.login,
                 onPositiveAction = {
-                    viewModelScope.launch {
-                        uiRepo.emitNavigationEvent(NavigationEvent.NavigateToLogin)
-                    }
-                }
+                    viewModelScope.launch { uiRepo.emitNavigationEvent(NavigationEvent.NavigateToLogin) }
+                },
             )
             logout()
         }
     }
 
-    override fun block() {
+    protected open fun block() {
         viewModelScope.launch {
             uiRepo.showDialog(
                 titleResId = R.string.account_blocked_title,
                 messageResId = R.string.account_blocked_message,
                 onPositiveAction = {
-                    viewModelScope.launch {
-                        uiRepo.emitNavigationEvent(NavigationEvent.NavigateToLogin)
-                    }
-                }
+                    viewModelScope.launch { uiRepo.emitNavigationEvent(NavigationEvent.NavigateToLogin) }
+                },
             )
             logout()
         }
     }
 
     protected open fun onError(throwable: Throwable) {
-        onLoad(false)
+        onLoad(false)                                   // a crash must never leave the overlay on
         Log.e("BaseViewModel", "Unhandled exception in viewModelScopeWithHandler", throwable)
     }
 
-//    protected fun saveUser(user: User) {
-//        uiRepo.resetSessionExpiry()
-//        runBlocking {
-//            preferenceRepository.getOrCreateInstallationId()
-//
-//            preferenceRepository.setUserData(user.toJson())
-//            preferenceRepository.setToken(user.token ?: "")
-//            preferenceRepository.setUserId(user.id.toString())
-//        }
-//    }
-
     protected fun setUserIsLoggedIn(isLoggedIn: Boolean) {
-        runBlocking {
-            preferenceRepository.setIsLogin(isLoggedIn)
-        }
+        runBlocking { preferenceRepository.setIsLogin(isLoggedIn) }
     }
 
-    protected suspend fun getUserId(): String {
-        return preferenceRepository.getUserId().first()
-    }
-
-    protected suspend fun getUserToken(): String {
-        return preferenceRepository.getToken().first()
-    }
+    protected suspend fun getUserId(): String = preferenceRepository.getUserId().first()
+    protected suspend fun getUserToken(): String = preferenceRepository.getToken().first()
 
     protected fun cancelJobIfExist() {
-        if (job != null && job?.isActive == true) {
-            job?.cancel()
-        }
+        if (job?.isActive == true) job?.cancel()
     }
 
-    fun observeFcmUpdates(
-        key: String,
-        expectedValue: Any?,
-        onUpdate: () -> Unit
-    ) {
+    fun observeFcmUpdates(key: String, expectedValue: Any?, onUpdate: () -> Unit) {
         viewModelScope.launch {
             uiRepo.fcmUpdate.collect { data ->
                 val fcmValue = data[key]
                 when (expectedValue) {
                     is Int -> if (fcmValue?.toIntOrNull() == expectedValue) onUpdate()
-                    is String -> if (fcmValue == expectedValue) onUpdate()
                     is Long -> if (fcmValue?.toLongOrNull() == expectedValue) onUpdate()
-                    else -> if (fcmValue == expectedValue) onUpdate()
+                    else -> if (fcmValue == expectedValue) onUpdate()   // String and anything else
                 }
             }
         }
     }
 
-    open suspend fun logout() {
-        preferenceRepository.onLogout()
-    }
+    open suspend fun logout() { preferenceRepository.onLogout() }
 
     override fun onCleared() {
         super.onCleared()
-
         onLoad(false)
         cancelJobIfExist()
     }
 
     fun <D> Resource<D>.handle(
         errorMapper: (AppException) -> ErrorMessageUiPresenter = { it.fromExceptionToMessage() },
-        showGlobalMessage: Boolean = true,               // false = no global snackbar
+        showGlobalMessage: Boolean = true,
         handleUnAuthorized: Boolean = true,
         handleBlocked: Boolean = true,
-        showDefaultLoading: Boolean = false,              // true = use the global overlay
+        showDefaultLoading: Boolean = false,
         successMessage: UiText? = null,
         onLoading: (Boolean) -> Unit = {},
         onHandlingErrorMessage: (UiText, UIMessageType) -> Unit = { _, _ -> },

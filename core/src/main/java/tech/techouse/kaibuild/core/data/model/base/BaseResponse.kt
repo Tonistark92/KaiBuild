@@ -4,6 +4,8 @@ package tech.techouse.kaibuild.core.data.model.base
 import android.util.Log
 import com.google.gson.JsonElement
 import com.google.gson.annotations.SerializedName
+import tech.techouse.kaibuild.core.data.datasource.remote.util.StatusCodes
+import tech.techouse.kaibuild.core.data.model.error.ApiErrorsFieldParser
 import tech.techouse.kaibuild.core.domain.model.error.AppException
 
 /**
@@ -53,18 +55,10 @@ fun <T> BaseResponse<T>.requireSuccess(): BaseResponse<T> {
     return when (success) {
         true -> this
 
-        false -> {
-            Log.d("LOL", "requireSuccess: ${apiError}")
-            Log.d("LOL", "requireSuccess message: ${apiError.message}")
-            Log.d("LOL", "requireSuccess fields: ${apiError.fieldErrors}")
-            Log.d("LOL", "requireSuccess general: ${apiError.generalErrors}")
-
-
-            throw AppException.Remote.ApiRejected(
-                apiError = apiError,
-                statusCode = responseStatusCode,
-            )
-
+        false -> throw when (responseStatusCode) {
+            StatusCodes.UN_AUTHORIZED -> AppException.Remote.Unauthorized(apiError)
+            StatusCodes.BLOCKED -> AppException.Remote.Blocked(apiError, responseStatusCode)
+            else -> AppException.Remote.ApiRejected(apiError = apiError, statusCode = responseStatusCode)
         }
 
         null -> throw AppException.Remote.InvalidResponse(

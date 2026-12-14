@@ -4,7 +4,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-data class KaiTechAppRadius(
+
+data class KaiBuildAppRadius(
     val none: Dp,
     val small: Dp,
     val medium: Dp,
@@ -13,14 +14,14 @@ data class KaiTechAppRadius(
     val full: Dp,
 )
 
-val KaiTechRadius =
-    KaiTechAppRadius(
-        none = 0.dp,
-        small = 4.dp,
-        medium = 8.dp,
-        large = 12.dp,
-        extraLarge = 20.dp,
-        full = 999.dp,
-    )
+val KaiBuildRadius = KaiBuildAppRadius(
+    none = 0.dp,
+    small = 4.dp,
+    medium = 8.dp,
+    large = 12.dp,
+    extraLarge = 20.dp,
+    full = 999.dp,
+)
 
-internal val LocalKaiTechAppRadius = staticCompositionLocalOf { KaiTechRadius }
+internal val LocalKaiBuildAppRadius =
+    staticCompositionLocalOf { KaiBuildRadius }

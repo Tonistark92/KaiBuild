@@ -5,7 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import com.kaitech.core.presentation.error.UiText
 import com.kaitech.core.presentation.error.asString
-import tech.techouse.kaibuild.core.data.model.base.ApiError
+import tech.techouse.kaibuild.core.data.model.error.ApiError
 
 /** Coarse category. Lets a screen react (retry button, blocking dialog) without checking exception classes. */
 enum class ErrorKind(val retryable: Boolean = false) {

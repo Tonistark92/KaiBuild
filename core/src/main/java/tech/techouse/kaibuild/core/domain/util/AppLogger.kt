@@ -2,7 +2,7 @@ package tech.techouse.kaibuild.core.domain.util
 
 
 import android.util.Log
-import com.google.android.datatransport.BuildConfig
+import tech.techouse.kaibuild.core.BuildConfig
 
 object AppLogger {
     private const val TAG = "KaiBuild_APP"

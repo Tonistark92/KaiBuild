@@ -1,7 +1,7 @@
 package tech.techouse.kaibuild.core.domain.usecase
 
 
-import com.kaitech.core.domain.util.DispatcherProvider
+import tech.techouse.kaibuild.core.domain.util.coroutine.DispatcherProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
-import tech.techouse.kaibuild.core.data.datasource.remote.Resource
+import tech.techouse.kaibuild.core.data.model.base.Resource
 import tech.techouse.kaibuild.core.data.datasource.remote.request.IRequestValidation
 import tech.techouse.kaibuild.core.domain.model.error.AppException
 import tech.techouse.kaibuild.core.domain.model.error.ErrorHandler

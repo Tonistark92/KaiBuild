@@ -29,7 +29,7 @@ import androidx.compose.material3.Typography
  */
 
 // Define the custom FontFamily
-val poppinsFont =
+val kaiBuildFont =
     FontFamily(
         Font(R.font.poppins_light, FontWeight.Light),
         Font(R.font.poppins_regular, FontWeight.Normal),
@@ -38,12 +38,12 @@ val poppinsFont =
         Font(R.font.poppins_bold, FontWeight.Bold),
     )
 
-val KaiTechTypography =
+val KaiBuildTypography =
     Typography(
         // Display — doc: "Display 40/300"
         displayLarge =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.Light, // 300, not Bold
                 fontSize = 40.sp,
                 lineHeight = 48.sp, // 40 * 1.2
@@ -52,7 +52,7 @@ val KaiTechTypography =
         // Headline — doc: H1 32/600, H2 26/600
         headlineLarge =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.SemiBold, // 600, not Bold
                 fontSize = 32.sp,
                 lineHeight = 38.sp, // 32 * 1.2
@@ -60,7 +60,7 @@ val KaiTechTypography =
             ),
         headlineSmall =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 26.sp,
                 lineHeight = 31.sp, // 26 * 1.2
@@ -69,7 +69,7 @@ val KaiTechTypography =
         // Title — doc: H3 23/600, H4 20/600, H5 16/600
         titleLarge =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 23.sp,
                 lineHeight = 28.sp, // 23 * 1.2
@@ -77,7 +77,7 @@ val KaiTechTypography =
             ),
         titleMedium =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 20.sp,
                 lineHeight = 24.sp, // 20 * 1.2
@@ -85,7 +85,7 @@ val KaiTechTypography =
             ),
         titleSmall =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 16.sp,
                 lineHeight = 19.sp, // 16 * 1.2
@@ -95,7 +95,7 @@ val KaiTechTypography =
         // since there's no distinct doc value for a middle body tier.
         bodyLarge =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.Normal,
                 fontSize = 13.sp,
                 lineHeight = 20.sp, // 13 * 1.5, rounded
@@ -103,7 +103,7 @@ val KaiTechTypography =
             ),
         bodyMedium =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.Normal,
                 fontSize = 13.sp,
                 lineHeight = 20.sp,
@@ -112,7 +112,7 @@ val KaiTechTypography =
         // doc: "Small 11/400"
         bodySmall =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.Normal,
                 fontSize = 11.sp,
                 lineHeight = 17.sp, // 11 * 1.5, rounded
@@ -123,7 +123,7 @@ val KaiTechTypography =
         // interpolated smaller steps at the same weight, not literal doc values.
         labelLarge =
             TextStyle(
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp,
                 lineHeight = 16.sp, // 13 * 1.2
@@ -131,7 +131,7 @@ val KaiTechTypography =
             ),
         labelMedium =
             TextStyle( // interpolated, not a literal doc row
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 12.sp,
                 lineHeight = 15.sp,
@@ -139,7 +139,7 @@ val KaiTechTypography =
             ),
         labelSmall =
             TextStyle( // interpolated, not a literal doc row
-                fontFamily = poppinsFont,
+                fontFamily = kaiBuildFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 11.sp,
                 lineHeight = 14.sp,
