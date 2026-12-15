@@ -124,6 +124,7 @@ data class KaiBuildExtendedColors(
     val lightGray: Color,
     val gray: Color,
     val grayBackground: Color,
+    val indicator: Color,
     val grayBorder: Color,
     val navyBlue: Color,
     val supportiveOrange: Color,
@@ -234,6 +235,7 @@ private val KaiBuildLightExtendedColors =
                 indicatorInactive = KaiBuildLightColorTokens.MediaIndicatorInactive,
                 buttonContainer = KaiBuildLightColorTokens.MediaButtonContainer,
             ),
+        indicator = KaiBuildLightColorTokens.IconColor,
     )
 
 // ------------------------------------------------------------
@@ -303,6 +305,7 @@ private val KaiBuildDarkExtendedColors =
                 indicatorInactive = KaiBuildLightColorTokens.MediaIndicatorInactive,
                 buttonContainer = KaiBuildLightColorTokens.MediaButtonContainer,
             ),
+        indicator = KaiBuildLightColorTokens.IconColor,
     )
 
 private val LocalKaiBuildColors =

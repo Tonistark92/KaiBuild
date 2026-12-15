@@ -9,6 +9,7 @@ import tech.techouse.kaibuild.core.di.KaibuildCoreModule
 import tech.techouse.kaibuild.di.mainModule
 import tech.techouse.kaibuild.features.splash.di.splashModule
 import tech.techouse.kaibuild.navigation.di.navigationModule
+import tech.techouse.kaibuild.onboarding.di.onBoardingModule
 
 class BaseApp : Application() {
 
@@ -22,6 +23,7 @@ class BaseApp : Application() {
             modules(
                 mainModule,
                 splashModule,
+                onBoardingModule,
                 KaibuildCoreModule,
                 navigationModule,
             )

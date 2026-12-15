@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.Color
 
 object KaiBuildLightColorTokens {
     // Primary — Action blue (§1 Brand)
-    val Primary = Color(0xFF1F4263)
+    val Primary = Color(0xFF016FBA)
     val OnPrimary = Color(0xFFFFFFFF)
     val PrimaryContainer = Color(0xFFD2E9F9)
     val OnPrimaryContainer = Color(0xFF001F2E)
@@ -28,7 +28,7 @@ object KaiBuildLightColorTokens {
     val PrimaryActive = Color(0xFF014876) // pressed state, one tonal step darker
 
     // Secondary — muted blue-grey (no second brand hue in source; derived from neutral scale)
-    val Secondary = Color(0xFF142B40)
+    val Secondary = Color(0xFF016FBA)
     val OnSecondary = Color(0xFFFFFFFF)
     val SecondaryContainer = Color(0xFFF1F4F5)
     val OnSecondaryContainer = Color(0xFF0C1B24)
@@ -40,8 +40,8 @@ object KaiBuildLightColorTokens {
     val OnTertiaryContainer = Color(0xFF00201F)
 
     // Backgrounds (§2 "Surface & text tokens")
-    val Background = Color(0xFFF8FAFB) // "Canvas / body"
-    val OnBackground = Color(0xFF212529)
+    val Background = Color(0xFFEEF3F6) // "Canvas / body"
+    val OnBackground = Color(0xFF152B37)
 
     // Surfaces
     val Surface = Color(0xFFFFFFFF) // "Surface — Cards, topbar, sidebar-content"
@@ -93,7 +93,7 @@ object KaiBuildLightColorTokens {
     val TextHeading = Color(0xFF0B1F33) // §2: "often #0b1f33 for display"
 
     // Icon Colors (§7 App shell: sidebar icon states)
-    val IconColor = Color(0xFF6A7187) // sidebar inactive icon
+    val IconColor = Color(0xFFD5E0E7) // sidebar inactive icon
     val IconTint = Color(0xFFADB5BD) // neutral-500, lighter icon tint
 
     val GreyBackground = Color(0xFFADB5BD) // neutral-500, lighter icon tint
@@ -102,6 +102,9 @@ object KaiBuildLightColorTokens {
     val GrayBorder = Color(0xFFF0F0F0)
 
     val GrayBackground = Color(0xFFC7C7CC)
+
+    val Indicator = Color(0xFFD5E0E7)
+
 
     // Additional brand accents
     // NOTE: none of these six exist as named tokens in the KaiTech doc. Mapped
@@ -239,6 +242,8 @@ object KaiBuildDarkColorTokens {
     val LightGray = Color(0xFFF2F2F7) // neutral-400
     val Gray = Color(0xFF8E8E93)
     val GrayBorder = Color(0xFFF0F0F0)
+
+    val Indicator = Color(0xFFD5E0E7)
 
     val GrayBackground = Color(0xFFC7C7CC)
 

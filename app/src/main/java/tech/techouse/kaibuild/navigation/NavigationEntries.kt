@@ -1,8 +1,6 @@
 package tech.techouse.kaibuild.navigation
 
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.EntryProviderScope
 import tech.techouse.kaibuild.features.splash.SplashScreen
@@ -12,6 +10,7 @@ import tech.techouse.kaibuild.navigation.route.LoginNavKey
 import tech.techouse.kaibuild.navigation.route.OnBoardingNavKey
 import tech.techouse.kaibuild.navigation.route.SplashNavKey
 import tech.techouse.kaibuild.navigation.utils.ResultStore
+import tech.techouse.kaibuild.onboarding.OnBoardingScreen
 
 fun EntryProviderScope<NavKey>.appNavigationEntries(resultStore: ResultStore) {
 
@@ -32,6 +31,7 @@ fun EntryProviderScope<NavKey>.appNavigationEntries(resultStore: ResultStore) {
 
     entry<OnBoardingNavKey> {
         val navigator = LocalNavigator.current
+        OnBoardingScreen() { }
 
     }
 

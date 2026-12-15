@@ -65,6 +65,7 @@ android {
 dependencies {
     implementation(project(":core"))
     implementation(project(":features:splash"))
+    implementation(project(":features:onboarding"))
     implementation(project(":navigation"))
     implementation(project(":designsystem"))
     // Compose BOM
