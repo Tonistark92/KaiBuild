@@ -41,7 +41,9 @@ fun configString(name: String): String {
 android {
     namespace = "tech.techouse.kaibuild.core"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {

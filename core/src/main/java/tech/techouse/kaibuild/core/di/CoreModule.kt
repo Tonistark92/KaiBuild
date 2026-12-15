@@ -30,28 +30,24 @@ val KaibuildCoreModule = module {
         coroutineModule,
     )
 
-    // DataStore: one instance for the entire application.
     single<DataStore<Preferences>> {
         PreferenceDataStoreFactory.create(
             produceFile = {
                 androidContext().preferencesDataStoreFile(
-                    BuildConfig.KAIBUILD_DATASTORE_NAME
+                    BuildConfig.KAIBUILD_DATASTORE_NAME,
                 )
-            }
+            },
         )
     }
-
-    // Preference Data Source.
     single<IPreferenceDataSource> {
         PreferenceDataSource(
-            dataStore = get()
+            dataStore = get(),
         )
     }
 
-    // Preference Repository.
     single<IPreferenceRepository> {
         PreferenceRepositoryImpl(
-            preferenceDataSource = get()
+            preferenceDataSource = get<IPreferenceDataSource>(),
         )
     }
 

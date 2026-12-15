@@ -8,9 +8,9 @@ import tech.techouse.kaibuild.navigation.navigator.NavigatorImpl
 
 val navigationModule =
     module {
-        single<Navigator> {
+        factory<Navigator> { (backStack: NavBackStack<NavKey>) ->
             NavigatorImpl(
-                backStack = get<NavBackStack<NavKey>>(),
+                backStack = backStack,
             )
         }
     }

@@ -57,4 +57,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.material.icons)
+
+    // Testing
+    testImplementation(libs.junit)
 }

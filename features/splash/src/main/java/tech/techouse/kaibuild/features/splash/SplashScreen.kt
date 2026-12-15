@@ -46,7 +46,7 @@ import kotlinx.coroutines.flow.first
 import org.koin.androidx.compose.koinViewModel
 
 private const val START_DELAY_MS = 350L
-private const val LOGO_EXPANSION_MS = 2_600
+private const val LOGO_EXPANSION_MS = 2_400
 private const val LOGO_FADE_MS = 1200
 private const val AFTER_LOGO_DELAY_MS = 350L
 private const val LOADER_FADE_MS = 300
@@ -169,8 +169,8 @@ fun SplashContent(
                         painter = painterResource(R.drawable.kaidoc_logo),
                         contentDescription = null,
                         modifier = Modifier
-                            .width(310.dp)
-                            .height(90.dp),
+                            .width(220.dp)
+                            .height(70.dp),
                     )
 
                     Text(
@@ -212,8 +212,8 @@ fun SplashContent(
                 painter = painterResource(R.drawable.kaidoc_logo_footer),
                 contentDescription = null,
                 modifier = Modifier
-                    .width(210.dp)
-                    .height(50.dp),
+                    .width(180.dp)
+                    .height(40.dp),
             )
         }
     }

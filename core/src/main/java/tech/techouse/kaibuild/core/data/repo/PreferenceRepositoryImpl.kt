@@ -3,13 +3,13 @@ package tech.techouse.kaibuild.core.data.repo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import tech.techouse.kaibuild.core.data.datasource.local.preference.IPreferenceDataSource
 import tech.techouse.kaibuild.core.data.datasource.local.preference.PreferenceConstants
-import tech.techouse.kaibuild.core.data.datasource.local.preference.PreferenceDataSource
 import tech.techouse.kaibuild.core.domain.repo.local.IPreferenceRepository
 import java.util.UUID
 
 class PreferenceRepositoryImpl (
-    private val preferenceDataSource: PreferenceDataSource
+    private val preferenceDataSource: IPreferenceDataSource
 ) : IPreferenceRepository {
 
     override suspend fun getToken() = flow {
