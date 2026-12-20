@@ -18,7 +18,7 @@ fun EntryProviderScope<NavKey>.appNavigationEntries(resultStore: ResultStore) {
         val navigator = LocalNavigator.current
         SplashScreen(
             toLoginScreen = {
-                navigator.navigate(LoginNavKey)
+                navigator.navigateAndClearBackStack(LoginNavKey)
             },
             toOnBoardingScreen = {
                 navigator.navigate(OnBoardingNavKey)
@@ -31,7 +31,7 @@ fun EntryProviderScope<NavKey>.appNavigationEntries(resultStore: ResultStore) {
 
     entry<OnBoardingNavKey> {
         val navigator = LocalNavigator.current
-        OnBoardingScreen() { }
+        OnBoardingScreen() { navigator.navigate(LoginNavKey) }
 
     }
 

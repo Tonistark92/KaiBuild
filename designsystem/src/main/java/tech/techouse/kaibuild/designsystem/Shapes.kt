@@ -1,31 +1,31 @@
 package tech.techouse.kaibuild.designsystem
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-data class KaiBuildAppShapes(
-    val none: Shape,
-    val extraSmall: CornerBasedShape,
-    val small: CornerBasedShape,
-    val medium: CornerBasedShape,
-    val large: CornerBasedShape,
-    val extraLarge: CornerBasedShape,
-    val full: CornerBasedShape,
+
+@Immutable
+data class KaiBuildShapes(
+    val control: Shape,       // buttons, text fields
+    val media: Shape,         // images, thumbnails, previews
+    val pill: Shape,          // chips, indicators, avatars
+    val sheetOuter: Dp,       // big corner of a bottom/side sheet
+    val sheetInner: Dp,       // small corner of a bottom/side sheet
 )
 
-val KaiBuildShapes = KaiBuildAppShapes(
-    none = RectangleShape,
-    extraSmall = RoundedCornerShape(2.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(30.dp),
-    full = RoundedCornerShape(80),
+val DefaultKaiBuildShapes = KaiBuildShapes(
+    control = RoundedCornerShape(DefaultKaiBuildRadius.extraSmall), // was 8.dp in the onboarding button: confirm 8 vs 10 with design
+    media = RoundedCornerShape(DefaultKaiBuildRadius.small),
+    pill = CircleShape,
+    sheetOuter = DefaultKaiBuildRadius.extraLarge,
+    sheetInner = DefaultKaiBuildRadius.medium,
 )
 
-internal val LocalKaiBuildAppShapes =
-    staticCompositionLocalOf { KaiBuildShapes }
+internal val LocalKaiBuildShapes = staticCompositionLocalOf { DefaultKaiBuildShapes }

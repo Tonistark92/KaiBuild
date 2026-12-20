@@ -74,10 +74,10 @@ fun AppScaffold(
 
                     val container = when (type) {
                         UIMessageType.SUCCESS ->
-                            KaiBuildTheme.colors.primaryActive
+                            KaiBuildTheme.colors.status.success.container
 
                         UIMessageType.ERROR ->
-                            KaiBuildTheme.colors.redErrorBackground
+                            KaiBuildTheme.colors.status.error.container
 
                         UIMessageType.NORMAL ->
                             snackbarColor

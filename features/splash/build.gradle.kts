@@ -8,12 +8,12 @@ android {
     namespace = "tech.techouse.kaibuild.features.splash"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
 
     defaultConfig {
-        minSdk = 24
+        minSdk = 26
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -40,6 +40,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.datastore.preferences.core)
     implementation(libs.androidx.animation)
+    implementation(libs.androidx.compose.foundation)
 
     // Material
     implementation(libs.material)
@@ -48,7 +49,6 @@ dependencies {
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
-    implementation(libs.androidx.compose.foundation)
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
@@ -58,6 +58,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.material.icons)
+    implementation(libs.androidx.window)
+    implementation(libs.androidx.window.core)
 
     // Testing
     testImplementation(libs.junit)

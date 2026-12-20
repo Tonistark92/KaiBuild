@@ -42,7 +42,7 @@ android {
     namespace = "tech.techouse.kaibuild.core"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
 
@@ -99,10 +99,11 @@ android {
 
 dependencies {
     // Design System
-    api(project(":designsystem"))
+//    api(project(":designsystem"))
 
     // AndroidX
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.compose.material3.window.size.class1)
     implementation(libs.androidx.core.ktx)
     implementation(libs.datastore.preferences.core)
 
@@ -117,6 +118,12 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.material.icons)
+    // Foldable devices and window layout information
+    implementation(libs.androidx.window)
+
+    // Window size classes and breakpoint calculations
+    implementation(libs.androidx.window.core)
+
 
     // Images & lottie
     api(libs.coil.compose)
@@ -135,6 +142,7 @@ dependencies {
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
+    implementation(libs.androidx.compose.foundation)
 
     // Preferences — DataStore
     api(libs.datastore.preferences.core)

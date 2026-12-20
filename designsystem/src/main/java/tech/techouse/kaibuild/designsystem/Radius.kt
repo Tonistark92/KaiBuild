@@ -1,27 +1,28 @@
 package tech.techouse.kaibuild.designsystem
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 
-data class KaiBuildAppRadius(
-    val none: Dp,
+
+
+@Immutable
+data class KaiBuildRadius(
+    val extraSmall: Dp,
     val small: Dp,
     val medium: Dp,
     val large: Dp,
     val extraLarge: Dp,
-    val full: Dp,
 )
 
-val KaiBuildRadius = KaiBuildAppRadius(
-    none = 0.dp,
-    small = 4.dp,
-    medium = 8.dp,
-    large = 12.dp,
-    extraLarge = 20.dp,
-    full = 999.dp,
+val DefaultKaiBuildRadius = KaiBuildRadius(
+    extraSmall = 10.dp,
+    small = 20.dp,
+    medium = 40.dp,
+    large = 50.dp,
+    extraLarge = 60.dp,
 )
 
-internal val LocalKaiBuildAppRadius =
-    staticCompositionLocalOf { KaiBuildRadius }
+internal val LocalKaiBuildRadius = staticCompositionLocalOf { DefaultKaiBuildRadius }

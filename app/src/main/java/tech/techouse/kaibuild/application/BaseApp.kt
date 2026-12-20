@@ -2,6 +2,8 @@ package tech.techouse.kaibuild.application
 
 
 import android.app.Application
+import androidx.compose.ui.ComposeUiFlags
+import androidx.compose.ui.ExperimentalComposeUiApi
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -13,9 +15,10 @@ import tech.techouse.kaibuild.onboarding.di.onBoardingModule
 
 class BaseApp : Application() {
 
+    @OptIn(ExperimentalComposeUiApi::class)
     override fun onCreate() {
         super.onCreate()
-
+        ComposeUiFlags.isMediaQueryIntegrationEnabled = true
         startKoin {
             androidLogger()
             androidContext(this@BaseApp)

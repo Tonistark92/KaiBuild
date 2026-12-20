@@ -28,13 +28,13 @@ fun PagerIndicator(
     pageCount: Int,
     currentPage: Int,
     modifier: Modifier? = null,
-    activeColor: Color = KaiBuildTheme.colorScheme.primary,
-    inactiveColor: Color = KaiBuildTheme.colors.indicator,
+    activeColor: Color = KaiBuildTheme.colorscheme.primary,
+    inactiveColor: Color = KaiBuildTheme.colors.icon.primary,
 
-    activeWidth: Dp = 25.dp,
+    activeWidth: Dp = 35.dp,
     activeHeight: Dp = 8.dp,
 
-    inActiveWidth: Dp = 12.dp,
+    inActiveWidth: Dp = 16.dp,
     inActiveHeight: Dp = 6.dp,
     spacing: Dp = 2.dp
 ) {

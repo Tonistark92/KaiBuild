@@ -2,15 +2,15 @@
 <resources>
     <!-- Onboarding - Screen 1 -->
     <string name="onboarding_documents_title">Keep documents connected</string>
-    <string name="onboarding_documents_subtitle">Organize project files, then follow each submission \n through review and approval.</string>
+    <string name="onboarding_documents_subtitle">Organize project files, then follow each submission  through review and approval.</string>
 
     <!-- Onboarding - Screen 2 -->
     <string name="onboarding_progress_title">See progress at a glance</string>
-    <string name="onboarding_progress_subtitle">Track completed work, pending actions, and key \n project measures in one clear overview.</string>
+    <string name="onboarding_progress_subtitle">Track completed work, pending actions, and key  project measures in one clear overview.</string>
 
     <!-- Onboarding - Screen 3 -->
     <string name="onboarding_approval_title">Know where approval stands</string>
-    <string name="onboarding_approval_subtitle">Follow each review level, see who needs to act \n next, and keep final sign-off moving.</string>
+    <string name="onboarding_approval_subtitle">Follow each review level, see who needs to act next, and keep final sign-off moving.</string>
 
     <string name="skip">Skip</string>
 

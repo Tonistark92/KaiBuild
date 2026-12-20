@@ -8,12 +8,12 @@ android {
     namespace = "tech.techouse.kaibuild.navigation"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
 
     defaultConfig {
-        minSdk = 24
+        minSdk = 26
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -53,7 +53,8 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.runtime)
-
+    implementation(libs.androidx.window)
+    implementation(libs.androidx.window.core)
     // Koin BOM
     implementation(platform(libs.koin.bom))
 

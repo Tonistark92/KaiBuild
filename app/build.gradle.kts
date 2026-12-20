@@ -9,7 +9,7 @@ android {
     namespace = "tech.techouse.kaibuild"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
 
@@ -82,6 +82,13 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.navigation.runtime.ktx)
+    implementation(libs.androidx.compose.foundation)
+    // Foldable devices and window layout information
+    implementation(libs.androidx.window)
+
+    // Window size classes and breakpoint calculations
+    implementation(libs.androidx.window.core)
+
     // navigation
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)

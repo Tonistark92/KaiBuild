@@ -76,10 +76,6 @@ class MainActivity : ComponentActivity() {
                     mutableStateOf(Color.Gray)
                 }
 
-                // Collect UI messages
-                val successColor = KaiBuildTheme.colors.success
-                val errorColor = KaiBuildTheme.colors.redErrorBackground
-                val normalColor = KaiBuildTheme.colors.onWarning
 
                 LaunchedEffect(viewModel, snackbarHostState) {
                     viewModel.uiMessages.collectLatest { message ->
