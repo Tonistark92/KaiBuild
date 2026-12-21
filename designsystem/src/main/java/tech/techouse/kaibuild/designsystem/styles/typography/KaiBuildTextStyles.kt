@@ -4,8 +4,8 @@ import androidx.compose.foundation.style.CommonStyle
 import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
-import tech.techouse.kaibuild.designsystem.foundations.typography.LocalKaiBuildTypography
 import tech.techouse.kaibuild.designsystem.styles.KaiBuildStyleLocals
+import tech.techouse.kaibuild.designsystem.theme.LocalKaiBuildTypography
 
 @OptIn(ExperimentalFoundationStyleApi::class)
 object KaiBuildTextStyles {

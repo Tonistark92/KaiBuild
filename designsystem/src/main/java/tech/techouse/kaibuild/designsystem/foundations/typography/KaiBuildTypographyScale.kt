@@ -26,16 +26,23 @@ data class KaiBuildTypographyScale(
         val Compact = KaiBuildTypographyScale()
 
         val Medium = KaiBuildTypographyScale(
-            display = 1.10f,
-            headline = 1.10f,
-            title = 1.10f,
+            display = 1.40f,
+            headline = 1.40f,
+            title = 1.40f,
         )
 
         val Expanded = KaiBuildTypographyScale(
-            display = 1.25f,
-            headline = 1.25f,
-            title = 1.20f,
-            body = 1.10f,
+            display = 1.65f,
+            headline = 1.65f,
+            title = 1.40f,
+            body = 1.40f,
+        )
+
+        val TabletPortrait = KaiBuildTypographyScale(
+            display = 1.60f,
+            headline = 1.65f,
+            title = 1.60f,
+            body = 1.60f,
         )
     }
 }
@@ -50,4 +57,5 @@ internal fun kaiBuildTypographyScale(
     KaiBuildWidthClass.Compact -> KaiBuildTypographyScale.Compact
     KaiBuildWidthClass.Medium -> KaiBuildTypographyScale.Medium
     KaiBuildWidthClass.Expanded -> KaiBuildTypographyScale.Expanded
+    KaiBuildWidthClass.TabletPortrait -> KaiBuildTypographyScale.TabletPortrait
 }

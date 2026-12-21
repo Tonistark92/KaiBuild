@@ -2,8 +2,13 @@ package tech.techouse.kaibuild.core.presentation.utils.adaptive
 
 import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.ExperimentalMediaQueryApi
+import androidx.compose.ui.UiMediaScope
+import androidx.compose.ui.computedMediaQuery
 import androidx.compose.ui.platform.LocalConfiguration
+import kotlin.math.roundToInt
 
 /**
  * Adaptive window width categories.
@@ -23,27 +28,8 @@ enum class KaiBuildWindowSize {
 data class KaiBuildWindowInfo(
     val widthDp: Int,
     val heightDp: Int,
-    val windowSize: KaiBuildWindowSize,
     val isLandscape: Boolean,
-) {
-    val isSmallPhone: Boolean
-        get() = windowSize == KaiBuildWindowSize.SmallPhone
-
-    val isCompact: Boolean
-        get() = windowSize == KaiBuildWindowSize.Compact
-
-    val isMedium: Boolean
-        get() = windowSize == KaiBuildWindowSize.Medium
-
-    val isExpanded: Boolean
-        get() = windowSize == KaiBuildWindowSize.Expanded
-
-    val isMediumOrWider: Boolean
-        get() = windowSize >= KaiBuildWindowSize.Medium
-
-    val isExpandedOrWider: Boolean
-        get() = windowSize == KaiBuildWindowSize.Expanded
-}
+)
 
 private fun calculateKaiBuildWindowSize(widthDp: Int): KaiBuildWindowSize =
     when {
@@ -59,44 +45,25 @@ private fun calculateKaiBuildWindowSize(widthDp: Int): KaiBuildWindowSize =
  * Recalculates when the window configuration changes,
  * including rotation and multi-window resizing.
  */
+@OptIn(ExperimentalMediaQueryApi::class)
 @SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
 fun rememberKaiBuildWindowInfo(): KaiBuildWindowInfo {
-    val configuration = LocalConfiguration.current
+    val windowInfo by computedMediaQuery {
+        val width = windowWidth
+        val height = windowHeight
 
-    val widthDp = configuration.screenWidthDp
-    val heightDp = configuration.screenHeightDp
-
-    return remember(widthDp, heightDp) {
         KaiBuildWindowInfo(
-            widthDp = widthDp,
-            heightDp = heightDp,
-            windowSize = calculateKaiBuildWindowSize(widthDp),
-            isLandscape = widthDp > heightDp,
+            widthDp = width.value.roundToInt(),
+            heightDp = height.value.roundToInt(),
+            isLandscape = width > height,
         )
     }
+
+    return windowInfo
 }
 
-@Composable
-fun rememberKaiBuildWindowSize(): KaiBuildWindowSize =
-    rememberKaiBuildWindowInfo().windowSize
 
 @Composable
 fun rememberIsLandscape(): Boolean =
     rememberKaiBuildWindowInfo().isLandscape
-
-@Composable
-fun rememberIsSmallPhone(): Boolean =
-    rememberKaiBuildWindowInfo().isSmallPhone
-
-@Composable
-fun rememberIsCompact(): Boolean =
-    rememberKaiBuildWindowInfo().isCompact
-
-@Composable
-fun rememberIsMediumOrWider(): Boolean =
-    rememberKaiBuildWindowInfo().isMediumOrWider
-
-@Composable
-fun rememberIsExpandedOrWider(): Boolean =
-    rememberKaiBuildWindowInfo().isExpandedOrWider

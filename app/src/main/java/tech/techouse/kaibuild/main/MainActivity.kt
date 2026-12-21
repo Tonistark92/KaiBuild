@@ -6,8 +6,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.CompositionLocalProvider
@@ -19,6 +17,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.ComposeUiFlags
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -31,7 +31,7 @@ import tech.techouse.kaibuild.core.presentation.base.NavigationEvent
 import tech.techouse.kaibuild.core.presentation.base.UIMessage
 import tech.techouse.kaibuild.core.presentation.base.UIMessageDuration
 import tech.techouse.kaibuild.core.presentation.compoenents.dialog.PriorityAlertDialog
-import tech.techouse.kaibuild.designsystem.KaiBuildTheme
+import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 import tech.techouse.kaibuild.navigation.AppScaffold
 import tech.techouse.kaibuild.navigation.compose.LocalNavigator
 import tech.techouse.kaibuild.navigation.navigator.Navigator
@@ -56,12 +56,14 @@ class MainActivity : ComponentActivity() {
             // The user can re-enable notifications from system settings.
         }
 
+    @OptIn(ExperimentalComposeUiApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
         setContent {
             KaiBuildTheme {
+                ComposeUiFlags.isMediaQueryIntegrationEnabled = true
                 // App UI state
                 val isLoading by viewModel.isLoading.collectAsState()
                 val snackbarHostState = remember {

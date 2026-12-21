@@ -48,10 +48,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import tech.techouse.kaibuild.designsystem.KaiBuildTheme
 import tech.techouse.kaibuild.designsystem.styles.KaiBuildStyleLocals
 import tech.techouse.kaibuild.designsystem.styles.KaiBuildStyleProperties
 import tech.techouse.kaibuild.designsystem.styles.KaiBuildStyles
+import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 
 @OptIn(ExperimentalFoundationStyleApi::class)
 private class KaiBuildButtonStyleCollector(

@@ -1,8 +1,7 @@
-package tech.techouse.kaibuild.onboarding
+package tech.techouse.kaibuild.onboarding.presentation
 
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.launch
 import tech.techouse.kaibuild.core.presentation.base.mvvm.MVVMViewModel
+import tech.techouse.kaibuild.onboarding.R
 import tech.techouse.kaibuild.onboarding.domain.model.OnboardingPage
 
 class OnBoardingViewModel  : MVVMViewModel<List<OnboardingPage>>(emptyList()) {

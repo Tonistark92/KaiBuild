@@ -5,4 +5,6 @@ enum class KaiBuildWidthClass {
     Compact,
     Medium,
     Expanded,
+
+    TabletPortrait
 }

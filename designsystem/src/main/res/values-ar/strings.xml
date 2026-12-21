@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alert">تنبيه</string>
+    <string name="ok">حسنًا</string>
+
+    <string name="toolbar_back">رجوع</string>
+    <string name="toolbar_notifications">الإشعارات</string>
+    <string name="toolbar_mark_all_read">تحديد جميع الإشعارات كمقروءة</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding - Screen 1 -->
+    <string name="onboarding_documents_title">حافظ على ترابط مستنداتك</string>
+    <string name="onboarding_documents_subtitle">نظّم ملفات المشروع، وتابع كل عملية تقديم خلال مراحل المراجعة والاعتماد.</string>
+
+    <!-- Onboarding - Screen 2 -->
+    <string name="onboarding_progress_title">اطّلع على التقدّم بنظرة واحدة</string>
+    <string name="onboarding_progress_subtitle">تابع الأعمال المكتملة والإجراءات المعلّقة ومؤشرات المشروع الرئيسية من خلال نظرة عامة واضحة.</string>
+
+    <!-- Onboarding - Screen 3 -->
+    <string name="onboarding_approval_title">اعرف حالة الاعتماد</string>
+    <string name="onboarding_approval_subtitle">تابع كل مرحلة من مراحل المراجعة، واعرف من عليه اتخاذ الإجراء التالي، وحافظ على سير الاعتماد النهائي.</string>
+
+    <string name="skip">تخطي</string>
+
+    <string name="onboarding_next">التالي</string>
+    <string name="onboarding_get_started">ابدأ الآن</string>
+
+</resources>

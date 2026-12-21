@@ -140,11 +140,3 @@ fun kaiBuildTypography(
     }
 }
 
-/**
- * Typography resolved by KaiBuildTheme.
- *
- * Style roles read this value so they always use the same
- * responsive typography as MaterialTheme.
- */
-internal val LocalKaiBuildTypography =
-    staticCompositionLocalOf { CompactTypography }

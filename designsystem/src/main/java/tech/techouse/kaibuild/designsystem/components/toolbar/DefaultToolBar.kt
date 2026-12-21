@@ -1,5 +1,4 @@
-
-package tech.techouse.kaibuild.navigation.route.toolbar
+package tech.techouse.kaibuild.designsystem.components.toolbar
 
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -16,8 +15,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
-import tech.techouse.kaibuild.designsystem.KaiBuildTheme
-import tech.techouse.kaibuild.navigation.R
+import tech.techouse.kaibuild.designsystem.R
+import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

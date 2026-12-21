@@ -26,8 +26,8 @@ import tech.techouse.kaibuild.navigation.route.HomeNavKey
 import tech.techouse.kaibuild.navigation.route.NavScreen
 import tech.techouse.kaibuild.navigation.route.bottomBarItems
 import tech.techouse.kaibuild.navigation.route.bottombar.BottomAppBar
-import tech.techouse.kaibuild.navigation.route.toolbar.DefaultAppBar
-import tech.techouse.kaibuild.navigation.route.toolbar.ToolBarState
+import tech.techouse.kaibuild.designsystem.components.toolbar.DefaultAppBar
+import tech.techouse.kaibuild.designsystem.components.toolbar.ToolBarState
 
 @Composable
 fun AppScaffold(

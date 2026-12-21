@@ -1,35 +1,33 @@
+
 package tech.techouse.kaibuild.designsystem.foundations.layout
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.window.core.layout.WindowSizeClass
+import androidx.compose.ui.ExperimentalMediaQueryApi
+import androidx.compose.ui.derivedMediaQuery
+import androidx.compose.ui.unit.dp
 
+@OptIn(ExperimentalMediaQueryApi::class)
 @Composable
 fun rememberKaiBuildWidthClass(): KaiBuildWidthClass {
-    val windowInfo = LocalWindowInfo.current
-    val density = LocalDensity.current
+    val widthClass by derivedMediaQuery {
+        when {
+            windowWidth < 360.dp ->
+                KaiBuildWidthClass.SmallPhone
 
-    val widthClass by remember(windowInfo, density) {
-        derivedStateOf {
-            val widthDp = with(density) {
-                windowInfo.containerSize.width.toDp().value
-            }
+            windowWidth < 600.dp ->
+                KaiBuildWidthClass.Compact
 
-            when {
-                widthDp < 360 -> KaiBuildWidthClass.SmallPhone
+            windowWidth >= 600.dp &&
+                    windowWidth < 840.dp &&
+                    windowHeight > windowWidth ->
+                KaiBuildWidthClass.TabletPortrait
 
-                widthDp < WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND ->
-                    KaiBuildWidthClass.Compact
+            windowWidth < 840.dp ->
+                KaiBuildWidthClass.Medium
 
-                widthDp < WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND ->
-                    KaiBuildWidthClass.Medium
-
-                else -> KaiBuildWidthClass.Expanded
-            }
+            else ->
+                KaiBuildWidthClass.Expanded
         }
     }
 

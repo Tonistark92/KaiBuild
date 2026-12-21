@@ -1,5 +1,4 @@
-
-package tech.techouse.kaibuild.navigation.route.toolbar
+package tech.techouse.kaibuild.designsystem.components.toolbar
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable

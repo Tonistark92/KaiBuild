@@ -31,8 +31,13 @@ fun kaiBuildLayout(
         contentMaxWidth = 560.dp,
     )
 
+    KaiBuildWidthClass.TabletPortrait -> KaiBuildLayout(
+        screenPadding = spacing.extraLarge,
+        contentMaxWidth = 680.dp,
+    )
+
     KaiBuildWidthClass.Expanded -> KaiBuildLayout(
         screenPadding = spacing.huge,
-        contentMaxWidth = 640.dp,
+        contentMaxWidth = 960.dp,
     )
 }

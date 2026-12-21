@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alert">Alert</string>
+    <string name="ok">OK</string>
+
+    <string name="toolbar_back">Back</string>
+    <string name="toolbar_notifications">Notifications</string>
+    <string name="toolbar_mark_all_read">Mark all as read</string>
+</resources>
