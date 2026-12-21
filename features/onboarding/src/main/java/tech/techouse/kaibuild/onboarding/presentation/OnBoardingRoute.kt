@@ -1,4 +1,4 @@
- package tech.techouse.kaibuild.onboarding.presentation
+package tech.techouse.kaibuild.onboarding.presentation
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
@@ -75,6 +75,7 @@ import tech.techouse.kaibuild.onboarding.presentation.adaptutil.OnboardingArrang
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.rememberOnboardingSpec
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.shadowOffset
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.sheetShape
+import tech.techouse.kaibuild.onboarding.presentation.components.GlowBackground
 
 private const val BloomPage = 1
 
@@ -265,7 +266,7 @@ private fun BloomingImage(
             bloom.animateTo(
                 targetValue = 0.8f,
                 animationSpec = tween(
-                    durationMillis = 1500,
+                    durationMillis = 2500,
                     easing = LinearOutSlowInEasing,
                 ),
             )
@@ -274,21 +275,33 @@ private fun BloomingImage(
         }
     }
 
-    Image(
-        painter = painter,
-        contentDescription = null,
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(
-                RoundedCornerShape(KaiBuildTheme.spacing.extraLarge),
+    if (bloomActive) {
+        GlowBackground(Modifier.fillMaxWidth()) {
+            Image(
+                painter = painter,
+                contentDescription = null,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(KaiBuildTheme.spacing.extraLarge),),
+                contentScale = ContentScale.FillWidth
             )
-            .cornerGlows(
-                progress = { bloom.value },
-                imageAspectRatio = painter.aspectRatio(),
-            ),
-        contentScale = ContentScale.FillWidth,
-    )
+        }
+    } else {
+        Image(
+            painter = painter,
+            contentDescription = null,
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(
+                    RoundedCornerShape(KaiBuildTheme.spacing.extraLarge),
+                ),
+            contentScale = ContentScale.FillWidth,
+        )
+    }
+
+
 }
+
 
 private fun Painter.aspectRatio(): Float =
     intrinsicSize
@@ -315,9 +328,9 @@ private fun OnboardingSheet(
         modifier = modifier.dropShadow(
             shape = shape,
             shadow = Shadow(
-                radius = 32.dp,
+                radius = KaiBuildTheme.radius.extraLarge,
                 spread = 0.dp,
-                color = Color.Black.copy(alpha = 0.25f),
+                color = KaiBuildTheme.colors.static.black.copy(alpha = 0.25f),
                 offset = shadowOffset,
             ),
         ),

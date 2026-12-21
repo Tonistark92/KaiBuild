@@ -1,4 +1,4 @@
-package tech.techouse.kaibuild.navigation.route.bottombar
+package tech.techouse.kaibuild.designsystem.components.bottombar
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -28,10 +28,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import tech.techouse.kaibuild.navigation.model.BottomAppBarModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
-import tech.techouse.kaibuild.navigation.route.NavScreen
+import tech.techouse.kaibuild.designsystem.components.toolbar.NavScreen
+import tech.techouse.kaibuild.designsystem.components.toolbar.model.BottomAppBarModel
+import kotlin.collections.forEachIndexed
+import kotlin.collections.indexOfFirst
 
 @Composable
 fun BottomAppBar(

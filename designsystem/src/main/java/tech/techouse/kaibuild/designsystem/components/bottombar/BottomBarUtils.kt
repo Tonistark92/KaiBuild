@@ -1,4 +1,4 @@
-package tech.techouse.kaibuild.navigation.route.bottombar
+package tech.techouse.kaibuild.designsystem.components.bottombar
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration

@@ -20,14 +20,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import tech.techouse.kaibuild.core.presentation.base.AppSnackBarVisuals
 import tech.techouse.kaibuild.core.presentation.base.UIMessageType
-import tech.techouse.kaibuild.designsystem.KaiBuildTheme
 import tech.techouse.kaibuild.navigation.navigator.Navigator
-import tech.techouse.kaibuild.navigation.route.HomeNavKey
-import tech.techouse.kaibuild.navigation.route.NavScreen
-import tech.techouse.kaibuild.navigation.route.bottomBarItems
-import tech.techouse.kaibuild.navigation.route.bottombar.BottomAppBar
+import tech.techouse.kaibuild.designsystem.components.toolbar.HomeNavKey
+import tech.techouse.kaibuild.designsystem.components.toolbar.NavScreen
+import tech.techouse.kaibuild.designsystem.components.toolbar.bottomBarItems
+import tech.techouse.kaibuild.designsystem.components.bottombar.BottomAppBar
 import tech.techouse.kaibuild.designsystem.components.toolbar.DefaultAppBar
 import tech.techouse.kaibuild.designsystem.components.toolbar.ToolBarState
+import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 
 @Composable
 fun AppScaffold(

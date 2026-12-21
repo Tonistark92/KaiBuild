@@ -1,6 +1,6 @@
-package tech.techouse.kaibuild.navigation.model
+package tech.techouse.kaibuild.designsystem.components.toolbar.model
 
-import tech.techouse.kaibuild.navigation.route.NavScreen
+import tech.techouse.kaibuild.designsystem.components.toolbar.NavScreen
 
 sealed interface BottomAppBarModel {
     val title: Int

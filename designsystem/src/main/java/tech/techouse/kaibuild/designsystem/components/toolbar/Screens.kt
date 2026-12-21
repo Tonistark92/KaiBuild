@@ -1,10 +1,9 @@
-package tech.techouse.kaibuild.navigation.route
+package tech.techouse.kaibuild.designsystem.components.toolbar
 
 import androidx.navigation3.runtime.NavKey
-import tech.techouse.kaibuild.navigation.model.BottomAppBarModel
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
-import tech.techouse.kaibuild.navigation.route.toolbar.ToolBarState
+import tech.techouse.kaibuild.designsystem.components.toolbar.model.BottomAppBarModel
 
 @Serializable
 sealed class NavScreen(

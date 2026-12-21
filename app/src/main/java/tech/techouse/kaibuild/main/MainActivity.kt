@@ -36,9 +36,9 @@ import tech.techouse.kaibuild.navigation.AppScaffold
 import tech.techouse.kaibuild.navigation.compose.LocalNavigator
 import tech.techouse.kaibuild.navigation.navigator.Navigator
 import tech.techouse.kaibuild.navigation.navigator.NavigatorImpl
-import tech.techouse.kaibuild.navigation.route.HomeNavKey
-import tech.techouse.kaibuild.navigation.route.LoginNavKey
-import tech.techouse.kaibuild.navigation.route.SplashNavKey
+import tech.techouse.kaibuild.designsystem.components.toolbar.HomeNavKey
+import tech.techouse.kaibuild.designsystem.components.toolbar.LoginNavKey
+import tech.techouse.kaibuild.designsystem.components.toolbar.SplashNavKey
 
 
 class MainActivity : ComponentActivity() {

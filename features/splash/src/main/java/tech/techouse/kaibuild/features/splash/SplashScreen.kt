@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -19,7 +20,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -139,104 +144,109 @@ fun SplashContent(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White),
+            .background(Color.White)
+            .safeDrawingPadding(), // status bar, nav bar, cutouts
     ) {
-        // Adapt dimensions according to available screen space.
-        val isCompactHeight = maxHeight < 600.dp
+        val isCompactHeight = maxHeight < 480.dp
         val isCompactWidth = maxWidth < 360.dp
+        val isExpandedWidth = maxWidth >= 600.dp
 
-        // Main logo: responsive width with a maximum size.
+        // Limited by width AND height, so landscape doesn't get a huge logo
         val mainLogoWidth = minOf(
-            maxWidth * if (isCompactWidth) 0.68f else 0.72f,
-            280.dp,
+            maxWidth * 0.72f,
+            maxHeight * 0.8f,
+            if (isExpandedWidth) 360.dp else 280.dp,
         )
-
-        // Footer logo: independently responsive.
         val footerLogoWidth = minOf(
             maxWidth * 0.48f,
-            210.dp,
+            maxHeight * 0.45f,
+            if (isExpandedWidth) 240.dp else 210.dp,
         )
 
-        val contentSpacing = if (isCompactHeight) 16.dp else 24.dp
-        val footerBottomPadding = if (isCompactHeight) 12.dp else 24.dp
+        val contentSpacing = if (isCompactHeight) 12.dp else 24.dp
+        val footerPadding = if (isCompactHeight) 8.dp else 24.dp
+        val loaderSize = if (isCompactHeight) 32.dp else 40.dp
 
-        // Main content stays centered.
         Column(
-            modifier = Modifier.align(Alignment.Center),
+            modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
         ) {
-            AnimatedVisibility(
-                visibleState = logoState,
-                enter = fadeIn(
-                    animationSpec = tween(LOGO_FADE_MS),
-                ) + expandHorizontally(
-                    animationSpec = tween(
-                        durationMillis = LOGO_EXPANSION_MS,
-                        easing = FastOutSlowInEasing,
-                    ),
-                    expandFrom = Alignment.CenterHorizontally,
-                ),
+            // Takes the space left above the footer, so they never overlap
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center,
             ) {
                 Column(
+                    // Scrolls only if it doesn't fit (large font, split screen)
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.kaidoc_logo),
-                        contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier
-                            .width(mainLogoWidth)
-                            .aspectRatio(3.14f),
-                    )
-
-                    Text(
-                        text = stringResource(R.string.keep_every_project_moving),
-                        color = Color.Black,
-                        style = TextStyle(
-                            fontSize = if (isCompactWidth) 16.sp else 18.sp,
-                            fontWeight = FontWeight.W500,
+                    AnimatedVisibility(
+                        visibleState = logoState,
+                        enter = fadeIn(tween(LOGO_FADE_MS)) + expandHorizontally(
+                            animationSpec = tween(LOGO_EXPANSION_MS, easing = FastOutSlowInEasing),
+                            expandFrom = Alignment.CenterHorizontally,
                         ),
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Image(
+                                painter = painterResource(R.drawable.kaidoc_logo),
+                                contentDescription = null,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier
+                                    .width(mainLogoWidth)
+                                    .aspectRatio(3.14f),
+                            )
+                            Text(
+                                text = stringResource(R.string.keep_every_project_moving),
+                                color = Color.Black,
+                                fontSize = if (isCompactWidth) 16.sp else 18.sp,
+                                fontWeight = FontWeight.W500,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 24.dp),
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(contentSpacing))
+
+                    // Space is always reserved, so nothing moves
+                    Box(
+                        modifier = Modifier.size(loaderSize),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        androidx.compose.animation.AnimatedVisibility(
+                            visible = showLoader,
+                            enter = fadeIn(tween(LOADER_FADE_MS)),
+                        ) {
+                            CircularProgressIndicator(Modifier.size(loaderSize))
+                        }
+                    }
                 }
             }
 
-            Spacer(
-                modifier = Modifier.height(contentSpacing),
-            )
-
-            // Reserve space to prevent layout movement.
-                AnimatedVisibility(
-                    visible = showLoader,
-                    enter = fadeIn(
-                        animationSpec = tween(LOADER_FADE_MS),
-                    ),
-                ) {
-                    CircularProgressIndicator()
-                }
-        }
-
-        // Footer remains anchored to the bottom.
-        AnimatedVisibility(
-            visibleState = logoState,
-            enter = fadeIn(
-                animationSpec = tween(LOGO_FADE_MS),
-            ),
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(bottom = footerBottomPadding),
-        ) {
-            Image(
-                painter = painterResource(R.drawable.kaidoc_logo_footer),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
+            // Footer height is reserved from the first frame too
+            Box(
                 modifier = Modifier
-                    .width(footerLogoWidth)
-                    .aspectRatio(4.5f),
-            )
+                    .padding(vertical = footerPadding)
+                    .size(width = footerLogoWidth, height = footerLogoWidth / 4.5f),
+            ) {
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = logoState.targetState,
+                    enter = fadeIn(tween(LOGO_FADE_MS)),
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.kaidoc_logo_footer),
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+            }
         }
     }
 }
