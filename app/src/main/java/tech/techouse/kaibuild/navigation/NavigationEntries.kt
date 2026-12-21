@@ -1,8 +1,12 @@
 package tech.techouse.kaibuild.navigation
 
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.ui.NavDisplay
 import tech.techouse.kaibuild.features.splash.SplashScreen
 import tech.techouse.kaibuild.navigation.compose.LocalNavigator
 import tech.techouse.kaibuild.designsystem.components.toolbar.HomeNavKey
@@ -14,24 +18,32 @@ import tech.techouse.kaibuild.onboarding.presentation.OnBoardingRoute
 
 fun EntryProviderScope<NavKey>.appNavigationEntries(resultStore: ResultStore) {
 
-    entry<SplashNavKey> {
+    entry<SplashNavKey>(
+        metadata = NavDisplay.transitionSpec {
+            EnterTransition.None togetherWith ExitTransition.None
+        } + NavDisplay.popTransitionSpec {
+            EnterTransition.None togetherWith ExitTransition.None
+        } + NavDisplay.predictivePopTransitionSpec { _ ->
+            EnterTransition.None togetherWith ExitTransition.None
+        },
+    ) {
         val navigator = LocalNavigator.current
         SplashScreen(
             toLoginScreen = {
                 navigator.navigateAndClearBackStack(LoginNavKey)
             },
             toOnBoardingScreen = {
-                navigator.navigate(OnBoardingNavKey)
+                navigator.navigateAndClearBackStack(OnBoardingNavKey)
             },
             toHomeScreen = {
-                navigator.navigate(HomeNavKey)
+                navigator.navigateAndClearBackStack(HomeNavKey)
             }
         )
     }
 
     entry<OnBoardingNavKey> {
         val navigator = LocalNavigator.current
-        OnBoardingRoute() { navigator.navigate(LoginNavKey) }
+        OnBoardingRoute() { navigator.navigateAndClearBackStack(LoginNavKey) }
 
     }
 

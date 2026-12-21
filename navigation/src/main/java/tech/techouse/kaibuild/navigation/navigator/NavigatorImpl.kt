@@ -1,5 +1,6 @@
 package tech.techouse.kaibuild.navigation.navigator
 
+import android.util.Log
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import kotlin.reflect.KClass

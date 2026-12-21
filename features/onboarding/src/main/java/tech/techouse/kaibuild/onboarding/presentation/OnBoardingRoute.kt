@@ -1,10 +1,18 @@
 package tech.techouse.kaibuild.onboarding.presentation
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +32,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
@@ -48,7 +57,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.isSpecified
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.ContentScale
@@ -66,16 +74,17 @@ import org.koin.androidx.compose.koinViewModel
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 import tech.techouse.kaibuild.onboarding.PagerIndicator
 import tech.techouse.kaibuild.onboarding.R
-import tech.techouse.kaibuild.onboarding.components.OnboardingHeader
-import tech.techouse.kaibuild.onboarding.components.cornerGlows
+import tech.techouse.kaibuild.onboarding.presentation.components.OnboardingHeader
 import tech.techouse.kaibuild.onboarding.domain.model.OnboardingPage
 import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
+import androidx.compose.ui.graphics.graphicsLayer
 import tech.techouse.kaibuild.core.presentation.utils.adaptive.KaiBuildAdaptivePreviews
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.OnboardingArrangement
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.rememberOnboardingSpec
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.shadowOffset
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.sheetShape
 import tech.techouse.kaibuild.onboarding.presentation.components.GlowBackground
+import kotlin.math.abs
 
 private const val BloomPage = 1
 
@@ -206,102 +215,115 @@ private fun OnboardingMediaPane(
     horizontalPadding: Dp,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier) {
-        OnboardingHeader(
-            showSkip = showSkip,
-            onSkip = onSkip,
+    Box(modifier) {
+        // Fills the whole pane, so the circles can spill around the image
+        BloomGlow(
+            pagerState = pagerState,
+            modifier = Modifier.matchParentSize(),
         )
 
-        BoxWithConstraints(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(
-                    horizontal = horizontalPadding,
-                    vertical = KaiBuildTheme.spacing.medium,
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            val painters = pages.map { painterResource(it.imageRes) }
-            val smallestAspectRatio =
-                painters.minOfOrNull { it.aspectRatio() } ?: 1f
-
-            // Fit the pager by both width and height.
-            val pagerWidth = minOf(
-                maxWidth,
-                maxHeight * smallestAspectRatio,
+        Column(Modifier.fillMaxSize()) {
+            OnboardingHeader(
+                showSkip = showSkip,
+                onSkip = onSkip,
             )
 
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.width(pagerWidth),
-                pageSpacing = KaiBuildTheme.spacing.large,
-            ) { position ->
-                BloomingImage(
-                    painter = painters[position],
-                    bloomActive = position == BloomPage &&
-                            pagerState.settledPage == BloomPage,
-                )
+            OnboardingPager(
+                pages = pages,
+                pagerState = pagerState,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = horizontalPadding,
+                        vertical = KaiBuildTheme.spacing.medium,
+                    ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun OnboardingPager(
+    pages: List<OnboardingPage>,
+    pagerState: PagerState,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(
+        modifier = modifier,
+        contentAlignment = Alignment.Center,
+    ) {
+        val painters = pages.map { painterResource(it.imageRes) }
+        val smallestAspectRatio = painters.minOfOrNull { it.aspectRatio() } ?: 1f
+
+        // Fit the pager by both width and height.
+        val pagerWidth = minOf(
+            maxWidth,
+            maxHeight * smallestAspectRatio,
+        )
+        // The tallest image defines the height, and it never changes while swiping
+        val pagerHeight = pagerWidth / smallestAspectRatio
+
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.size(width = pagerWidth, height = pagerHeight),
+            pageSpacing = KaiBuildTheme.spacing.large,
+        ) { position ->
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center, // shorter images sit in the middle
+            ) {
+                OnboardingImage(painter = painters[position])
             }
         }
     }
 }
-
-// -----------------------------------------------------------------------------
-// Blooming image
-// -----------------------------------------------------------------------------
-
 @Composable
-private fun BloomingImage(
-    painter: Painter,
-    bloomActive: Boolean,
+private fun BloomGlow(
+    pagerState: PagerState,
     modifier: Modifier = Modifier,
 ) {
-    val bloom = remember {
-        Animatable(0f)
-    }
+    val landed = pagerState.settledPage == BloomPage
 
-    LaunchedEffect(bloomActive) {
-        if (bloomActive) {
-            bloom.animateTo(
-                targetValue = 0.8f,
-                animationSpec = tween(
-                    durationMillis = 2500,
-                    easing = LinearOutSlowInEasing,
-                ),
-            )
+    // Timed part: blooms slowly after landing, and reverses from wherever
+    // it currently is as soon as we leave (retargeting is automatic).
+    val entered = animateFloatAsState(
+        targetValue = if (landed) 1f else 0f,
+        animationSpec = if (landed) {
+            tween(durationMillis = 2500, easing = LinearOutSlowInEasing)
         } else {
-            bloom.snapTo(0f)
-        }
-    }
+            tween(durationMillis = 250)
+        },
+        label = "bloomEntered",
+    )
 
-    if (bloomActive) {
-        GlowBackground(Modifier.fillMaxWidth()) {
-            Image(
-                painter = painter,
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(KaiBuildTheme.spacing.extraLarge),),
-                contentScale = ContentScale.FillWidth
-            )
-        }
-    } else {
-        Image(
-            painter = painter,
-            contentDescription = null,
-            modifier = modifier
-                .fillMaxWidth()
-                .clip(
-                    RoundedCornerShape(KaiBuildTheme.spacing.extraLarge),
-                ),
-            contentScale = ContentScale.FillWidth,
-        )
-    }
-
-
+    GlowBackground(
+        modifier = modifier,
+        bloom = {
+            // Gesture part: 1 when exactly on the bloom page, 0 one page away.
+            // Read during draw, so swiping doesn't recompose anything.
+            val position = pagerState.currentPage + pagerState.currentPageOffsetFraction
+            val proximity = (1f - abs(position - BloomPage)).coerceIn(0f, 1f)
+            entered.value * proximity
+        },
+    )
+}
+@Composable
+private fun OnboardingImage(
+    painter: Painter,
+    modifier: Modifier = Modifier,
+) {
+    Image(
+        painter = painter,
+        contentDescription = null,
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(KaiBuildTheme.spacing.extraLarge)),
+        contentScale = ContentScale.FillWidth,
+    )
 }
 
+private val GlowInset = 24.dp
 
 private fun Painter.aspectRatio(): Float =
     intrinsicSize
@@ -493,16 +515,25 @@ private fun OnboardingFooter(
                     alignSelf(FlexAlignSelf.Stretch)
                 },
             shape = RoundedCornerShape(spacing.small),
-        ) {
-            Text(
-                text = stringResource(
-                    if (isLastPage) {
-                        R.string.onboarding_get_started
-                    } else {
-                        R.string.onboarding_next
-                    },
-                ),
-            )
+        )  {
+            AnimatedContent(
+                targetState = isLastPage,
+                transitionSpec = {
+                    (fadeIn(tween(220, delayMillis = 90)) +
+                            slideInVertically(tween(220, delayMillis = 90)) { it / 2 })
+                        .togetherWith(
+                            fadeOut(tween(90)) +
+                                    slideOutVertically(tween(90)) { -it / 2 }
+                        )
+                },
+                label = "onboarding_button_text",
+            ) { last ->
+                Text(
+                    text = stringResource(
+                        if (last) R.string.onboarding_get_started else R.string.onboarding_next,
+                    ),
+                )
+            }
         }
     }
 }

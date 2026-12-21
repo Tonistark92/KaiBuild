@@ -1,4 +1,4 @@
-package tech.techouse.kaibuild.onboarding.components
+package tech.techouse.kaibuild.onboarding.presentation.components
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind

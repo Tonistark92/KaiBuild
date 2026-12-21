@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
@@ -37,7 +38,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -106,13 +110,19 @@ fun SplashScreen(
 fun SplashContent(
     onFinished: () -> Unit = {},
 ) {
-    val logoState = remember {
-        MutableTransitionState(false)
-    }
+    var logoVisible by remember { mutableStateOf(false) }
+    var showLoader by remember { mutableStateOf(false) }
 
-    var showLoader by remember {
-        mutableStateOf(false)
-    }
+    val logoProgress by animateFloatAsState(
+        targetValue = if (logoVisible) 1f else 0f,
+        animationSpec = tween(LOGO_EXPANSION_MS, easing = FastOutSlowInEasing),
+        label = "logoProgress",
+    )
+    val loaderAlpha by animateFloatAsState(
+        targetValue = if (showLoader) 1f else 0f,
+        animationSpec = tween(LOADER_FADE_MS),
+        label = "loaderAlpha",
+    )
 
     val context = LocalContext.current
 
@@ -125,17 +135,13 @@ fun SplashContent(
 
     LaunchedEffect(Unit) {
         delay(START_DELAY_MS.milliseconds)
+        logoVisible = true
 
-        logoState.targetState = true
-
-        snapshotFlow {
-            logoState.currentState && logoState.isIdle
-        }.first { it }
-
+        // Wait for the logo animation to finish
+        delay(maxOf(LOGO_FADE_MS, LOGO_EXPANSION_MS).milliseconds)
         delay(AFTER_LOGO_DELAY_MS.milliseconds)
 
         showLoader = true
-
         delay(LOADER_VISIBLE_MS.milliseconds)
 
         onFinished()
@@ -145,7 +151,6 @@ fun SplashContent(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
-            .safeDrawingPadding(), // status bar, nav bar, cutouts
     ) {
         val isCompactHeight = maxHeight < 480.dp
         val isCompactWidth = maxWidth < 360.dp
@@ -172,72 +177,85 @@ fun SplashContent(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Takes the space left above the footer, so they never overlap
+
             Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center,
+                modifier = Modifier.fillMaxSize(),
             ) {
+                // Main content: centered relative to the full available screen.
                 Column(
-                    // Scrolls only if it doesn't fit (large font, split screen)
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    AnimatedVisibility(
-                        visibleState = logoState,
-                        enter = fadeIn(tween(LOGO_FADE_MS)) + expandHorizontally(
-                            animationSpec = tween(LOGO_EXPANSION_MS, easing = FastOutSlowInEasing),
-                            expandFrom = Alignment.CenterHorizontally,
-                        ),
+                    // Logo and tagline: existing animation preserved.
+                    Column(
+                        modifier = Modifier
+                            .drawWithContent {
+                                val inset = size.width * (1f - logoProgress) / 2f
+
+                                clipRect(
+                                    left = inset,
+                                    right = size.width - inset,
+                                ) {
+                                    this@drawWithContent.drawContent()
+                                }
+                            }
+                            .graphicsLayer {
+                                alpha = logoProgress
+                            },
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Image(
-                                painter = painterResource(R.drawable.kaidoc_logo),
-                                contentDescription = null,
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier
-                                    .width(mainLogoWidth)
-                                    .aspectRatio(3.14f),
-                            )
-                            Text(
-                                text = stringResource(R.string.keep_every_project_moving),
-                                color = Color.Black,
-                                fontSize = if (isCompactWidth) 16.sp else 18.sp,
-                                fontWeight = FontWeight.W500,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 24.dp),
-                            )
-                        }
+                        Image(
+                            painter = painterResource(R.drawable.kaidoc_logo),
+                            contentDescription = null,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier
+                                .width(mainLogoWidth)
+                                .aspectRatio(3.14f),
+                        )
+
+                        Text(
+                            text = stringResource(R.string.keep_every_project_moving),
+                            color = Color.Black,
+                            fontSize = if (isCompactWidth) 16.sp else 18.sp,
+                            fontWeight = FontWeight.W500,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 24.dp),
+                        )
                     }
 
                     Spacer(Modifier.height(contentSpacing))
 
-                    // Space is always reserved, so nothing moves
+                    // Loader: its space is reserved even when invisible.
                     Box(
                         modifier = Modifier.size(loaderSize),
                         contentAlignment = Alignment.Center,
                     ) {
-                        androidx.compose.animation.AnimatedVisibility(
-                            visible = showLoader,
-                            enter = fadeIn(tween(LOADER_FADE_MS)),
-                        ) {
-                            CircularProgressIndicator(Modifier.size(loaderSize))
-                        }
+                        CircularProgressIndicator(
+                            modifier = Modifier
+                                .size(loaderSize)
+                                .graphicsLayer {
+                                    alpha = loaderAlpha
+                                },
+                        )
                     }
                 }
-            }
 
-            // Footer height is reserved from the first frame too
-            Box(
-                modifier = Modifier
-                    .padding(vertical = footerPadding)
-                    .size(width = footerLogoWidth, height = footerLogoWidth / 4.5f),
-            ) {
-                androidx.compose.animation.AnimatedVisibility(
-                    visible = logoState.targetState,
-                    enter = fadeIn(tween(LOGO_FADE_MS)),
+                // Footer: independently anchored to the bottom.
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(vertical = footerPadding)
+                        .size(
+                            width = footerLogoWidth,
+                            height = footerLogoWidth / 4.5f,
+                        )
+                        .graphicsLayer {
+                            alpha = logoProgress
+                        },
                 ) {
                     Image(
                         painter = painterResource(R.drawable.kaidoc_logo_footer),
@@ -247,6 +265,7 @@ fun SplashContent(
                     )
                 }
             }
+
         }
     }
 }

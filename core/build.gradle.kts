@@ -20,7 +20,7 @@ val localProperties = Properties()
 project.rootProject.file("local.properties").takeIf { it.canRead() }?.let { file ->
     FileInputStream(file).use { localProperties.load(it) }
 }
-fun configValue(name: String): String =
+fun configValue(name: String, defaultValue: String = "https://localhost/"): String =
     (
             localProperties.getProperty(name)
                 ?: properties.getProperty(name)
@@ -29,6 +29,7 @@ fun configValue(name: String): String =
         ?.trim()
         ?.removeSurrounding("\"")
         ?.takeIf { it.isNotEmpty() }
+        ?: defaultValue.takeIf { it.isNotEmpty() }
         ?: throw GradleException(
             "$name is missing. Add $name to local.properties, config, or gradle.properties."
         )

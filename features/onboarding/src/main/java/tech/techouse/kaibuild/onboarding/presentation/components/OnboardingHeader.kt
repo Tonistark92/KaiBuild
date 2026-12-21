@@ -1,7 +1,8 @@
-package tech.techouse.kaibuild.onboarding.components
+package tech.techouse.kaibuild.onboarding.presentation.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -12,6 +13,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,13 +22,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -41,9 +46,17 @@ fun OnboardingHeader(
     modifier: Modifier = Modifier,
     horizontalPadding: Dp = KaiBuildTheme.spacing.medium,
 ) {
-    // Flip the slide direction manually for RTL.
     val slideSign =
         if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
+
+    val skipProgress by animateFloatAsState(
+        targetValue = if (showSkip) 1f else 0f,
+        animationSpec = tween(
+            durationMillis = if (showSkip) 350 else 250,
+            easing = FastOutSlowInEasing,
+        ),
+        label = "skipProgress",
+    )
 
     Row(
         modifier = modifier
@@ -54,52 +67,27 @@ fun OnboardingHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painter = painterResource(
-                tech.techouse.kaibuild.core.R.drawable.kaibuild_img
-            ),
+            painter = painterResource(tech.techouse.kaibuild.core.R.drawable.kaibuild_img),
             contentDescription = null,
-            modifier = Modifier.size(
-                width = 120.dp,
-                height = 25.dp,
-            ),
+            modifier = Modifier.size(width = 120.dp, height = 25.dp),
             contentScale = ContentScale.Fit,
         )
 
-        AnimatedVisibility(
-            visible = showSkip,
-            enter = fadeIn(tween(300)) + slideInHorizontally(
-                animationSpec = tween(
-                    350,
-                    easing = FastOutSlowInEasing,
-                ),
-                initialOffsetX = { it / 2 * slideSign },
-            ),
-            exit = fadeOut(tween(250)) + slideOutHorizontally(
-                animationSpec = tween(
-                    350,
-                    easing = FastOutSlowInEasing,
-                ),
-                targetOffsetX = { it / 2 * slideSign },
-            ),
-        ) {
-            Text(
-                text = stringResource(R.string.skip),
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.Medium,
-                ),
-                color = KaiBuildTheme.colorscheme.tertiary,
-                modifier = Modifier
-                    .clip(
-                        RoundedCornerShape(
-                            KaiBuildTheme.spacing.extraSmall
-                        )
-                    )
-                    .clickable(onClick = onSkip)
-                    .minimumInteractiveComponentSize()
-                    .padding(
-                        horizontal = KaiBuildTheme.spacing.small,
-                    ),
-            )
-        }
+        Text(
+            text = stringResource(R.string.skip),
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
+            color = KaiBuildTheme.colorscheme.tertiary,
+            modifier = Modifier
+                // Fade + slide, but the space stays reserved
+                .graphicsLayer {
+                    alpha = skipProgress
+                    translationX = (1f - skipProgress) * (size.width / 2f) * slideSign
+                }
+                .then(if (showSkip) Modifier else Modifier.clearAndSetSemantics {})
+                .clip(RoundedCornerShape(KaiBuildTheme.spacing.extraSmall))
+                .clickable(enabled = showSkip, onClick = onSkip)
+                .minimumInteractiveComponentSize()
+                .padding(horizontal = KaiBuildTheme.spacing.small),
+        )
     }
 }
