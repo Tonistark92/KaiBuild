@@ -1,6 +1,13 @@
 package tech.techouse.kaibuild.core.presentation.utils
 
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.window.core.layout.WindowSizeClass
 import androidx.window.layout.DisplayFeature
 import androidx.window.layout.FoldingFeature
 
@@ -39,3 +46,24 @@ val FoldingFeature.isVertical: Boolean
  */
 val FoldingFeature.isHorizontal: Boolean
     get() = orientation == FoldingFeature.Orientation.HORIZONTAL
+
+
+enum class KaiBuildWidthClass { SmallPhone, Compact, Medium, Expanded }  // replaces KaiBuildTypographySize
+
+@Composable
+fun rememberKaiBuildWidthClass(): KaiBuildWidthClass {
+    val windowInfo = LocalWindowInfo.current
+    val density = LocalDensity.current
+    val widthClass by remember(windowInfo, density) {
+        derivedStateOf {
+            val widthDp = windowInfo.containerSize.width / density.density
+            when {
+                widthDp < 360 -> KaiBuildWidthClass.SmallPhone
+                widthDp < WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND -> KaiBuildWidthClass.Compact
+                widthDp < WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND -> KaiBuildWidthClass.Medium
+                else -> KaiBuildWidthClass.Expanded
+            }
+        }
+    }
+    return widthClass
+}

@@ -67,7 +67,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
-import tech.techouse.kaibuild.core.presentation.utils.PreviewAtPreviewSize
 import tech.techouse.kaibuild.core.presentation.utils.rememberIsLandscape
 import tech.techouse.kaibuild.core.presentation.utils.rememberIsMediumOrWider
 import tech.techouse.kaibuild.designsystem.DefaultKaiBuildSpacing
@@ -404,7 +403,6 @@ private fun OnboardingText(
         Text(
             text = stringResource(page.titleResId),
             style = typography.titleMedium,
-            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
 
@@ -487,7 +485,6 @@ private fun OnboardingFooter(
 @Preview(name = "Tablet landscape", widthDp = 1280, heightDp = 800, showBackground = true)
 @Composable
 private fun OnBoardingContentPreview() {
-    PreviewAtPreviewSize {
         KaiBuildTheme {
             OnBoardingContent(
                 pages = listOf(
@@ -510,5 +507,4 @@ private fun OnBoardingContentPreview() {
                 onFinished = {},
             )
         }
-    }
 }

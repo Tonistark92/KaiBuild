@@ -12,6 +12,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import tech.techouse.kaibuild.core.presentation.utils.KaiBuildWidthClass
+import tech.techouse.kaibuild.core.presentation.utils.rememberKaiBuildWidthClass
 
 
 // ------------------------------------------------------------
@@ -168,12 +170,13 @@ object KaiBuildTheme {
 @Composable
 fun KaiBuildTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    widthClassOverride: KaiBuildWidthClass? = null,
     content: @Composable () -> Unit,
 ) {
     // Adaptive values
-    val layout = rememberKaiBuildLayout()
-    val typographySize = rememberKaiBuildTypographySize()
-    val typography = kaiBuildTypography(typographySize)
+    val widthClass = widthClassOverride ?: rememberKaiBuildWidthClass()
+    val typography = kaiBuildTypography(widthClass)
+    val layout = kaiBuildLayout(widthClass)
 
     // Material 3 color scheme
     val colorScheme = if (darkTheme) {
@@ -191,6 +194,7 @@ fun KaiBuildTheme(
 
     CompositionLocalProvider(
         LocalKaiBuildColors provides colors,
+        LocalKaiBuildTypography provides typography,
         LocalKaiBuildSpacing provides DefaultKaiBuildSpacing,
         LocalKaiBuildLayout provides layout,
         LocalKaiBuildShapes provides DefaultKaiBuildShapes,

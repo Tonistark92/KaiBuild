@@ -3,13 +3,13 @@ package tech.techouse.kaibuild.designsystem
 import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
 import androidx.compose.foundation.style.Style
 import androidx.compose.material3.Typography
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import tech.techouse.kaibuild.core.presentation.utils.KaiBuildWidthClass
 
 val KaiBuildFontFamily = FontFamily(
     Font(R.font.poppins_light, FontWeight.Light),
@@ -19,12 +19,9 @@ val KaiBuildFontFamily = FontFamily(
     Font(R.font.poppins_bold, FontWeight.Bold),
 )
 
-enum class KaiBuildTypographySize {
-    SmallPhone,
-    Compact,
-    Medium,
-    Expanded,
-}
+// ---------------------------------------------------------------------------------------------
+// Style builders
+// ---------------------------------------------------------------------------------------------
 
 private fun headingStyle(
     fontSize: Int,
@@ -61,128 +58,140 @@ private fun labelStyle(
 )
 
 /**
- * Scales font size and line height together
- * to preserve their proportions.
+ * Scales font size and line height together to preserve their proportions.
+ * Assumes both are specified (they always are in the builders above).
  */
 private fun TextStyle.scaled(factor: Float) = copy(
     fontSize = fontSize * factor,
     lineHeight = lineHeight * factor,
 )
 
+// ---------------------------------------------------------------------------------------------
+// Base scale: Compact (the Figma phone design). Every other class derives from it.
+// ---------------------------------------------------------------------------------------------
+
 private val CompactTypography = Typography(
+    // Display
     displayLarge = headingStyle(40, 48, FontWeight.Light),
     displayMedium = headingStyle(36, 43, FontWeight.Light),
     displaySmall = headingStyle(32, 38, FontWeight.Light),
 
+    // Headlines
     headlineLarge = headingStyle(32, 38),
     headlineMedium = headingStyle(26, 31),
     headlineSmall = headingStyle(23, 28),
 
+    // Titles
     titleLarge = headingStyle(23, 28),
     titleMedium = headingStyle(20, 24),
     titleSmall = headingStyle(16, 19),
 
+    // Body
     bodyLarge = bodyStyle(13, 20),
     bodyMedium = bodyStyle(13, 20),
     bodySmall = bodyStyle(11, 17),
 
+    // Labels
     labelLarge = labelStyle(13, 16),
     labelMedium = labelStyle(12, 15),
     labelSmall = labelStyle(11, 14),
 )
 
-private val SmallPhoneTypography = CompactTypography.copy(
-    displayLarge = CompactTypography.displayLarge.scaled(0.90f),
-    displayMedium = CompactTypography.displayMedium.scaled(0.90f),
-    displaySmall = CompactTypography.displaySmall.scaled(0.90f),
+/**
+ * Derives a scale from the base by role GROUP. Every group has a default of 1x, so a role can
+ * never be forgotten: if a screen uses titleMedium, it is covered by `title`.
+ * Labels stay fixed on purpose (small UI text should not grow with the window).
+ */
+private fun Typography.scaledBy(
+    display: Float = 1f,
+    headline: Float = 1f,
+    title: Float = 1f,
+    body: Float = 1f,
+) = copy(
+    displayLarge = displayLarge.scaled(display),
+    displayMedium = displayMedium.scaled(display),
+    displaySmall = displaySmall.scaled(display),
 
-    headlineLarge = CompactTypography.headlineLarge.scaled(0.90f),
-    headlineMedium = CompactTypography.headlineMedium.scaled(0.95f),
-    headlineSmall = CompactTypography.headlineSmall.scaled(0.95f),
+    headlineLarge = headlineLarge.scaled(headline),
+    headlineMedium = headlineMedium.scaled(headline),
+    headlineSmall = headlineSmall.scaled(headline),
+
+    titleLarge = titleLarge.scaled(title),
+    titleMedium = titleMedium.scaled(title),
+    titleSmall = titleSmall.scaled(title),
+
+    bodyLarge = bodyLarge.scaled(body),
+    bodyMedium = bodyMedium.scaled(body),
+    bodySmall = bodySmall.scaled(body),
 )
 
-private val MediumTypography = CompactTypography.copy(
-    displayLarge = CompactTypography.displayLarge.scaled(1.10f),
-    displayMedium = CompactTypography.displayMedium.scaled(1.10f),
-    displaySmall = CompactTypography.displaySmall.scaled(1.10f),
-
-    headlineLarge = CompactTypography.headlineLarge.scaled(1.10f),
-    headlineMedium = CompactTypography.headlineMedium.scaled(1.10f),
-    headlineSmall = CompactTypography.headlineSmall.scaled(1.10f),
+// Factors are starting points: tune them with design.
+private val SmallPhoneTypography = CompactTypography.scaledBy(
+    display = 0.90f,
+    headline = 0.92f,
 )
 
-private val ExpandedTypography = CompactTypography.copy(
-    displayLarge = CompactTypography.displayLarge.scaled(1.25f),
-    displayMedium = CompactTypography.displayMedium.scaled(1.25f),
-    displaySmall = CompactTypography.displaySmall.scaled(1.25f),
+private val MediumTypography = CompactTypography.scaledBy(
+    display = 1.10f,
+    headline = 1.10f,
+    title = 1.10f,
+)
 
-    headlineLarge = CompactTypography.headlineLarge.scaled(1.25f),
-    headlineMedium = CompactTypography.headlineMedium.scaled(1.25f),
-    headlineSmall = CompactTypography.headlineSmall.scaled(1.25f),
-
-    titleLarge = CompactTypography.titleLarge.scaled(1.15f),
+private val ExpandedTypography = CompactTypography.scaledBy(
+    display = 1.25f,
+    headline = 1.25f,
+    title = 1.20f,
+    body = 1.10f,
 )
 
 /**
- * Returns the Material typography configuration for the given window category.
+ * Returns the Material typography for the given width class.
+ * Used by the theme: MaterialTheme(typography = kaiBuildTypography(widthClass), ...)
  */
 fun kaiBuildTypography(
-    size: KaiBuildTypographySize,
+    size: KaiBuildWidthClass,
 ): Typography = when (size) {
-    KaiBuildTypographySize.SmallPhone -> SmallPhoneTypography
-    KaiBuildTypographySize.Compact -> CompactTypography
-    KaiBuildTypographySize.Medium -> MediumTypography
-    KaiBuildTypographySize.Expanded -> ExpandedTypography
+    KaiBuildWidthClass.SmallPhone -> SmallPhoneTypography
+    KaiBuildWidthClass.Compact -> CompactTypography
+    KaiBuildWidthClass.Medium -> MediumTypography
+    KaiBuildWidthClass.Expanded -> ExpandedTypography
 }
 
-/**
- * Reads the current screen-width category.
- *
- * This uses LocalConfiguration instead of the newer media-query APIs,
- * keeping the implementation compatible with older Compose UI versions.
- */
-@Composable
-fun rememberKaiBuildTypographySize(): KaiBuildTypographySize {
-    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+/** The typography the theme resolved for the current width class. Styles read this. */
+internal val LocalKaiBuildTypography = staticCompositionLocalOf { CompactTypography }
 
-    return when {
-        screenWidthDp < 360 -> KaiBuildTypographySize.SmallPhone
-        screenWidthDp < 600 -> KaiBuildTypographySize.Compact
-        screenWidthDp < 840 -> KaiBuildTypographySize.Medium
-        else -> KaiBuildTypographySize.Expanded
-    }
-}
+// ---------------------------------------------------------------------------------------------
+// Style API roles (experimental).
+// One Style per text role. Styles hold no sizes of their own: they read whatever typography the
+// theme resolved for the current width class, so there is a single breakpoint source.
+// NOTE: Material `Text(style = ...)` takes a TextStyle, not a Style. For standalone text use
+// KaiBuildTheme.typography.x; apply these with Modifier.styleable on containers.
+// ---------------------------------------------------------------------------------------------
 
-/**
- * Foundation Style API roles.
- *
- * These roles use the base compact typography. For adaptive typography,
- * use MaterialTheme.typography inside composables.
- */
 @OptIn(ExperimentalFoundationStyleApi::class)
 object KaiBuildTextStyles {
 
-    val displayLarge = role(CompactTypography.displayLarge)
-    val displayMedium = role(CompactTypography.displayMedium)
-    val displaySmall = role(CompactTypography.displaySmall)
+    val displayLarge = role { displayLarge }
+    val displayMedium = role { displayMedium }
+    val displaySmall = role { displaySmall }
 
-    val headlineLarge = role(CompactTypography.headlineLarge)
-    val headlineMedium = role(CompactTypography.headlineMedium)
-    val headlineSmall = role(CompactTypography.headlineSmall)
+    val headlineLarge = role { headlineLarge }
+    val headlineMedium = role { headlineMedium }
+    val headlineSmall = role { headlineSmall }
 
-    val titleLarge = role(CompactTypography.titleLarge)
-    val titleMedium = role(CompactTypography.titleMedium)
-    val titleSmall = role(CompactTypography.titleSmall)
+    val titleLarge = role { titleLarge }
+    val titleMedium = role { titleMedium }
+    val titleSmall = role { titleSmall }
 
-    val bodyLarge = role(CompactTypography.bodyLarge)
-    val bodyMedium = role(CompactTypography.bodyMedium)
-    val bodySmall = role(CompactTypography.bodySmall)
+    val bodyLarge = role { bodyLarge }
+    val bodyMedium = role { bodyMedium }
+    val bodySmall = role { bodySmall }
 
-    val labelLarge = role(CompactTypography.labelLarge)
-    val labelMedium = role(CompactTypography.labelMedium)
-    val labelSmall = role(CompactTypography.labelSmall)
+    val labelLarge = role { labelLarge }
+    val labelMedium = role { labelMedium }
+    val labelSmall = role { labelSmall }
 
-    private fun role(style: TextStyle): Style = Style {
-        textStyle(style)
+    private fun role(slot: Typography.() -> TextStyle): Style = Style {
+        textStyle(LocalKaiBuildTypography.currentValue.slot())
     }
 }

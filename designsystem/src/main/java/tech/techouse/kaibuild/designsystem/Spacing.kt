@@ -1,4 +1,3 @@
-
 package tech.techouse.kaibuild.designsystem
 
 import androidx.compose.runtime.Composable
@@ -6,6 +5,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import tech.techouse.kaibuild.core.presentation.utils.KaiBuildWidthClass
 import tech.techouse.kaibuild.core.presentation.utils.rememberIsExpandedOrWider
 import tech.techouse.kaibuild.core.presentation.utils.rememberIsMediumOrWider
 
@@ -58,6 +58,17 @@ internal val LocalKaiBuildLayout =
     staticCompositionLocalOf {
         CompactLayout
     }
+
+fun kaiBuildLayout(size: KaiBuildWidthClass): KaiBuildLayout = when (size) {
+    KaiBuildWidthClass.SmallPhone -> KaiBuildLayout(
+        DefaultKaiBuildSpacing.medium,
+        480.dp
+    )
+
+    KaiBuildWidthClass.Compact -> CompactLayout
+    KaiBuildWidthClass.Medium -> MediumLayout
+    KaiBuildWidthClass.Expanded -> ExpandedLayout
+}
 
 @Composable
 internal fun rememberKaiBuildLayout(): KaiBuildLayout {
