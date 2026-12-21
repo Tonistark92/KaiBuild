@@ -1,7 +1,6 @@
-package tech.techouse.kaibuild.core.presentation.utils
+package tech.techouse.kaibuild.core.presentation.utils.adaptive
 
-
-
+import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
@@ -60,6 +59,7 @@ private fun calculateKaiBuildWindowSize(widthDp: Int): KaiBuildWindowSize =
  * Recalculates when the window configuration changes,
  * including rotation and multi-window resizing.
  */
+@SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
 fun rememberKaiBuildWindowInfo(): KaiBuildWindowInfo {
     val configuration = LocalConfiguration.current

@@ -4,6 +4,7 @@ package tech.techouse.kaibuild.designsystem.styles
 import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
 import androidx.compose.foundation.style.stylePropertyOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -29,7 +30,7 @@ object KaiBuildStyleProperties {
 
     val shape = stylePropertyOf<Shape>(
         name = "KaiBuild.Shape",
-        defaultValue = { androidx.compose.ui.graphics.RectangleShape },
+        defaultValue = { RectangleShape },
     )
 
     // Dimensions

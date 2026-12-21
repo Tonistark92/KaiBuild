@@ -1,4 +1,4 @@
-package tech.techouse.kaibuild.core.presentation.utils
+package tech.techouse.kaibuild.core.presentation.utils.adaptive
 
 
 import androidx.compose.foundation.layout.Box

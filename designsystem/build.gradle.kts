@@ -32,6 +32,7 @@ dependencies {
     implementation(project(":core"))
     // Compose BOM
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.window.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
 
     // AndroidX

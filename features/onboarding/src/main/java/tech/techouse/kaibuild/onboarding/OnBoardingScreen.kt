@@ -57,7 +57,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
@@ -67,13 +66,16 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
-import tech.techouse.kaibuild.core.presentation.utils.rememberIsLandscape
-import tech.techouse.kaibuild.core.presentation.utils.rememberIsMediumOrWider
-import tech.techouse.kaibuild.designsystem.DefaultKaiBuildSpacing
-import tech.techouse.kaibuild.designsystem.KaiBuildTheme
+import tech.techouse.kaibuild.core.presentation.utils.adaptive.rememberIsLandscape
+import tech.techouse.kaibuild.core.presentation.utils.adaptive.rememberIsMediumOrWider
 import tech.techouse.kaibuild.onboarding.components.OnboardingHeader
 import tech.techouse.kaibuild.onboarding.components.cornerGlows
 import tech.techouse.kaibuild.onboarding.domain.model.OnboardingPage
+import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
+import tech.techouse.kaibuild.designsystem.components.text.KaiBuildText
+import tech.techouse.kaibuild.designsystem.styles.typography.KaiBuildTextStyles
+import tech.techouse.kaibuild.designsystem.theme.DefaultKaiBuildSpacing
+import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 
 // ------------------------------------------------------------------------------------------
 // 1. DECISIONS: one place that turns "what kind of window is this" into "what layout do I use"
@@ -388,6 +390,7 @@ private fun OnboardingTexts(pages: List<OnboardingPage>, currentPage: Int) {
     }
 }
 
+@OptIn(ExperimentalFoundationStyleApi::class)
 @Composable
 private fun OnboardingText(
     page: OnboardingPage,
@@ -414,6 +417,11 @@ private fun OnboardingText(
             color = KaiBuildTheme.colorscheme.onBackground.copy(alpha = 0.7f),
             textAlign = TextAlign.Center,
         )
+
+        Spacer(Modifier.height(spacing.small))
+
+
+        KaiBuildText("Hello", style = KaiBuildTextStyles.titleMedium)
     }
 }
 

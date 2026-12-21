@@ -1,4 +1,4 @@
-package tech.techouse.kaibuild.designsystem
+package tech.techouse.kaibuild.designsystem.foundations.color
 
 
 import androidx.compose.ui.graphics.Color
