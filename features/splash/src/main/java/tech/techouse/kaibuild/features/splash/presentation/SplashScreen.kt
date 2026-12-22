@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -36,15 +35,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
+import tech.techouse.kaibuild.designsystem.components.text.TitleText
+import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 import tech.techouse.kaibuild.features.splash.R
 import tech.techouse.kaibuild.features.splash.presentation.adaptutil.splashSpec
 import kotlin.time.Duration.Companion.milliseconds
@@ -74,7 +72,7 @@ fun SplashScreen(
         },
     )
 
-    SideEffect (splashDestination, animFinished) {
+    SideEffect(splashDestination, animFinished) {
         if (!animFinished || hasNavigated) return@SideEffect
 
         when (splashDestination) {
@@ -201,23 +199,15 @@ fun SplashContent(
                                 .width(spec.mainLogoWidth)
                                 .aspectRatio(3.14f),
                         )
-
-                        Text(
-                            text = stringResource(
-                                R.string.keep_every_project_moving,
-                            ),
-                            color = Color.Black,
-                            fontSize = if (spec.isCompactWidth) {
-                                16.sp
-                            } else {
-                                18.sp
-                            },
-                            fontWeight = FontWeight.W500,
-                            textAlign = TextAlign.Center,
+                        TitleText(
+                            text = stringResource(R.string.keep_every_project_moving),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 24.dp),
+                                .padding(horizontal = KaiBuildTheme.spacing.large),
+                            color = KaiBuildTheme.colors.text.body,
+                            textAlign = TextAlign.Center,
                         )
+
                     }
 
                     Spacer(

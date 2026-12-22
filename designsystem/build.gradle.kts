@@ -31,6 +31,7 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(libs.androidx.foundation)
     implementation(libs.kotlinx.serialization.json)
     // Compose BOM
     implementation(platform(libs.androidx.compose.bom))

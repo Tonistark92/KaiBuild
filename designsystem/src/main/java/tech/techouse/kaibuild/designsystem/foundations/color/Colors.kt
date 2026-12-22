@@ -19,9 +19,11 @@ data class KaiBuildColors(
     val status: StatusColors,
     val static: StaticColors,
     val action: ActionColors,
+    val navigation: NavigationColors,
     val gradiant: GradiantColors,
     val textField: TextFieldColors,
     val media: MediaColors,
+    val indicator: IndicatorColors,
 )
 
 /**
@@ -38,6 +40,12 @@ data class TextColors(
     val disabled: Color,
 )
 
+
+@Immutable
+data class IndicatorColors(
+    val active: Color,
+    val inactive: Color,
+)
 /**
  * General application surfaces.
  */
@@ -59,6 +67,7 @@ data class BorderColors(
     val subtle: Color,
     val strong: Color,
     val focus: Color,
+    val unFocus: Color,
 )
 
 /**
@@ -70,6 +79,8 @@ data class IconColors(
     val secondary: Color,
     val muted: Color,
     val inactive: Color,
+    val active: Color,
+    val success: Color,          // new
 )
 
 /**
@@ -79,8 +90,9 @@ data class IconColors(
 data class StatusRole(
     val main: Color,
     val onMain: Color,
-    val container: Color,
+    val container: Color,        // soft: cards, chips
     val onContainer: Color,
+    val containerStrong: Color,  // stronger: alerts, OTP error field
 )
 
 /**
@@ -95,7 +107,10 @@ data class StatusColors(
     val warning: StatusRole,
     val info: StatusRole,
     val error: StatusRole,
+    val loading: StatusRole,
+    val neutral: StatusRole,     // new: "insufficient data"
 )
+
 
 /**
  * Colors that remain visually constant across light and dark themes.
@@ -112,18 +127,31 @@ data class StaticColors(
  */
 @Immutable
 data class ActionColors(
+    val primary: Color,          // new
+    val onPrimary: Color,        // new
     val primaryHover: Color,
     val primaryPressed: Color,
+    val disabledContainer: Color,  // new
+    val onDisabled: Color,         // new
 )
 
 /**
- * Hero banners and promotional sections.
+ * main banners and promotional sections.
  */
 @Immutable
 data class GradiantColors(
     val gradientStart: Color,
     val gradientEnd: Color,
-    val chipBorder: Color,
+    val surfaceBorder: Color,
+)
+
+@Immutable
+data class NavigationColors(
+    val selectedContainer: Color,
+    val selectedIcon: Color,
+    val selectedLabel: Color,
+    val unselectedIcon: Color,
+    val unselectedLabel: Color,
 )
 
 /**
@@ -136,7 +164,6 @@ data class TextFieldColors(
 )
 
 /**
- * Video player and media overlay colors.
  *
  * These colors are designed for use over media content,
  * rather than ordinary application surfaces.
@@ -147,8 +174,10 @@ data class MediaColors(
     val onMediaMuted: Color,
     val scrim: Color,
     val glass: Color,
+    val onGlass: Color,
     val glassBorder: Color,
     val glassChip: Color,
     val indicatorInactive: Color,
+    val indicatorActive: Color,
     val buttonContainer: Color,
 )

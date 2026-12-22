@@ -63,8 +63,12 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import tech.techouse.kaibuild.core.presentation.utils.adaptive.KaiBuildAdaptivePreviews
 import tech.techouse.kaibuild.designsystem.components.animation.SlideFadeContent
+import tech.techouse.kaibuild.designsystem.components.button.PrimaryButton
+import tech.techouse.kaibuild.designsystem.components.button.PrimaryButtonStyle
+import tech.techouse.kaibuild.designsystem.components.text.BodyText
+import tech.techouse.kaibuild.designsystem.components.text.TitleText
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
-import tech.techouse.kaibuild.onboarding.PagerIndicator
+import tech.techouse.kaibuild.onboarding.presentation.components.PagerIndicator
 import tech.techouse.kaibuild.onboarding.R
 import tech.techouse.kaibuild.onboarding.domain.model.OnboardingPage
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.OnboardingArrangement
@@ -429,24 +433,9 @@ private fun OnboardingText(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            text = stringResource(page.titleResId),
-            style = typography.titleMedium,
-            textAlign = TextAlign.Center,
-        )
-
-        Spacer(
-            Modifier.height(spacing.small),
-        )
-
-        Text(
-            text = stringResource(page.descriptionResId),
-            style = typography.bodyLarge,
-            color = KaiBuildTheme.colorscheme.onBackground.copy(
-                alpha = 0.7f,
-            ),
-            textAlign = TextAlign.Center,
-        )
+        TitleText(stringResource(page.titleResId), textAlign = TextAlign.Center)
+        Spacer(Modifier.height(KaiBuildTheme.spacing.small))
+        BodyText(stringResource(page.descriptionResId), textAlign = TextAlign.Center)
     }
 }
 
@@ -480,30 +469,44 @@ private fun OnboardingFooter(
             spacing = spacing.extraSmall,
         )
 
-        Button(
-            onClick = onAction,
-            modifier = Modifier
-                .height(52.dp)
-                .flex {
-                    grow(1f)
-                    alignSelf(FlexAlignSelf.Stretch)
-                },
-            shape = RoundedCornerShape(spacing.small),
-        )  {
-            SlideFadeContent(
-                targetState = isLastPage,
-                label = "onboarding_button_text",
-            ) { last ->
+//        PrimaryButton(
+//            onClick = onAction,
+//            modifier = Modifier
+//                .height(52.dp)
+//                .flex {
+//                    grow(1f)
+//                    alignSelf(FlexAlignSelf.Stretch)
+//                },
+//            style = PrimaryButtonStyle(
+//                height = 52.dp,
+//                shape = RoundedCornerShape(spacing.small),
+//            ),
+//        ) {
+//            SlideFadeContent(
+//                targetState = isLastPage,
+//                label = "onboarding_button_text",
+//            ) { last ->
+//                Text(
+//                    text = stringResource(
+//                        if (last) {
+//                            R.string.onboarding_get_started
+//                        } else {
+//                            R.string.onboarding_next
+//                        },
+//                    ),
+//                )
+//            }
+//        }
 
-                Text(
-                    text = stringResource(
-                        if (last) {
-                            R.string.onboarding_get_started
-                        } else {
-                            R.string.onboarding_next
-                        },
-                    ),
-                )
+        PrimaryButton(
+            onClick = onAction,
+            modifier = Modifier.flex {
+                grow(1f)
+                alignSelf(FlexAlignSelf.Stretch)
+            },
+        ) {
+            SlideFadeContent(targetState = isLastPage, label = "onboarding_button_text") { last ->
+                Text(stringResource(if (last) R.string.onboarding_get_started else R.string.onboarding_next))
             }
         }
     }

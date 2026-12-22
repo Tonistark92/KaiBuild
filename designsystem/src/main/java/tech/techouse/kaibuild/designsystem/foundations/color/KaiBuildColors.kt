@@ -1,198 +1,249 @@
+
 package tech.techouse.kaibuild.designsystem.foundations.color
 
-
-
-import androidx.compose.ui.graphics.Color
-
-internal val KaiBuildLightColors =
-    KaiBuildColors(
-        text = TextColors(
-            primary = KaiBuildPalette.Neutral.neutral900,
-            heading = KaiBuildPalette.Brand.navy900,
-            body = KaiBuildPalette.Neutral.neutral700,
-            secondary = KaiBuildPalette.Neutral.textSecondary,
-            muted = KaiBuildPalette.Neutral.neutral600,
-            placeholder = KaiBuildPalette.Neutral.neutral600,
-            disabled = KaiBuildPalette.Neutral.textPrimaryGray,
+internal val KaiBuildLightColors = KaiBuildColors(
+    text = TextColors(
+        primary = KaiBuildPalette.Slate.slate950,
+        heading = KaiBuildPalette.Slate.slate950,
+        body = KaiBuildPalette.Slate.slate700,
+        secondary = KaiBuildPalette.Slate.slate600,
+        muted = KaiBuildPalette.Slate.slate500,
+        placeholder = KaiBuildPalette.Slate.slate500,
+        disabled = KaiBuildPalette.Slate.slate500,
+    ),
+    background = BackgroundColors(
+        canvas = KaiBuildPalette.Slate.slate100,
+        surface = KaiBuildPalette.Neutral.white,
+        surfaceVariant = KaiBuildPalette.Slate.slate50,
+        elevated = KaiBuildPalette.Neutral.neutral100,
+        card = KaiBuildPalette.Neutral.white,
+    ),
+    border = BorderColors(
+        default = KaiBuildPalette.Slate.slate200,
+        subtle = KaiBuildPalette.Neutral.grayBorder,
+        strong = KaiBuildPalette.Neutral.neutral300,
+        focus = KaiBuildPalette.Brand.blue500,
+        unFocus = KaiBuildPalette.Slate.slate200,
+    ),
+    icon = IconColors(
+        primary = KaiBuildPalette.Neutral.neutral700,
+        secondary = KaiBuildPalette.Neutral.neutral400,
+        muted = KaiBuildPalette.Neutral.neutral500,
+        inactive = KaiBuildPalette.Neutral.neutral400,
+        active = KaiBuildPalette.Brand.blue700,
+        success = KaiBuildPalette.Green.teal700,
+    ),
+    status = StatusColors(
+        success = StatusRole(
+            main = KaiBuildPalette.Green.green650,
+            onMain = KaiBuildPalette.Neutral.white,
+            container = KaiBuildPalette.Green.green50,
+            onContainer = KaiBuildPalette.Green.green900,
+            containerStrong = KaiBuildPalette.Green.green100,
         ),
-
-        background = BackgroundColors(
-            canvas = Color(0xFFEEF3F6),
-            surface = KaiBuildPalette.Neutral.white,
-            surfaceVariant = KaiBuildPalette.Neutral.neutral150,
-            elevated = KaiBuildPalette.Neutral.neutral100,
-            card = KaiBuildPalette.Neutral.white,
+        warning = StatusRole(
+            main = KaiBuildPalette.Amber.amber700,
+            onMain = KaiBuildPalette.Neutral.white,
+            container = KaiBuildPalette.Amber.amber50,
+            onContainer = KaiBuildPalette.Amber.amber900,
+            containerStrong = KaiBuildPalette.Amber.amber200,
         ),
-
-        border = BorderColors(
-            default = KaiBuildPalette.Neutral.neutral400,
-            subtle = KaiBuildPalette.Neutral.grayBorder,
-            strong = KaiBuildPalette.Neutral.neutral300,
-            focus = KaiBuildPalette.Brand.blue500,
+        info = StatusRole(
+            main = KaiBuildPalette.Status.lightInfoMain,
+            onMain = KaiBuildPalette.Neutral.white,
+            container = KaiBuildPalette.Brand.blue50,
+            onContainer = KaiBuildPalette.Slate.slate700,
+            containerStrong = KaiBuildPalette.Brand.blue100,
         ),
-
-        icon = IconColors(
-            primary = KaiBuildPalette.Neutral.neutral700,
-            secondary = KaiBuildPalette.Neutral.neutral400,
-            muted = KaiBuildPalette.Neutral.neutral500,
-            inactive = KaiBuildPalette.Neutral.neutral400,
+        error = StatusRole(
+            main = KaiBuildPalette.Red.red700,
+            onMain = KaiBuildPalette.Neutral.white,
+            container = KaiBuildPalette.Red.red50,
+            onContainer = KaiBuildPalette.Red.red800,
+            containerStrong = KaiBuildPalette.Red.red200,
         ),
-
-        status = StatusColors(
-            success = StatusRole(
-                main = KaiBuildPalette.Green.green700,
-                onMain = KaiBuildPalette.Neutral.white,
-                container = KaiBuildPalette.Green.green100,
-                onContainer = KaiBuildPalette.Green.green700,
-            ),
-            warning = StatusRole(
-                main = KaiBuildPalette.Amber.amber500,
-                onMain = Color(0xFF2A2D2D),
-                container = KaiBuildPalette.Amber.amber100,
-                onContainer = Color(0xFF5C3B00),
-            ),
-            info = StatusRole(
-                main = Color(0xFF1769AA),
-                onMain = KaiBuildPalette.Neutral.white,
-                container = KaiBuildPalette.Brand.blue100,
-                onContainer = KaiBuildPalette.Brand.navy900,
-            ),
-            error = StatusRole(
-                main = KaiBuildPalette.Red.red700,
-                onMain = KaiBuildPalette.Neutral.white,
-                container = KaiBuildPalette.Red.red100,
-                onContainer = KaiBuildPalette.Red.red950,
-            ),
+        loading = StatusRole(
+            main = KaiBuildPalette.Brand.blue600,
+            onMain = KaiBuildPalette.Neutral.white,
+            container = KaiBuildPalette.Brand.blue50,
+            onContainer = KaiBuildPalette.Slate.slate700,
+            containerStrong = KaiBuildPalette.Brand.blue100,
         ),
-
-        static = StaticColors(
-            white = KaiBuildPalette.Neutral.white,
-            black = KaiBuildPalette.Neutral.black,
-            transparent = KaiBuildPalette.Alpha.transparent,
+        neutral = StatusRole(
+            main = KaiBuildPalette.Slate.slate500,
+            onMain = KaiBuildPalette.Neutral.white,
+            container = KaiBuildPalette.Slate.slate100,
+            onContainer = KaiBuildPalette.Slate.slate700,
+            containerStrong = KaiBuildPalette.Slate.slate200,
         ),
+    ),
+    static = StaticColors(
+        white = KaiBuildPalette.Neutral.white,
+        black = KaiBuildPalette.Neutral.black,
+        transparent = KaiBuildPalette.Alpha.transparent,
+    ),
+    action = ActionColors(
+        primary = KaiBuildPalette.Brand.blue600,
+        onPrimary = KaiBuildPalette.Neutral.white,
+        primaryHover = KaiBuildPalette.Brand.blue700,
+        primaryPressed = KaiBuildPalette.Brand.blue800,
+        disabledContainer = KaiBuildPalette.Slate.slate200,
+        onDisabled = KaiBuildPalette.Slate.slate500,
+    ),
+    navigation = NavigationColors(
+        selectedContainer = KaiBuildPalette.Brand.blue50,
+        selectedIcon = KaiBuildPalette.Brand.blue700,
+        selectedLabel = KaiBuildPalette.Brand.blue800,
+        unselectedIcon = KaiBuildPalette.Slate.slate600,
+        unselectedLabel = KaiBuildPalette.Slate.slate600,
+    ),
+    indicator = IndicatorColors(
+        active = KaiBuildPalette.Brand.blue600,     // same as action.primary
+        inactive = KaiBuildPalette.Slate.slate200,  // #D5E0E7, the grey dots in your screenshot
+    ),
+    gradiant = GradiantColors(
+        gradientStart = KaiBuildPalette.Brand.GradiantStart,
+        gradientEnd = KaiBuildPalette.Brand.GradiantEnd,
+        surfaceBorder = KaiBuildPalette.Alpha.white20,
+    ),
+    textField = TextFieldColors(
+        container = KaiBuildPalette.Neutral.white,
+        disabledContainer = KaiBuildPalette.Neutral.neutral100,
+    ),
+    media = MediaColors(
+        onMedia = KaiBuildPalette.Neutral.white,
+        onMediaMuted = KaiBuildPalette.Alpha.white90,
+        scrim = KaiBuildPalette.Alpha.black,
+        glass = KaiBuildPalette.Alpha.white12,
+        onGlass = KaiBuildPalette.Neutral.white,
+        glassBorder = KaiBuildPalette.Alpha.white18,
+        glassChip = KaiBuildPalette.Alpha.white15,
+        indicatorInactive = KaiBuildPalette.Neutral.white,
+        indicatorActive = KaiBuildPalette.Neutral.white,
+        buttonContainer = KaiBuildPalette.Neutral.white,
+    ),
+)
 
-        action = ActionColors(
-            primaryHover = KaiBuildPalette.Brand.blue700,
-            primaryPressed = KaiBuildPalette.Brand.blue800,
+internal val KaiBuildDarkColors = KaiBuildColors(
+    text = TextColors(
+        primary = KaiBuildPalette.Neutral.darkTextPrimary,
+        heading = KaiBuildPalette.Neutral.darkTextPrimary,
+        body = KaiBuildPalette.Neutral.darkTextSecondary,
+        secondary = KaiBuildPalette.Neutral.darkTextSecondary,
+        muted = KaiBuildPalette.Neutral.darkTextMuted,
+        placeholder = KaiBuildPalette.Neutral.darkTextMuted,
+        disabled = KaiBuildPalette.Neutral.darkTextMuted,
+    ),
+    background = BackgroundColors(
+        canvas = KaiBuildPalette.Neutral.dark950,
+        surface = KaiBuildPalette.Neutral.dark900,
+        surfaceVariant = KaiBuildPalette.Neutral.dark800,
+        elevated = KaiBuildPalette.Neutral.dark850,
+        card = KaiBuildPalette.Neutral.dark900,
+    ),
+    border = BorderColors(
+        default = KaiBuildPalette.Neutral.dark700,
+        subtle = KaiBuildPalette.Neutral.dark800,
+        strong = KaiBuildPalette.Neutral.dark700,
+        focus = KaiBuildPalette.Brand.blue400,
+        unFocus = KaiBuildPalette.Neutral.dark700,
+    ),
+    icon = IconColors(
+        primary = KaiBuildPalette.Neutral.darkTextPrimary,
+        secondary = KaiBuildPalette.Neutral.darkTextSecondary,
+        muted = KaiBuildPalette.Neutral.darkTextMuted,
+        inactive = KaiBuildPalette.Neutral.dark700,
+        active = KaiBuildPalette.Brand.blue400,
+        success = KaiBuildPalette.Status.successMain,
+    ),
+    status = StatusColors(
+        success = StatusRole(
+            main = KaiBuildPalette.Status.successMain,
+            onMain = KaiBuildPalette.Status.successOnMain,
+            container = KaiBuildPalette.Status.successContainer,
+            onContainer = KaiBuildPalette.Status.successOnContainer,
+            containerStrong = KaiBuildPalette.Status.successContainerStrong,
         ),
-
-        gradiant = GradiantColors(
-            gradientStart = KaiBuildPalette.Brand.GradiantStart,
-            gradientEnd = KaiBuildPalette.Brand.GradiantEnd,
-            chipBorder = KaiBuildPalette.Alpha.white20,
+        warning = StatusRole(
+            main = KaiBuildPalette.Status.warningMain,
+            onMain = KaiBuildPalette.Status.warningOnMain,
+            container = KaiBuildPalette.Status.warningContainer,
+            onContainer = KaiBuildPalette.Status.warningOnContainer,
+            containerStrong = KaiBuildPalette.Status.warningContainerStrong,
         ),
-
-        textField = TextFieldColors(
-            container = KaiBuildPalette.Neutral.white,
-            disabledContainer = KaiBuildPalette.Neutral.neutral100,
+        info = StatusRole(
+            main = KaiBuildPalette.Status.infoMain,
+            onMain = KaiBuildPalette.Status.infoOnMain,
+            container = KaiBuildPalette.Status.infoContainer,
+            onContainer = KaiBuildPalette.Status.infoOnContainer,
+            containerStrong = KaiBuildPalette.Status.infoContainerStrong,
         ),
-
-        media = MediaColors(
-            onMedia = KaiBuildPalette.Neutral.white,
-            onMediaMuted = KaiBuildPalette.Alpha.white90,
-            scrim = KaiBuildPalette.Alpha.black,
-            glass = KaiBuildPalette.Alpha.white12,
-            glassBorder = KaiBuildPalette.Alpha.white18,
-            glassChip = KaiBuildPalette.Alpha.white15,
-            indicatorInactive = KaiBuildPalette.Neutral.white,
-            buttonContainer = KaiBuildPalette.Neutral.white,
+        error = StatusRole(
+            main = KaiBuildPalette.Status.errorMain,
+            onMain = KaiBuildPalette.Status.errorOnMain,
+            container = KaiBuildPalette.Status.errorContainer,
+            onContainer = KaiBuildPalette.Status.errorOnContainer,
+            containerStrong = KaiBuildPalette.Status.errorContainerStrong,
         ),
-    )
-
-
-
-
-internal val KaiBuildDarkColors =
-    KaiBuildColors(
-        text = TextColors(
-            primary = KaiBuildPalette.Neutral.darkTextPrimary,
-            heading = KaiBuildPalette.Neutral.darkTextPrimary,
-            body = KaiBuildPalette.Neutral.darkTextSecondary,
-            secondary = KaiBuildPalette.Neutral.darkTextSecondary,
-            muted = KaiBuildPalette.Neutral.darkTextMuted,
-            placeholder = KaiBuildPalette.Neutral.darkTextMuted,
-            disabled = KaiBuildPalette.Neutral.darkTextMuted,
+        loading = StatusRole(
+            main = KaiBuildPalette.Status.loadingMain,
+            onMain = KaiBuildPalette.Status.loadingOnMain,
+            container = KaiBuildPalette.Status.loadingContainer,
+            onContainer = KaiBuildPalette.Status.loadingOnContainer,
+            containerStrong = KaiBuildPalette.Status.loadingContainerStrong,
         ),
-
-        background = BackgroundColors(
-            canvas = KaiBuildPalette.Neutral.dark950,
-            surface = KaiBuildPalette.Neutral.dark900,
-            surfaceVariant = KaiBuildPalette.Neutral.dark800,
-            elevated = KaiBuildPalette.Neutral.dark850,
-            card = KaiBuildPalette.Neutral.dark900,
+        neutral = StatusRole(
+            main = KaiBuildPalette.Neutral.darkTextMuted,
+            onMain = KaiBuildPalette.Neutral.dark950,
+            container = KaiBuildPalette.Neutral.dark800,
+            onContainer = KaiBuildPalette.Neutral.darkTextSecondary,
+            containerStrong = KaiBuildPalette.Neutral.dark700,
         ),
+    ),
 
-        border = BorderColors(
-            default = KaiBuildPalette.Neutral.dark700,
-            subtle = KaiBuildPalette.Neutral.dark800,
-            strong = KaiBuildPalette.Neutral.dark700,
-            focus = KaiBuildPalette.Brand.blue400,
-        ),
-
-        icon = IconColors(
-            primary = KaiBuildPalette.Neutral.darkTextPrimary,
-            secondary = KaiBuildPalette.Neutral.darkTextSecondary,
-            muted = KaiBuildPalette.Neutral.darkTextMuted,
-            inactive = KaiBuildPalette.Neutral.dark700,
-        ),
-
-        status = StatusColors(
-            success = StatusRole(
-                main = Color(0xFF3BBF88),
-                onMain = Color(0xFF10251D),
-                container = Color(0xFF194B38),
-                onContainer = Color(0xFFB8E3C8),
-            ),
-            warning = StatusRole(
-                main = Color(0xFFF6C15E),
-                onMain = Color(0xFF30230A),
-                container = Color(0xFF51401D),
-                onContainer = Color(0xFFFFDFA3),
-            ),
-            info = StatusRole(
-                main = Color(0xFF70B9F3),
-                onMain = Color(0xFF10283B),
-                container = Color(0xFF183D5A),
-                onContainer = Color(0xFFD2E9F9),
-            ),
-            error = StatusRole(
-                main = Color(0xFFFF8A80),
-                onMain = Color(0xFF3B0A08),
-                container = Color(0xFF5C1E1A),
-                onContainer = Color(0xFFFFDAD6),
-            ),
-        ),
-
-        static = StaticColors(
-            white = KaiBuildPalette.Neutral.white,
-            black = KaiBuildPalette.Neutral.black,
-            transparent = KaiBuildPalette.Alpha.transparent,
-        ),
-
-        action = ActionColors(
-            primaryHover = KaiBuildPalette.Brand.blue300,
-            primaryPressed = KaiBuildPalette.Brand.blue400,
-        ),
-
-        gradiant = GradiantColors(
-            gradientStart = KaiBuildPalette.Brand.GradiantStart,
-            gradientEnd = KaiBuildPalette.Brand.GradiantEnd,
-            chipBorder = KaiBuildPalette.Alpha.white20,
-        ),
-
-        textField = TextFieldColors(
-            container = KaiBuildPalette.Neutral.dark850,
-            disabledContainer = KaiBuildPalette.Neutral.dark800,
-        ),
-
-        media = MediaColors(
-            onMedia = KaiBuildPalette.Neutral.white,
-            onMediaMuted = KaiBuildPalette.Alpha.white90,
-            scrim = KaiBuildPalette.Alpha.black,
-            glass = KaiBuildPalette.Alpha.white12,
-            glassBorder = KaiBuildPalette.Alpha.white18,
-            glassChip = KaiBuildPalette.Alpha.white15,
-            indicatorInactive = KaiBuildPalette.Neutral.white,
-            buttonContainer = KaiBuildPalette.Neutral.white,
-        ),
-    )
+    indicator = IndicatorColors(
+        active = KaiBuildPalette.Brand.blue400,
+        inactive = KaiBuildPalette.Neutral.dark700,
+    ),
+    static = StaticColors(
+        white = KaiBuildPalette.Neutral.white,
+        black = KaiBuildPalette.Neutral.black,
+        transparent = KaiBuildPalette.Alpha.transparent,
+    ),
+    action = ActionColors(
+        primary = KaiBuildPalette.Brand.blue400,
+        onPrimary = KaiBuildPalette.Neutral.dark950,
+        primaryHover = KaiBuildPalette.Brand.blue300,
+        primaryPressed = KaiBuildPalette.Brand.blue400,
+        disabledContainer = KaiBuildPalette.Neutral.dark700,
+        onDisabled = KaiBuildPalette.Neutral.darkTextMuted,
+    ),
+    navigation = NavigationColors(
+        selectedContainer = KaiBuildPalette.Status.infoContainerStrong,
+        selectedIcon = KaiBuildPalette.Brand.blue300,
+        selectedLabel = KaiBuildPalette.Brand.blue200,
+        unselectedIcon = KaiBuildPalette.Neutral.darkTextMuted,
+        unselectedLabel = KaiBuildPalette.Neutral.darkTextMuted,
+    ),
+    gradiant = GradiantColors(
+        gradientStart = KaiBuildPalette.Brand.GradiantStart,
+        gradientEnd = KaiBuildPalette.Brand.GradiantEnd,
+        surfaceBorder = KaiBuildPalette.Alpha.white20,
+    ),
+    textField = TextFieldColors(
+        container = KaiBuildPalette.Neutral.dark850,
+        disabledContainer = KaiBuildPalette.Neutral.dark800,
+    ),
+    media = MediaColors(
+        onMedia = KaiBuildPalette.Neutral.white,
+        onMediaMuted = KaiBuildPalette.Alpha.white90,
+        scrim = KaiBuildPalette.Alpha.black,
+        glass = KaiBuildPalette.Alpha.white12,
+        onGlass = KaiBuildPalette.Neutral.white,
+        glassBorder = KaiBuildPalette.Alpha.white18,
+        glassChip = KaiBuildPalette.Alpha.white15,
+        indicatorInactive = KaiBuildPalette.Neutral.white,
+        indicatorActive = KaiBuildPalette.Neutral.white,
+        buttonContainer = KaiBuildPalette.Neutral.white,
+    ),
+)

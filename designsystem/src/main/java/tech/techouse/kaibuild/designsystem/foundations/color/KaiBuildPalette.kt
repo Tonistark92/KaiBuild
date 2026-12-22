@@ -1,5 +1,5 @@
-package tech.techouse.kaibuild.designsystem.foundations.color
 
+package tech.techouse.kaibuild.designsystem.foundations.color
 
 import androidx.compose.ui.graphics.Color
 
@@ -14,13 +14,13 @@ internal object KaiBuildPalette {
 
     object Brand {
         // Primary KaiBuild blue
-        val blue50 = Color(0xFFEAF5FC)
+        val blue50 = Color(0xFFEAF5FB)
         val blue100 = Color(0xFFD2E9F9)
         val blue200 = Color(0xFFA3D4F2)
         val blue300 = Color(0xFF70B9E8)
         val blue400 = Color(0xFF3D9DDD)
         val blue500 = Color(0xFF0681D5)
-        val blue600 = Color(0xFF0681D5)
+        val blue600 = Color(0xFF016FBA)
         val blue700 = Color(0xFF015A95)
         val blue800 = Color(0xFF014876)
         val blue900 = Color(0xFF003653)
@@ -29,7 +29,7 @@ internal object KaiBuildPalette {
         val navy900 = Color(0xFF021528)
         val navy800 = Color(0xFF111C2C)
 
-        // Gradiant banner
+        // Gradient banner
         val GradiantStart = Color(0xFF04385E)
         val GradiantEnd = Color(0xFF0170BA)
     }
@@ -79,13 +79,33 @@ internal object KaiBuildPalette {
         val green700 = Color(0xFF216744)
         val green800 = Color(0xFF137333)
         val green300 = Color(0xFF34C38F)
+
+        val green50 = Color(0xFFECF8F1)
+        val green650 = Color(0xFF147D4D)
+        val green900 = Color(0xFF0D422B)
+        val teal700 = Color(0xFF006E6A)
         val green100 = Color(0xFFB8E3C8)
         val greenAlpha = Color(0x9C00A0A0)
+    }
+
+    object Slate {
+        val slate50 = Color(0xFFF6F9FB)
+        val slate100 = Color(0xFFEEF3F6)
+        val slate200 = Color(0xFFD5E0E7)
+        val slate500 = Color(0xFF6D818F)
+        val slate600 = Color(0xFF536875)
+        val slate700 = Color(0xFF3D505D)
+        val slate950 = Color(0xFF152B37)
     }
 
     object Amber {
         val amber500 = Color(0xFFF1B44C)
         val amber100 = Color(0xFFFFC693)
+
+        val amber50 = Color(0xFFFFF8E8)
+        val amber200 = Color(0xFFF9D890)
+        val amber700 = Color(0xFF8A5A00)
+        val amber900 = Color(0xFF5A3A00)
     }
 
     object Red {
@@ -93,6 +113,10 @@ internal object KaiBuildPalette {
         val red700 = Color(0xFFB42318)
         val red100 = Color(0xFFFFDAD6)
         val red950 = Color(0xFF410002)
+
+        val red50 = Color(0xFFFEF3F2)
+        val red200 = Color(0xFFFECACA)
+        val red800 = Color(0xFF7A271A)
 
         // Brand danger accent
         val danger = Color(0xFFFF383C)
@@ -105,6 +129,52 @@ internal object KaiBuildPalette {
     object Info {
         val blue500 = Color(0xFF50A5F1)
         val blue700 = Color(0xFF145A66)
+    }
+
+    /**
+     * Semantic status colors used by light and dark themes.
+     *
+     * The dark status roles are intentionally defined here rather than
+     * being hardcoded inside KaiBuildDarkColors.
+     */
+    object Status {
+        // Light-theme info color
+        val lightInfoMain = Color(0xFF1769AA)
+
+        // Success
+        val successMain = Color(0xFF3BBF88)
+        val successOnMain = Color(0xFF10251D)
+        val successContainer = Color(0xFF15382A)
+        val successOnContainer = Color(0xFFB8E3C8)
+        val successContainerStrong = Color(0xFF194B38)
+
+        // Warning
+        val warningMain = Color(0xFFF6C15E)
+        val warningOnMain = Color(0xFF30230A)
+        val warningContainer = Color(0xFF3D3015)
+        val warningOnContainer = Color(0xFFFFDFA3)
+        val warningContainerStrong = Color(0xFF51401D)
+
+        // Info
+        val infoMain = Color(0xFF70B9F3)
+        val infoOnMain = Color(0xFF10283B)
+        val infoContainer = Color(0xFF132F45)
+        val infoOnContainer = Color(0xFFD2E9F9)
+        val infoContainerStrong = Color(0xFF183D5A)
+
+        // Error
+        val errorMain = Color(0xFFFF8A80)
+        val errorOnMain = Color(0xFF3B0A08)
+        val errorContainer = Color(0xFF4A1713)
+        val errorOnContainer = Color(0xFFFFDAD6)
+        val errorContainerStrong = Color(0xFF5C1E1A)
+
+        // Loading shares the info supporting colors.
+        val loadingMain = Brand.blue400
+        val loadingOnMain = infoOnMain
+        val loadingContainer = infoContainer
+        val loadingOnContainer = infoOnContainer
+        val loadingContainerStrong = infoContainerStrong
     }
 
     object Accent {

@@ -1,4 +1,4 @@
-package tech.techouse.kaibuild.onboarding
+package tech.techouse.kaibuild.onboarding.presentation.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -27,8 +27,8 @@ fun PagerIndicator(
     pageCount: Int,
     currentPage: Int,
     modifier: Modifier? = null,
-    activeColor: Color = KaiBuildTheme.colorscheme.primary,
-    inactiveColor: Color = KaiBuildTheme.colors.icon.primary,
+    activeColor: Color = KaiBuildTheme.colors.indicator.active,
+    inactiveColor: Color =  KaiBuildTheme.colors.indicator.inactive,
 
     activeWidth: Dp = 35.dp,
     activeHeight: Dp = 8.dp,
