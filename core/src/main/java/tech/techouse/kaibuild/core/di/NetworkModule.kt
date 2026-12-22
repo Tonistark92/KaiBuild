@@ -22,6 +22,8 @@ import tech.techouse.kaibuild.core.data.datasource.remote.INetworkProvider
 import tech.techouse.kaibuild.core.data.datasource.remote.RetrofitNetworkProvider
 import tech.techouse.kaibuild.core.data.datasource.remote.auth.AuthRefreshApi
 import tech.techouse.kaibuild.core.data.datasource.remote.headers.HeaderInterceptor
+import tech.techouse.kaibuild.core.data.repo.TokenRefreshRepositoryImpl
+import tech.techouse.kaibuild.core.domain.repo.remote.TokenRefreshRepository
 import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlin.jvm.java
@@ -31,7 +33,9 @@ private const val HTTP_CACHE_BYTES = 10L * 1024 * 1024
 
 internal val networkModule = module {
 
-    single<Gson> { GsonBuilder().create() }
+    single<Gson> {
+        GsonBuilder().create()
+    }
 
     single<Json> {
         Json {
@@ -43,21 +47,47 @@ internal val networkModule = module {
     }
 
     // ---- Session ----
-    single { SessionEvents() }
-    single<TokenStore> { DefaultTokenStore(get()) }
+
+    single {
+        SessionEvents()
+    }
+
+    single<TokenStore> {
+        DefaultTokenStore(get())
+    }
 
     // ---- Refresh client ----
-    // No Authenticator and no auth interceptor: a 401 on the refresh call cannot trigger another
-    // refresh. Pinning, timeouts and logging still apply (see baseClient).
-    single<OkHttpClient>(named(REFRESH)) { baseClient(logBodies = false).build() }
+    single<OkHttpClient>(named(REFRESH)) {
+        baseClient(logBodies = false)
+            .addInterceptor(get<HeaderInterceptor>())
+            .build()
+    }
+
+    // ---- Refresh Retrofit ----
+
+    single<Retrofit>(named(REFRESH)) {
+        Retrofit.Builder()
+            .client(get(named(REFRESH)))
+            .baseUrl(BuildConfig.REMOTE_URL)
+            .addConverterFactory(
+                get<Json>().asConverterFactory(
+                    "application/json".toMediaType()
+                )
+            )
+            .build()
+    }
+
+    // ---- Refresh API ----
 
     single<AuthRefreshApi> {
-        Retrofit.Builder()
-            .client(get<OkHttpClient>(named(REFRESH)))
-            .baseUrl(BuildConfig.REMOTE_URL)
-            .addConverterFactory(get<Json>().asConverterFactory("application/json".toMediaType()))
-            .build()
+        get<Retrofit>(named(REFRESH))
             .create(AuthRefreshApi::class.java)
+    }
+    single<TokenRefreshRepository> {
+        TokenRefreshRepositoryImpl(
+            refreshApi = get(),
+            errorHandler = get(),
+        )
     }
 
     single { TokenAuthenticator(get(), get(), get()) }

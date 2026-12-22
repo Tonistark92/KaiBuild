@@ -29,6 +29,10 @@ object NetworkHeaders {
     // Custom headers
     const val X_REQUEST_ID = "X-Request-ID"
     const val X_CORRELATION_ID = "X-Correlation-ID"
+
+
+    const val USE_REFRESH_COOKIE = "X-Use-Refresh-Cookie"
+    const val CAPTURE_REFRESH_COOKIE = "X-Capture-Refresh-Cookie"
 }
 fun noAuthHeaders(): HashMap<String, Any> =
     hashMapOf(

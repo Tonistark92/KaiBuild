@@ -1,3 +1,4 @@
+
 package tech.techouse.kaibuild.core.data.datasource.remote.auth
 
 import kotlinx.coroutines.channels.Channel
@@ -7,14 +8,29 @@ import kotlinx.coroutines.runBlocking
 import tech.techouse.kaibuild.core.domain.repo.local.IPreferenceRepository
 
 /**
- * The single owner of the session tokens. Every token write must go through here,
- * never through preferenceRepository directly, or the in-memory copy goes stale.
+ * The single owner of the session tokens.
+ *
+ * Every token write must go through this interface,
+ * never through IPreferenceRepository directly,
+ * otherwise the in-memory copy can become stale.
  */
 interface TokenStore {
+
     val accessToken: String?
+
     val refreshToken: String?
 
+    /**
+     * Saves the access token and optionally updates the refresh token.
+     * A null refresh token never overwrites the existing one.
+     */
     fun save(access: String, refresh: String?)
+
+    /**
+     * Updates only the refresh token.
+     * The existing access token remains untouched.
+     */
+    fun saveRefreshToken(refresh: String)
 
     fun clear()
 }
@@ -23,27 +39,58 @@ class DefaultTokenStore(
     private val prefs: IPreferenceRepository,
 ) : TokenStore {
 
-    @Volatile private var _access: String? = null
-    @Volatile private var _refresh: String? = null
+    @Volatile
+    private var _access: String? = null
 
-    // Called on OkHttp threads, so blocking reads are fine. Do not call from the main thread.
+    @Volatile
+    private var _refresh: String? = null
+
+    // Called on OkHttp threads. Do not access these blocking getters from the main thread.
     override val accessToken: String?
         get() = _access ?: runBlocking {
-            prefs.getToken().firstOrNull()?.takeIf { it.isNotBlank() }
-        }?.also { _access = it }
+            prefs.getToken()
+                .firstOrNull()
+                ?.takeIf { it.isNotBlank() }
+        }?.also {
+            _access = it
+        }
 
     override val refreshToken: String?
         get() = _refresh ?: runBlocking {
-            prefs.getRefreshToken().firstOrNull()?.takeIf { it.isNotBlank() }
-        }?.also { _refresh = it }
+            prefs.getRefreshToken()
+                .firstOrNull()
+                ?.takeIf { it.isNotBlank() }
+        }?.also {
+            _refresh = it
+        }
 
     @Synchronized
     override fun save(access: String, refresh: String?) {
         _access = access
-        if (refresh != null) _refresh = refresh // never wipe the refresh token with null
+
+        if (refresh != null) {
+            _refresh = refresh
+        }
+
         runBlocking {
             prefs.setToken(access)
-            refresh?.let { prefs.setRefreshToken(it) }
+
+            refresh?.let {
+                prefs.setRefreshToken(it)
+            }
+        }
+    }
+
+    @Synchronized
+    override fun saveRefreshToken(refresh: String) {
+        require(refresh.isNotBlank()) {
+            "Refresh token must not be blank."
+        }
+
+        _refresh = refresh
+
+        runBlocking {
+            prefs.setRefreshToken(refresh)
         }
     }
 
@@ -51,12 +98,17 @@ class DefaultTokenStore(
     override fun clear() {
         _access = null
         _refresh = null
-        runBlocking { prefs.onLogout() }
+
+        runBlocking {
+            prefs.onLogout()
+        }
     }
 }
 
 class SessionEvents {
+
     private val channel = Channel<Unit>(Channel.CONFLATED)
+
     val expired = channel.receiveAsFlow()
 
     fun notifyExpired() {

@@ -98,6 +98,7 @@ material3WindowSizeClass = "1.5.0"
 androidx-window = "1.5.1"
 uiUnit = "1.13.1"
 foundation = "1.13.1"
+firebaseCrashlyticsBuildtools = "3.0.8"
 
 
 [libraries]
@@ -288,6 +289,7 @@ androidx-window-core = { module = "androidx.window:window-core", version.ref = "
 androidx-window = { module = "androidx.window:window", version.ref = "androidx-window" }
 androidx-ui-unit = { group = "androidx.compose.ui", name = "ui-unit", version.ref = "uiUnit" }
 androidx-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
+firebase-crashlytics-buildtools = { group = "com.google.firebase", name = "firebase-crashlytics-buildtools", version.ref = "firebaseCrashlyticsBuildtools" }
 [plugins]
 
 android-application = { id = "com.android.application", version.ref = "agp" }

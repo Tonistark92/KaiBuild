@@ -42,6 +42,11 @@ dependencies {
     implementation(libs.androidx.ui.unit)
     implementation(libs.datastore.preferences.core)
     implementation(libs.androidx.animation)
+    implementation(libs.firebase.crashlytics.buildtools)
+
+    //retrofit
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
 
     // Material
     implementation(libs.material)
