@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="password_requirements_title">يجب أن تحتوي كلمة المرور على:</string>
+
+    <string name="req_length">8 أحرف على الأقل</string>
+    <string name="req_upper">حرف كبير واحد</string>
+    <string name="req_lower">حرف صغير واحد</string>
+    <string name="req_number">رقم واحد</string>
+    <string name="req_symbol">رمز واحد</string>
+    <string name="req_match">كلمتا المرور متطابقتان</string>
+
+
+
+    <!-- Welcome  -->
+    <string name="welcome">مرحباً</string>
+    <string name="welcome_to">مرحباً بك في %1$s</string>
+    <string name="organization_account_description">استخدم الحساب المقدم من مؤسستك.</string>
+    <string name="work_email">البريد الإلكتروني للعمل</string>
+    <string name="email_hint">name@company.com</string>
+    <string name="password">كلمة المرور</string>
+    <string name="password_hint">أدخل كلمة المرور</string>
+    <string name="forgot_password">هل نسيت كلمة المرور؟</string>
+    <string name="sign_in">تسجيل الدخول</string>
+    <string name="organization_managed_access">الوصول مُدار بواسطة المؤسسة</string>
+
+    <!-- Verification Code -->
+    <string name="sending_verification_code">جارٍ إرسال رمز التحقق…</string>
+    <string name="verification_code_sending_to">سيتم إرسال رمز التحقق إلى %1$s.</string>
+    <string name="contact_support">تواصل مع الدعم</string>
+    <string name="try_again">حاول مرة أخرى</string>
+    <string name="connection_retry_message">تأكد من اتصالك بالإنترنت، ثم حاول مرة أخرى. إذا استمرت المشكلة، تواصل مع الدعم.</string>
+    <string name="verification_code_send_failed">تعذر إرسال رمز التحقق</string>
+    <string name="connection_error_message">حدث خطأ ما. تحقق من اتصالك بالإنترنت.</string>
+    <string name="code_expires_in">تنتهي صلاحية الرمز خلال %1$s</string>
+    <string name="check_your_email">تحقق من بريدك الإلكتروني</string>
+    <string name="verification_code_description">أدخل رمز التحقق المكون من 6 أرقام والمرسل إلى %1$s.</string>
+    <string name="verification_code_security_notice">لحمايتك، تنتهي صلاحية الرمز خلال 10 دقائق. ويمكن أن تظل مسجّل الدخول في هذه الجلسة لمدة تصل إلى 7 أيام.</string>
+    <string name="didnt_receive_code">ألم يصلك الرمز؟</string>
+    <string name="verify">تحقق</string>
+    <string name="send_code">إرسال الرمز</string>
+    <string name="verification_code_expired">انتهت صلاحية هذا الرمز. اطلب رمزاً جديداً للمتابعة.</string>
+
+    <!-- Countdown -->
+    <plurals name="resend_in_seconds">
+        <item quantity="zero">أعد الإرسال خلال %1$d ثانية</item>
+        <item quantity="one">أعد الإرسال خلال ثانية واحدة</item>
+        <item quantity="two">أعد الإرسال خلال ثانيتين</item>
+        <item quantity="few">أعد الإرسال خلال %1$d ثوانٍ</item>
+        <item quantity="many">أعد الإرسال خلال %1$d ثانية</item>
+        <item quantity="other">أعد الإرسال خلال %1$d ثانية</item>
+    </plurals>
+
+    <!-- Verification Attempts -->
+    <plurals name="incorrect_code_attempts_left">
+        <item quantity="zero">رمز غير صحيح. لم يتبقَّ أي عدد من المحاولات قبل قفل الدخول.</item>
+        <item quantity="one">رمز غير صحيح. تبقت محاولة واحدة قبل قفل الدخول.</item>
+        <item quantity="two">رمز غير صحيح. تبقت محاولتان قبل قفل الدخول.</item>
+        <item quantity="few">رمز غير صحيح. تبقت %1$d محاولات قبل قفل الدخول.</item>
+        <item quantity="many">رمز غير صحيح. تبقت %1$d محاولة قبل قفل الدخول.</item>
+        <item quantity="other">رمز غير صحيح. تبقت %1$d محاولة قبل قفل الدخول.</item>
+    </plurals>
+
+    <!-- Password Reset -->
+    <string name="update_password">تحديث كلمة المرور</string>
+    <string name="password_reset_welcome">مرحباً بك في %1$s</string>
+    <string name="password_reset_description">يجب على المستخدمين الجدد إعادة تعيين كلمة المرور. اختر كلمة مرور قوية يسهل عليك تذكرها.</string>
+    <string name="new_password">كلمة المرور الجديدة</string>
+    <string name="confirm_password">تأكيد كلمة المرور</string>
+    <string name="confirm_password_hint">أدخل كلمة المرور مرة أخرى</string>
+    <string name="password_updated">تم تحديث كلمة المرور</string>
+    <string name="password_updated_description">كلمة المرور جاهزة الآن. سجّل الدخول للمتابعة إلى %1$s.</string>
+    <string name="back_to_sign_in">العودة إلى تسجيل الدخول</string>
+
+</resources>

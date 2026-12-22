@@ -52,6 +52,7 @@ data class IndicatorColors(
 @Immutable
 data class BackgroundColors(
     val canvas: Color,
+    val screen: Color,
     val surface: Color,
     val surfaceVariant: Color,
     val elevated: Color,

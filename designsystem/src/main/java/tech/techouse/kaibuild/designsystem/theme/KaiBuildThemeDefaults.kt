@@ -61,100 +61,99 @@ val DefaultKaiBuildShapes: KaiBuildShapes = kaiBuildShapes(
 // Material 3 light color scheme
 // ---------------------------------------------------------------------------------------------
 
+private val light = KaiBuildLightColors
+private val dark = KaiBuildDarkColors
+
 val KaiBuildLightColorScheme: ColorScheme = lightColorScheme(
-    primary = KaiBuildPalette.Brand.blue500,
-    onPrimary = KaiBuildPalette.Neutral.white,
+    primary = light.action.primary,
+    onPrimary = light.action.onPrimary,
     primaryContainer = KaiBuildPalette.Brand.blue100,
     onPrimaryContainer = KaiBuildPalette.Brand.navy900,
 
-    secondary = Color(0xFF016FBA),
-    onSecondary = KaiBuildPalette.Neutral.white,
-    secondaryContainer = KaiBuildPalette.Neutral.neutral100,
-    onSecondaryContainer = KaiBuildPalette.Neutral.neutral900,
+    secondary = light.action.primary,
+    onSecondary = light.action.onPrimary,
+    secondaryContainer = light.background.canvas,
+    onSecondaryContainer = light.text.primary,
 
     tertiary = KaiBuildPalette.Accent.teal,
     onTertiary = KaiBuildPalette.Neutral.white,
-    tertiaryContainer = KaiBuildPalette.Neutral.neutral150,
-    onTertiaryContainer = KaiBuildPalette.Brand.navy900,
+    tertiaryContainer = light.background.canvas,
+    onTertiaryContainer = light.text.heading,
 
-    error = KaiBuildPalette.Red.red700,
-    onError = KaiBuildPalette.Neutral.white,
-    errorContainer = KaiBuildPalette.Red.red100,
-    onErrorContainer = KaiBuildPalette.Red.red950,
+    error = light.status.error.main,
+    onError = light.status.error.onMain,
+    errorContainer = light.status.error.containerStrong,
+    onErrorContainer = light.status.error.onContainer,
 
-    background = KaiBuildLightColors.background.canvas,
-    onBackground = KaiBuildLightColors.text.primary,
+    background = light.background.screen,
+    onBackground = light.text.primary,
 
-    surface = KaiBuildLightColors.background.surface,
-    onSurface = KaiBuildLightColors.text.primary,
-    surfaceVariant = KaiBuildLightColors.background.surfaceVariant,
-    onSurfaceVariant = KaiBuildLightColors.text.body,
+    surface = light.background.surface,
+    onSurface = light.text.primary,
+    surfaceVariant = light.background.surfaceVariant,
+    onSurfaceVariant = light.text.body,
 
-    outline = KaiBuildLightColors.border.default,
-    outlineVariant = KaiBuildLightColors.border.strong,
+    outline = light.border.strong,
+    outlineVariant = light.border.default,
     scrim = KaiBuildPalette.Alpha.navyScrim,
 
     inverseSurface = KaiBuildPalette.Brand.navy900,
     inverseOnSurface = KaiBuildPalette.Neutral.neutral50,
     inversePrimary = KaiBuildPalette.Brand.blue200,
 
-    surfaceTint = KaiBuildPalette.Brand.blue500,
-    surfaceDim = Color(0xFFD8DAE0),
-    surfaceBright = KaiBuildPalette.Neutral.white,
-    surfaceContainerLowest = KaiBuildPalette.Neutral.white,
-    surfaceContainerLow = KaiBuildPalette.Neutral.neutral50,
-    surfaceContainer = KaiBuildPalette.Neutral.neutral100,
-    surfaceContainerHigh = Color(0xFFECEEF3),
-    surfaceContainerHighest = KaiBuildPalette.Neutral.neutral200,
+    surfaceTint = light.action.primary,
+    surfaceDim = KaiBuildPalette.Slate.slate200,
+    surfaceBright = light.background.surface,
+    surfaceContainerLowest = light.background.surface,
+    surfaceContainerLow = light.background.surfaceVariant,
+    surfaceContainer = light.background.canvas,
+    surfaceContainerHigh = KaiBuildPalette.Slate.slate200,
+    surfaceContainerHighest = KaiBuildPalette.Neutral.neutral300,
 )
 
-// ---------------------------------------------------------------------------------------------
-// Material 3 dark color scheme
-// ---------------------------------------------------------------------------------------------
-
 val KaiBuildDarkColorScheme: ColorScheme = darkColorScheme(
-    primary = KaiBuildPalette.Brand.blue300,
-    onPrimary = KaiBuildPalette.Brand.navy900,
+    primary = dark.action.primary,
+    onPrimary = dark.action.onPrimary,
     primaryContainer = KaiBuildPalette.Brand.blue800,
     onPrimaryContainer = KaiBuildPalette.Brand.blue100,
 
-    secondary = Color(0xFF8FC8F0),
-    onSecondary = KaiBuildPalette.Neutral.dark950,
-    secondaryContainer = KaiBuildPalette.Neutral.dark800,
-    onSecondaryContainer = KaiBuildPalette.Neutral.darkTextPrimary,
+    secondary = KaiBuildPalette.Brand.blue300,
+    onSecondary = dark.action.onPrimary,
+    secondaryContainer = dark.background.surfaceVariant,
+    onSecondaryContainer = dark.text.primary,
 
-    tertiary = Color(0xFF80C7CF),
+    tertiary = KaiBuildPalette.Accent.tealLight,
     onTertiary = KaiBuildPalette.Neutral.dark950,
-    tertiaryContainer = Color(0xFF244B52),
-    onTertiaryContainer = Color(0xFFC0E9EC),
+    tertiaryContainer = KaiBuildPalette.Accent.tealContainerDark,
+    onTertiaryContainer = KaiBuildPalette.Accent.onTealContainerDark,
 
-    error = Color(0xFFFF8A80),
-    onError = Color(0xFF3B0A08),
-    errorContainer = Color(0xFF5C1E1A),
-    onErrorContainer = Color(0xFFFFDAD6),
+    error = dark.status.error.main,
+    onError = dark.status.error.onMain,
+    errorContainer = dark.status.error.containerStrong,
+    onErrorContainer = dark.status.error.onContainer,
 
-    background = KaiBuildDarkColors.background.canvas,
-    onBackground = KaiBuildDarkColors.text.primary,
+    background = dark.background.screen,
+    onBackground = dark.text.primary,
 
-    surface = KaiBuildDarkColors.background.surface,
-    onSurface = KaiBuildDarkColors.text.primary,
-    surfaceVariant = KaiBuildDarkColors.background.surfaceVariant,
-    onSurfaceVariant = KaiBuildDarkColors.text.body,
+    surface = dark.background.surface,
+    onSurface = dark.text.primary,
+    surfaceVariant = dark.background.surfaceVariant,
+    onSurfaceVariant = dark.text.body,
 
-    outline = KaiBuildDarkColors.border.default,
-    outlineVariant = KaiBuildDarkColors.border.subtle,
-    scrim = Color(0x99000000),
+    outline = dark.border.strong,
+    outlineVariant = dark.border.default,
+    scrim = KaiBuildPalette.Alpha.blackScrim,
 
     inverseSurface = KaiBuildPalette.Neutral.neutral900,
     inverseOnSurface = KaiBuildPalette.Neutral.neutral50,
     inversePrimary = KaiBuildPalette.Brand.blue700,
 
-    surfaceTint = KaiBuildPalette.Brand.blue300,
-    surfaceDim = KaiBuildPalette.Neutral.dark950,
+    surfaceTint = dark.action.primary,
+    surfaceDim = dark.background.canvas,
     surfaceBright = KaiBuildPalette.Neutral.dark700,
-    surfaceContainerLowest = KaiBuildPalette.Neutral.dark950,
-    surfaceContainerLow = KaiBuildPalette.Neutral.dark900,
-    surfaceContainer = KaiBuildPalette.Neutral.dark850,
-    surfaceContainerHigh = KaiBuildPalette.Neutral.dark800,
+    surfaceContainerLowest = dark.background.canvas,
+    surfaceContainerLow = dark.background.surface,
+    surfaceContainer = dark.background.elevated,
+    surfaceContainerHigh = dark.background.surfaceVariant,
     surfaceContainerHighest = KaiBuildPalette.Neutral.dark700,
 )

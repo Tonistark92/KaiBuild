@@ -12,9 +12,10 @@ internal val KaiBuildLightColors = KaiBuildColors(
         disabled = KaiBuildPalette.Slate.slate500,
     ),
     background = BackgroundColors(
-        canvas = KaiBuildPalette.Slate.slate100,
-        surface = KaiBuildPalette.Neutral.white,
-        surfaceVariant = KaiBuildPalette.Slate.slate50,
+        canvas = KaiBuildPalette.Slate.slate50,
+        screen = KaiBuildPalette.Slate.slate50,
+        surface = KaiBuildPalette.Slate.slate100,
+        surfaceVariant = KaiBuildPalette.Slate.slate200,
         elevated = KaiBuildPalette.Neutral.neutral100,
         card = KaiBuildPalette.Neutral.white,
     ),
@@ -136,10 +137,11 @@ internal val KaiBuildDarkColors = KaiBuildColors(
     ),
     background = BackgroundColors(
         canvas = KaiBuildPalette.Neutral.dark950,
-        surface = KaiBuildPalette.Neutral.dark900,
+        screen = KaiBuildPalette.Slate.slate900,
+        surface = KaiBuildPalette.Slate.slate950,
         surfaceVariant = KaiBuildPalette.Neutral.dark800,
         elevated = KaiBuildPalette.Neutral.dark850,
-        card = KaiBuildPalette.Neutral.dark900,
+        card = KaiBuildPalette.Slate.slate900,
     ),
     border = BorderColors(
         default = KaiBuildPalette.Neutral.dark700,

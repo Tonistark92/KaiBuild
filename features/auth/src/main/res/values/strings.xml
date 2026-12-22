@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="password_requirements_title">Your password must include:</string>
+
+    <string name="req_length">At least 8 characters</string>
+    <string name="req_upper">One uppercase letter</string>
+    <string name="req_lower">One lowercase letter</string>
+    <string name="req_number">One number</string>
+    <string name="req_symbol">One symbol</string>
+    <string name="req_match">Passwords match</string>
+
+
+
+    <!-- Welcome  -->
+    <string name="welcome">Welcome</string>
+    <string name="welcome_to">Welcome to %1$s</string>
+    <string name="organization_account_description">Use the account provided by your organization.</string>
+    <string name="work_email">Work email</string>
+    <string name="email_hint">name@company.com</string>
+    <string name="password">Password</string>
+    <string name="password_hint">Enter your password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="sign_in">Sign In</string>
+    <string name="organization_managed_access">Organization-managed access</string>
+
+    <!-- Verification Code -->
+    <string name="sending_verification_code">Sending your verification code…</string>
+    <string name="verification_code_sending_to">Your verification code will be sent to %1$s.</string>
+    <string name="contact_support">Contact Support</string>
+    <string name="try_again">Try Again</string>
+    <string name="connection_retry_message">Check that you’re online, then retry. If it keeps failing, contact support.</string>
+    <string name="verification_code_send_failed">We couldn’t send the code</string>
+    <string name="connection_error_message">Something went wrong. Check your connection.</string>
+    <string name="code_expires_in">Code expires in %1$s</string>
+    <string name="check_your_email">Check your email</string>
+    <string name="verification_code_description">Enter the 6-digit code sent to %1$s.</string>
+    <string name="verification_code_security_notice">For your security, the code expires in 10 minutes. This session can stay signed in for up to 7 days.</string>
+    <string name="didnt_receive_code">Didn’t get it?</string>
+    <string name="verify">Verify</string>
+    <string name="send_code">Send Code</string>
+    <string name="verification_code_expired">This code has expired. Request a new code to continue.</string>
+
+    <!-- Countdown -->
+    <plurals name="resend_in_seconds">
+        <item quantity="one">Resend in %1$d second</item>
+        <item quantity="other">Resend in %1$d seconds</item>
+    </plurals>
+
+    <!-- Verification Attempts -->
+    <plurals name="incorrect_code_attempts_left">
+        <item quantity="one">Incorrect code, %1$d attempt left before entry is locked.</item>
+        <item quantity="other">Incorrect code, %1$d attempts left before entry is locked.</item>
+    </plurals>
+
+    <!-- Password Reset -->
+    <string name="update_password">Update Password</string>
+    <string name="password_reset_welcome">Welcome to %1$s</string>
+    <string name="password_reset_description">New users have to reset their password. Choose a strong one that you can remember.</string>
+    <string name="new_password">New Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="confirm_password_hint">Enter your password again</string>
+    <string name="password_updated">Password updated</string>
+    <string name="password_updated_description">Your password is ready. Sign in to continue to %1$s.</string>
+    <string name="back_to_sign_in">Back to sign in</string>
+
+</resources>

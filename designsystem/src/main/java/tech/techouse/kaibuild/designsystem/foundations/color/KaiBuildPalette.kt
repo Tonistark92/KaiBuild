@@ -92,9 +92,12 @@ internal object KaiBuildPalette {
         val slate50 = Color(0xFFF6F9FB)
         val slate100 = Color(0xFFEEF3F6)
         val slate200 = Color(0xFFD5E0E7)
+
         val slate500 = Color(0xFF6D818F)
         val slate600 = Color(0xFF536875)
         val slate700 = Color(0xFF3D505D)
+
+        val slate900 = Color(0xFF1B2B36)
         val slate950 = Color(0xFF152B37)
     }
 
@@ -181,7 +184,9 @@ internal object KaiBuildPalette {
         val orange = Color(0xFFFF8D28)
         val purple = Color(0xFF543592)
         val teal = Color(0xFF145A66)
-        val darkPrimary = Color(0xFF00598F)
+        val tealLight = Color(0xFF80C7CF)
+        val tealContainerDark = Color(0xFF244B52)
+        val onTealContainerDark = Color(0xFFC0E9EC)
     }
 
     object Alpha {
@@ -196,5 +201,6 @@ internal object KaiBuildPalette {
 
         val black = Color(0xFF000000)
         val navyScrim = Color(0x73021528)
+        val blackScrim = Color(0x99000000)
     }
 }
