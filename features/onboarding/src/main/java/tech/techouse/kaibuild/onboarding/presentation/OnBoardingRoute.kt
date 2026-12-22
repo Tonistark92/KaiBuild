@@ -1,18 +1,10 @@
 package tech.techouse.kaibuild.onboarding.presentation
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,13 +25,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -47,9 +39,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,26 +61,21 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import tech.techouse.kaibuild.core.presentation.utils.adaptive.KaiBuildAdaptivePreviews
+import tech.techouse.kaibuild.designsystem.components.animation.SlideFadeContent
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 import tech.techouse.kaibuild.onboarding.PagerIndicator
 import tech.techouse.kaibuild.onboarding.R
-import tech.techouse.kaibuild.onboarding.presentation.components.OnboardingHeader
 import tech.techouse.kaibuild.onboarding.domain.model.OnboardingPage
-import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
-import androidx.compose.ui.graphics.graphicsLayer
-import tech.techouse.kaibuild.core.presentation.utils.adaptive.KaiBuildAdaptivePreviews
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.OnboardingArrangement
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.rememberOnboardingSpec
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.shadowOffset
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.sheetShape
 import tech.techouse.kaibuild.onboarding.presentation.components.GlowBackground
+import tech.techouse.kaibuild.onboarding.presentation.components.OnboardingHeader
 import kotlin.math.abs
 
 private const val BloomPage = 1
-
-// -----------------------------------------------------------------------------
-// Screen entry point
-// -----------------------------------------------------------------------------
 
 @Composable
 fun OnBoardingRoute(
@@ -119,8 +104,6 @@ fun OnBoardingScreen(
 ) {
     val spec = rememberOnboardingSpec()
 
-    // Keep state above the arrangement switch.
-    // Changing orientation or window size won't recreate the pager state.
     val pagerState = rememberPagerState(
         pageCount = { pages.size },
     )
@@ -216,7 +199,6 @@ private fun OnboardingMediaPane(
     modifier: Modifier = Modifier,
 ) {
     Box(modifier) {
-        // Fills the whole pane, so the circles can spill around the image
         BloomGlow(
             pagerState = pagerState,
             modifier = Modifier.matchParentSize(),
@@ -261,7 +243,6 @@ private fun OnboardingPager(
             maxWidth,
             maxHeight * smallestAspectRatio,
         )
-        // The tallest image defines the height, and it never changes while swiping
         val pagerHeight = pagerWidth / smallestAspectRatio
 
         HorizontalPager(
@@ -271,7 +252,7 @@ private fun OnboardingPager(
         ) { position ->
             Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center, // shorter images sit in the middle
+                contentAlignment = Alignment.Center,
             ) {
                 OnboardingImage(painter = painters[position])
             }
@@ -284,9 +265,6 @@ private fun BloomGlow(
     modifier: Modifier = Modifier,
 ) {
     val landed = pagerState.settledPage == BloomPage
-
-    // Timed part: blooms slowly after landing, and reverses from wherever
-    // it currently is as soon as we leave (retargeting is automatic).
     val entered = animateFloatAsState(
         targetValue = if (landed) 1f else 0f,
         animationSpec = if (landed) {
@@ -300,8 +278,6 @@ private fun BloomGlow(
     GlowBackground(
         modifier = modifier,
         bloom = {
-            // Gesture part: 1 when exactly on the bloom page, 0 one page away.
-            // Read during draw, so swiping doesn't recompose anything.
             val position = pagerState.currentPage + pagerState.currentPageOffsetFraction
             val proximity = (1f - abs(position - BloomPage)).coerceIn(0f, 1f)
             entered.value * proximity
@@ -323,7 +299,6 @@ private fun OnboardingImage(
     )
 }
 
-private val GlowInset = 24.dp
 
 private fun Painter.aspectRatio(): Float =
     intrinsicSize
@@ -491,7 +466,6 @@ private fun OnboardingFooter(
     FlexBox(
         modifier = Modifier.fillMaxWidth(),
         config = {
-//            val roomy = constraints.maxWidth >= 420.dp.roundToPx()
 
             direction(FlexDirection.Column)
 
@@ -516,21 +490,18 @@ private fun OnboardingFooter(
                 },
             shape = RoundedCornerShape(spacing.small),
         )  {
-            AnimatedContent(
+            SlideFadeContent(
                 targetState = isLastPage,
-                transitionSpec = {
-                    (fadeIn(tween(220, delayMillis = 90)) +
-                            slideInVertically(tween(220, delayMillis = 90)) { it / 2 })
-                        .togetherWith(
-                            fadeOut(tween(90)) +
-                                    slideOutVertically(tween(90)) { -it / 2 }
-                        )
-                },
                 label = "onboarding_button_text",
             ) { last ->
+
                 Text(
                     text = stringResource(
-                        if (last) R.string.onboarding_get_started else R.string.onboarding_next,
+                        if (last) {
+                            R.string.onboarding_get_started
+                        } else {
+                            R.string.onboarding_next
+                        },
                     ),
                 )
             }

@@ -7,7 +7,7 @@ import androidx.compose.animation.togetherWith
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.ui.NavDisplay
-import tech.techouse.kaibuild.features.splash.SplashScreen
+import tech.techouse.kaibuild.features.splash.presentation.SplashScreen
 import tech.techouse.kaibuild.navigation.compose.LocalNavigator
 import tech.techouse.kaibuild.designsystem.components.toolbar.HomeNavKey
 import tech.techouse.kaibuild.designsystem.components.toolbar.LoginNavKey
