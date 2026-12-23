@@ -3,7 +3,7 @@ package tech.techouse.kaibuild.auth.domain.usecase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import tech.techouse.kaibuild.auth.data.model.request.VerifyOtpRequest
-import tech.techouse.kaibuild.auth.domain.errors.VerifyOtpFailure
+import tech.techouse.kaibuild.auth.domain.errors.otp.VerifyOtpFailure
 import tech.techouse.kaibuild.auth.domain.model.AuthenticatedUser
 import tech.techouse.kaibuild.auth.domain.repo.AuthRepository
 import tech.techouse.kaibuild.core.domain.model.error.AppException

@@ -1,4 +1,4 @@
-package tech.techouse.kaibuild.auth.domain.errors
+package tech.techouse.kaibuild.auth.domain.errors.login
 
 import tech.techouse.kaibuild.core.data.model.error.ApiError
 import tech.techouse.kaibuild.core.domain.model.error.AppException

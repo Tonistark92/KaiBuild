@@ -1,14 +1,12 @@
 package tech.techouse.kaibuild.core.presentation.error
 
-
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import com.kaitech.core.presentation.error.UiText
-import com.kaitech.core.presentation.error.asString
 import tech.techouse.kaibuild.core.data.model.error.ApiError
 
-/** Coarse category. Lets a screen react (retry button, blocking dialog) without checking exception classes. */
-enum class ErrorKind(val retryable: Boolean = false) {
+enum class ErrorKind(
+    val retryable: Boolean = false,
+) {
     NoConnection(retryable = true),
     Timeout(retryable = true),
     UntrustedConnection,
@@ -23,67 +21,59 @@ enum class ErrorKind(val retryable: Boolean = false) {
     Unknown,
 }
 
-//val ErrorKind.isRetryable: Boolean
-//    get() = when (this) {
-//        ErrorKind.NoConnection,
-//        ErrorKind.Timeout,
-//        ErrorKind.Server,
-//        ErrorKind.RateLimited,
-//        ErrorKind.Unknown -> true
-//        else -> false          // Validation, Rejected, Unauthorized, UntrustedConnection...
-//    }
-
 data class ErrorMessageUiPresenter(
     val kind: ErrorKind,
-    val message: List<UiText>? = emptyList(),
+    val message: List<UiText> = emptyList(),
     val fields: Map<String, List<UiText>> = emptyMap(),
 ) {
+
     val areAllEmpty: Boolean
-        get() = message?.isEmpty() == true && fields.isEmpty()
+        get() = message.isEmpty() && fields.isEmpty()
 
     val areFields: Boolean
-        get() = fields.isEmpty()
+        get() = fields.isNotEmpty()
 
     val areGeneral: Boolean
-        get() = message?.isEmpty() ?: false
+        get() = message.isNotEmpty()
 
     /**
-     * Returns errors for a specific field.
-     * Falls back to general errors if the field has no errors.
+     * All errors associated with a specific field.
      */
-    fun field(name: String): List<UiText> =
-        fields[ApiError.normalize(name)]
-            .orEmpty()
-            .ifEmpty { message.orEmpty() }
+    fun fieldMessages(name: String): List<UiText> =
+        fields[ApiError.normalize(name)].orEmpty()
+
+    fun singleFieldMessage(name: String): UiText? =
+        fields[ApiError.normalize(name)]?.singleOrNull()
 
     /**
-     * All field errors grouped by their field names.
+     * First error associated with a specific field.
      */
+    fun fieldMessage(name: String): UiText? =
+        fieldMessages(name).firstOrNull()
+
     val allFieldErrors: Map<String, List<UiText>>
         get() = fields
 
-    /**
-     * All field messages flattened into one list.
-     */
     val allFieldMessages: List<UiText>
         get() = fields.values.flatten().distinct()
 
     /**
-     * A single message suitable for a toast.
-     * Field errors take priority over general errors.
+     * Field errors take priority over general messages.
      */
     val toastText: List<UiText>
-        get() = allFieldMessages
-            .ifEmpty { message.orEmpty() }
+        get() = allFieldMessages.ifEmpty { message }
 
     /**
-     * Called when the user edits [field]: drops that field's messages and the banner,
-     * since the banner described the previous attempt. Returns null when nothing is left.
+     * Clears the edited field and the previous request-level message.
      */
     fun clearFor(field: String): ErrorMessageUiPresenter? =
-        copy(message = emptyList(), fields = fields - ApiError.normalize(field)).takeUnless { it.areAllEmpty }
+        copy(
+            message = emptyList(),
+            fields = fields - ApiError.normalize(field),
+        ).takeUnless { it.areAllEmpty }
 
     companion object {
+
         fun of(
             kind: ErrorKind,
             @StringRes res: Int,
@@ -91,10 +81,33 @@ data class ErrorMessageUiPresenter(
             kind = kind,
             message = listOf(UiText.Res(res)),
         )
+
+        fun of(
+            kind: ErrorKind,
+            message: UiText,
+        ) = ErrorMessageUiPresenter(
+            kind = kind,
+            message = listOf(message),
+        )
     }
 }
 
-/** First message for [name] only (no fallback to general), ready for a field's errorText. */
+/**
+ * First backend error for a field, resolved for UI presentation.
+ */
 @Composable
-fun ErrorMessageUiPresenter?.fieldText(name: String): String? =
-    this?.fields?.get(ApiError.normalize(name))?.firstOrNull()?.asString()
+fun ErrorMessageUiPresenter?.fieldErrorText(name: String): String? =
+    this?.fieldMessage(name)?.asString()
+
+/**
+ * All backend errors for a field, resolved for UI presentation.
+ */
+@Composable
+fun ErrorMessageUiPresenter?.fieldErrorTexts(name: String): List<String> =
+    this?.fieldMessages(name)?.map { it.asString() }.orEmpty()
+
+
+@Composable
+fun ErrorMessageUiPresenter?.singleFieldErrorText(
+    name: String,
+): String? = this?.singleFieldMessage(name)?.asString()

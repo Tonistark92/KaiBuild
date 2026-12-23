@@ -1,7 +1,6 @@
 package tech.techouse.kaibuild.core.presentation.error
 
 import androidx.annotation.StringRes
-import com.kaitech.core.presentation.error.UiText
 import tech.techouse.kaibuild.core.R
 import tech.techouse.kaibuild.core.data.datasource.remote.util.StatusCodes
 import tech.techouse.kaibuild.core.data.model.error.ApiError

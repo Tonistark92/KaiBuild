@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="password_requirements_title">Your password must include:</string>
+    <string name="requirement_met">Requirement met</string>
+    <string name="requirement_not_met">Requirement not met</string>
 
     <string name="req_length">At least 8 characters</string>
     <string name="req_upper">One uppercase letter</string>
@@ -62,5 +64,16 @@
     <string name="password_updated">Password updated</string>
     <string name="password_updated_description">Your password is ready. Sign in to continue to %1$s.</string>
     <string name="back_to_sign_in">Back to sign in</string>
+
+
+    <string name="auth_login_invalid_credentials">Invalid email or password. Please try again.</string>
+
+    <string name="auth_otp_invalid_code">The verification code is incorrect. Please try again.</string>
+
+    <string name="auth_otp_verification_rejected">OTP verification was rejected. Please request a new code.</string>
+
+    <string name="auth_email_required">Email address is required.</string>
+    <string name="auth_email_invalid">Please enter a valid email address.</string>
+    <string name="auth_password_required">Password is required.</string>
 
 </resources>

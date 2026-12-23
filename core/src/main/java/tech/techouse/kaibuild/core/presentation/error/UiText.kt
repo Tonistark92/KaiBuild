@@ -1,4 +1,4 @@
-package com.kaitech.core.presentation.error
+package tech.techouse.kaibuild.core.presentation.error
 
 
 import android.content.Context

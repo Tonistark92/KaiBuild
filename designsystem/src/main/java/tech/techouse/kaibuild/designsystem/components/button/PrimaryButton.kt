@@ -1,156 +1,155 @@
-
 package tech.techouse.kaibuild.designsystem.components.button
 
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import tech.techouse.kaibuild.designsystem.foundations.motion.KaiBuildMotion
+import tech.techouse.kaibuild.designsystem.components.animation.AnimatedButtonContent
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 
-/**
- * Visual configuration for PrimaryButton.
- *
- * Null colors use the corresponding KaiBuildTheme action colors.
- */
-data class PrimaryButtonStyle(
-    val height: Dp = 52.dp,
-    val shape: Shape? = null,
-    val containerColor: Color? = null,
-    val contentColor: Color? = null,
-    val pressedContainerColor: Color? = null,
-    val disabledContainerColor: Color? = null,
-    val disabledContentColor: Color? = null,
-    val colorAnimationSpec: FiniteAnimationSpec<Color> =
-        tween(KaiBuildMotion.Quick),
-)
-
-/**
- * A reusable primary button.
- *
- * By default, clicking does not disable the button.
- *
- * Set [disableAfterClick] to true if the button should become disabled
- * after its first click.
- *
- * [clickLockKey] can be changed to reset that one-click lock.
- */
-@Composable
-fun PrimaryButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    disableAfterClick: Boolean = false,
-    clickLockKey: Any? = null,
-    style: PrimaryButtonStyle = PrimaryButtonStyle(),
-    content: @Composable RowScope.() -> Unit,
-) {
-    var hasBeenClicked by remember(clickLockKey) {
-        mutableStateOf(false)
-    }
-
-    val effectiveEnabled = enabled &&
-            (!disableAfterClick || !hasBeenClicked)
-
-    val action = KaiBuildTheme.colors.action
-
-    val interactionSource = remember {
-        MutableInteractionSource()
-    }
-
-    val pressed by interactionSource.collectIsPressedAsState()
-
-    val targetContainerColor = when {
-        !effectiveEnabled ->
-            style.disabledContainerColor ?: action.disabledContainer
-
-        pressed ->
-            style.pressedContainerColor ?: action.primaryPressed
-
-        else ->
-            style.containerColor ?: action.primary
-    }
-
-    val containerColor by animateColorAsState(
-        targetValue = targetContainerColor,
-        animationSpec = style.colorAnimationSpec,
-        label = "primaryButtonContainer",
-    )
-
-    Button(
-        onClick = {
-            if (disableAfterClick) {
-                hasBeenClicked = true
-            }
-            onClick()
-        },
-        modifier = modifier.height(style.height),
-        enabled = effectiveEnabled,
-        interactionSource = interactionSource,
-        shape = style.shape ?: RoundedCornerShape(KaiBuildTheme.spacing.small),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = containerColor,
-            contentColor = style.contentColor ?: action.onPrimary,
-            disabledContainerColor = containerColor,
-            disabledContentColor = style.disabledContentColor ?: action.onDisabled,
-        ),
-        content = content,
-    )
-}
-
-/**
- * Text-based overload.
- *
- * Crossfades automatically when the text changes.
- */
 @Composable
 fun PrimaryButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    loading: Boolean = false,
+    leadingIcon: ImageVector? = null,
+    trailingIcon: ImageVector? = null,
+    colors: KaiButtonColors = KaiButtonDefaults.primary(),
+    motion: KaiButtonMotion = KaiButtonMotionDefaults.standard(),
     disableAfterClick: Boolean = false,
     clickLockKey: Any? = null,
-    style: PrimaryButtonStyle = PrimaryButtonStyle(),
-    textAnimationSpec: FiniteAnimationSpec<Float> =
-        tween(KaiBuildMotion.Short),
+    loadingContent: (@Composable BoxScope.() -> Unit)? = null,
 ) {
-    PrimaryButton(
+    KaiButton(
         onClick = onClick,
+        colors = colors,
         modifier = modifier,
         enabled = enabled,
+        loading = loading,
         disableAfterClick = disableAfterClick,
         clickLockKey = clickLockKey,
-        style = style,
+        motion = motion,
+        loadingContent = loadingContent,
     ) {
-        Crossfade(
-            targetState = text,
-            animationSpec = textAnimationSpec,
-            label = "primaryButtonText",
-        ) { animatedText ->
-            Text(text = animatedText)
+        ButtonLabel(text, leadingIcon, trailingIcon, motion)
+    }
+}
+
+/** Slot version: arbitrary content inside the button. */
+@Composable
+fun PrimaryButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    colors: KaiButtonColors = KaiButtonDefaults.primary(),
+    motion: KaiButtonMotion = KaiButtonMotionDefaults.standard(),
+    content: @Composable RowScope.() -> Unit,
+) {
+    KaiButton(
+        onClick = onClick,
+        colors = colors,
+        modifier = modifier,
+        enabled = enabled,
+        loading = loading,
+        motion = motion,
+        content = content,
+    )
+}
+
+@Composable
+fun OutlinedButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    leadingIcon: ImageVector? = null,
+    trailingIcon: ImageVector? = null,
+    colors: KaiButtonColors = KaiButtonDefaults.outlined(),
+    motion: KaiButtonMotion = KaiButtonMotionDefaults.standard(),
+    disableAfterClick: Boolean = false,
+    clickLockKey: Any? = null,
+    loadingContent: (@Composable BoxScope.() -> Unit)? = null,
+) {
+    KaiButton(
+        onClick = onClick,
+        colors = colors,
+        modifier = modifier,
+        enabled = enabled,
+        loading = loading,
+        disableAfterClick = disableAfterClick,
+        clickLockKey = clickLockKey,
+        motion = motion,
+        loadingContent = loadingContent,
+    ) {
+        ButtonLabel(text, leadingIcon, trailingIcon, motion)
+    }
+}
+
+/** Slot version: arbitrary content inside the button. */
+@Composable
+fun OutlinedButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    colors: KaiButtonColors = KaiButtonDefaults.outlined(),
+    motion: KaiButtonMotion = KaiButtonMotionDefaults.standard(),
+    content: @Composable RowScope.() -> Unit,
+) {
+    KaiButton(
+        onClick = onClick,
+        colors = colors,
+        modifier = modifier,
+        enabled = enabled,
+        loading = loading,
+        motion = motion,
+        content = content,
+    )
+}
+
+@Composable
+private fun ButtonLabel(
+    text: String,
+    leadingIcon: ImageVector?,
+    trailingIcon: ImageVector?,
+    motion: KaiButtonMotion,
+) {
+    ButtonIconSlot(leadingIcon, motion.icon, "buttonLeadingIcon")
+
+    AnimatedButtonContent(text, motion.text, "buttonText") { Text(it) }
+
+    ButtonIconSlot(trailingIcon, motion.icon, "buttonTrailingIcon")
+}
+
+@Composable
+private fun ButtonIconSlot(
+    icon: ImageVector?,
+    transition: ButtonContentTransition,
+    label: String,
+) {
+    // icon == null means "no icon", so adding or removing one is animated too
+    AnimatedButtonContent(icon, transition, label) { vector ->
+        if (vector != null) {
+            Icon(
+                imageVector = vector,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
         }
     }
 }
@@ -159,36 +158,29 @@ fun PrimaryButton(
 @Composable
 private fun PrimaryButtonPreview() {
     KaiBuildTheme {
-        Column {
-            PrimaryButton(
-                text = "Continue",
-                onClick = {},
-                modifier = Modifier.fillMaxWidth(),
-            )
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            PrimaryButton(text = "Continue", onClick = {})
 
-            Spacer(Modifier.height(12.dp))
+            OutlinedButton(text = "View details", onClick = {})
 
-            PrimaryButton(
-                text = "Get Started",
-                onClick = {},
-                modifier = Modifier.fillMaxWidth(),
-                style = PrimaryButtonStyle(
-                    height = 60.dp,
-                    shape = RoundedCornerShape(20.dp),
-                    containerColor = Color(0xFF15382A),
-                    contentColor = Color.White,
-                    pressedContainerColor = Color(0xFF194B38),
-                ),
-            )
-
-            Spacer(Modifier.height(12.dp))
+            PrimaryButton(text = "Loading", onClick = {}, loading = true)
 
             PrimaryButton(
-                text = "Disabled",
+                text = "With trailing icon",
                 onClick = {},
-                modifier = Modifier.fillMaxWidth(),
-                enabled = false,
+                trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
             )
+
+            OutlinedButton(
+                text = "Outlined with icon",
+                onClick = {},
+                trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
+            )
+
+            PrimaryButton(text = "Disabled", onClick = {}, enabled = false)
         }
     }
 }

@@ -31,6 +31,7 @@ sealed class UIMessage {
 enum class UIMessageType {
     SUCCESS,
     ERROR,
+    WARNING,
     NORMAL
 }
 

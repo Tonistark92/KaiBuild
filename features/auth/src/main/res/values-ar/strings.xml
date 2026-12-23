@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="password_requirements_title">يجب أن تحتوي كلمة المرور على:</string>
+    <string name="requirement_met">تم استيفاء المتطلب</string>
+    <string name="requirement_not_met">لم يتم استيفاء المتطلب</string>
 
     <string name="req_length">8 أحرف على الأقل</string>
     <string name="req_upper">حرف كبير واحد</string>
@@ -71,4 +73,14 @@
     <string name="password_updated_description">كلمة المرور جاهزة الآن. سجّل الدخول للمتابعة إلى %1$s.</string>
     <string name="back_to_sign_in">العودة إلى تسجيل الدخول</string>
 
+
+    <string name="auth_login_invalid_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة. يُرجى المحاولة مرة أخرى.</string>
+
+    <string name="auth_otp_invalid_code">رمز التحقق غير صحيح. يُرجى المحاولة مرة أخرى.</string>
+
+    <string name="auth_otp_verification_rejected">تعذّر التحقق من رمز التحقق. يُرجى طلب رمز جديد.</string>
+
+    <string name="auth_email_required">البريد الإلكتروني مطلوب.</string>
+    <string name="auth_email_invalid">يرجى إدخال بريد إلكتروني صحيح.</string>
+    <string name="auth_password_required">كلمة المرور مطلوبة.</string>
 </resources>

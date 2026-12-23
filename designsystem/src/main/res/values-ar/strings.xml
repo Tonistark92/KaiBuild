@@ -6,4 +6,8 @@
     <string name="toolbar_back">رجوع</string>
     <string name="toolbar_notifications">الإشعارات</string>
     <string name="toolbar_mark_all_read">تحديد جميع الإشعارات كمقروءة</string>
+
+    <string name="kai_password_hide">إخفاء كلمة المرور</string>
+    <string name="kai_password_show">إظهار كلمة المرور</string>
+    <string name="kai_password_hint">أدخل كلمة المرور</string>
 </resources>

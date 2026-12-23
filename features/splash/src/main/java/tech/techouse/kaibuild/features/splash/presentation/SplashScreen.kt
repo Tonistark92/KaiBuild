@@ -59,7 +59,7 @@ fun SplashScreen(
     viewModel: SplashViewModel = koinViewModel(),
     toLoginScreen: () -> Unit,
     toOnBoardingScreen: () -> Unit,
-    toHomeScreen: () -> Unit,
+    toPulseScreen: () -> Unit,
 ) {
     val splashDestination by viewModel.route.collectAsStateWithLifecycle()
 
@@ -88,7 +88,7 @@ fun SplashScreen(
 
             SplashDestination.Home -> {
                 hasNavigated = true
-                toHomeScreen()
+                toPulseScreen()
             }
 
             SplashDestination.Loading -> Unit

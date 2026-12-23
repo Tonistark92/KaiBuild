@@ -6,4 +6,10 @@
     <string name="toolbar_back">Back</string>
     <string name="toolbar_notifications">Notifications</string>
     <string name="toolbar_mark_all_read">Mark all as read</string>
+
+    <string name="kai_password_hide">Hide password</string>
+    <string name="kai_password_show">Show password</string>
+    <string name="kai_password_hint">Enter your password</string>
+
+
 </resources>

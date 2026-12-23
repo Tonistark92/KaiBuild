@@ -1,6 +1,7 @@
 package tech.techouse.kaibuild.auth.data.model.request
 
 
+import android.util.Log
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import tech.techouse.kaibuild.auth.domain.validation.AuthRules
@@ -56,6 +57,8 @@ class LoginRequest(
                 fields = fields,
             )
         }
+        Log.d("ISLAM", fields.toString())
+
     }
 
     override fun toString() =

@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import tech.techouse.kaibuild.designsystem.components.toolbar.AppLogo
 import tech.techouse.kaibuild.designsystem.foundations.motion.KaiBuildMotion
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 import tech.techouse.kaibuild.onboarding.R
@@ -71,12 +72,7 @@ fun OnboardingHeader(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(
-            painter = painterResource(tech.techouse.kaibuild.core.R.drawable.kaibuild_img),
-            contentDescription = null,
-            modifier = Modifier.size(width = 120.dp, height = 25.dp),
-            contentScale = ContentScale.Fit,
-        )
+        AppLogo()
 
         Text(
             text = stringResource(R.string.skip),

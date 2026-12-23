@@ -20,22 +20,22 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import tech.techouse.kaibuild.core.presentation.base.AppSnackBarVisuals
 import tech.techouse.kaibuild.core.presentation.base.UIMessageType
-import tech.techouse.kaibuild.navigation.navigator.Navigator
-import tech.techouse.kaibuild.designsystem.components.toolbar.HomeNavKey
-import tech.techouse.kaibuild.designsystem.components.toolbar.NavScreen
-import tech.techouse.kaibuild.designsystem.components.toolbar.bottomBarItems
 import tech.techouse.kaibuild.designsystem.components.bottombar.BottomAppBar
 import tech.techouse.kaibuild.designsystem.components.toolbar.DefaultAppBar
+import tech.techouse.kaibuild.designsystem.components.toolbar.NavScreen
+import tech.techouse.kaibuild.designsystem.components.toolbar.PulseNavKey
 import tech.techouse.kaibuild.designsystem.components.toolbar.ToolBarState
+import tech.techouse.kaibuild.designsystem.components.toolbar.bottomBarItems
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
+import tech.techouse.kaibuild.navigation.navigator.Navigator
 
 @Composable
 fun AppScaffold(
     navigator: Navigator,
     isLoading: Boolean,
     snackbarHostState: SnackbarHostState,
-    snackbarColor: Color = Color.Gray,
 ) {
+//    "Is011_*&!@#"
     val currentKey: NavKey? = navigator.backStack.lastOrNull()
     val currentScreen = currentKey as? NavScreen
 
@@ -77,17 +77,36 @@ fun AppScaffold(
                             KaiBuildTheme.colors.status.success.container
 
                         UIMessageType.ERROR ->
-                            KaiBuildTheme.colors.status.error.container
+                            KaiBuildTheme.colors.status.error.containerStrong
 
                         UIMessageType.NORMAL ->
-                            snackbarColor
+                            KaiBuildTheme.colors.status.info.containerStrong
+
+                        UIMessageType.WARNING ->
+                            KaiBuildTheme.colors.status.warning.containerStrong
+
+                    }
+
+                    val onContainer = when (type) {
+                        UIMessageType.SUCCESS ->
+                            KaiBuildTheme.colors.status.success.onContainer
+
+                        UIMessageType.ERROR ->
+                            KaiBuildTheme.colors.status.error.onContainer
+
+                        UIMessageType.NORMAL ->
+                            KaiBuildTheme.colors.status.info.onContainer
+
+                        UIMessageType.WARNING ->
+                            KaiBuildTheme.colors.status.warning.onContainer
+
                     }
 
                     Snackbar(
                         snackbarData = data,
                         containerColor = container,
                         shape = RoundedCornerShape(16.dp),
-                        contentColor = Color.White,
+                        contentColor = onContainer,
                         modifier = Modifier.padding(horizontal = 14.dp)
                     )
                 }
@@ -106,7 +125,7 @@ fun AppScaffold(
                         items = bottomBarItems
                     ) { item ->
                         navigator.popToAndPush(
-                            target = HomeNavKey,
+                            target = PulseNavKey,
                             newKey = item.navScreen
                         )
                     }
@@ -140,7 +159,7 @@ fun AppScaffold(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.3f))
+                    .background(KaiBuildTheme.colors.static.black.copy(alpha = 0.3f))
                     .pointerInput(Unit) {
                         awaitPointerEventScope {
                             while (true) {

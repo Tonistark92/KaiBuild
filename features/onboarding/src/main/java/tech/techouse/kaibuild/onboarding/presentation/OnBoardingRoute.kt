@@ -33,7 +33,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -64,11 +63,9 @@ import org.koin.androidx.compose.koinViewModel
 import tech.techouse.kaibuild.core.presentation.utils.adaptive.KaiBuildAdaptivePreviews
 import tech.techouse.kaibuild.designsystem.components.animation.SlideFadeContent
 import tech.techouse.kaibuild.designsystem.components.button.PrimaryButton
-import tech.techouse.kaibuild.designsystem.components.button.PrimaryButtonStyle
 import tech.techouse.kaibuild.designsystem.components.text.BodyText
 import tech.techouse.kaibuild.designsystem.components.text.TitleText
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
-import tech.techouse.kaibuild.onboarding.presentation.components.PagerIndicator
 import tech.techouse.kaibuild.onboarding.R
 import tech.techouse.kaibuild.onboarding.domain.model.OnboardingPage
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.OnboardingArrangement
@@ -77,6 +74,7 @@ import tech.techouse.kaibuild.onboarding.presentation.adaptutil.shadowOffset
 import tech.techouse.kaibuild.onboarding.presentation.adaptutil.sheetShape
 import tech.techouse.kaibuild.onboarding.presentation.components.GlowBackground
 import tech.techouse.kaibuild.onboarding.presentation.components.OnboardingHeader
+import tech.techouse.kaibuild.onboarding.presentation.components.PagerIndicator
 import kotlin.math.abs
 
 private const val BloomPage = 1

@@ -33,7 +33,16 @@ object OnBoardingNavKey : NavScreen()
 object LoginNavKey : NavScreen()
 
 @Serializable
+object OTPNavKey : NavScreen()
+
+@Serializable
 object SignUpNavKey : NavScreen()
+
+@Serializable
+object ForceForgetPasswordNavKey : NavScreen()
+
+@Serializable
+object ForgetPasswordNavKey : NavScreen()
 
 
 //@Serializable
@@ -47,7 +56,7 @@ object SignUpNavKey : NavScreen()
 //)
 
 @Serializable
-object HomeNavKey : NavScreen()
+object PulseNavKey : NavScreen()
 
 
 //@Serializable

@@ -1,17 +1,13 @@
+
 package tech.techouse.kaibuild.core.di
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
-import tech.techouse.kaibuild.core.data.datasource.remote.auth.DefaultTokenStore
-import tech.techouse.kaibuild.core.data.datasource.remote.auth.SessionEvents
-import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenAuthenticator
-import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenStore
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.Cache
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -21,17 +17,22 @@ import tech.techouse.kaibuild.core.data.datasource.remote.ApiService
 import tech.techouse.kaibuild.core.data.datasource.remote.INetworkProvider
 import tech.techouse.kaibuild.core.data.datasource.remote.RetrofitNetworkProvider
 import tech.techouse.kaibuild.core.data.datasource.remote.auth.AuthRefreshApi
+import tech.techouse.kaibuild.core.data.datasource.remote.auth.DefaultTokenStore
+import tech.techouse.kaibuild.core.data.datasource.remote.auth.SessionEvents
+import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenAuthenticator
+import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenStore
 import tech.techouse.kaibuild.core.data.datasource.remote.headers.HeaderInterceptor
 import tech.techouse.kaibuild.core.data.repo.TokenRefreshRepositoryImpl
 import tech.techouse.kaibuild.core.domain.repo.remote.TokenRefreshRepository
 import java.io.File
 import java.util.concurrent.TimeUnit
-import kotlin.jvm.java
 
 private const val REFRESH = "refresh"
 private const val HTTP_CACHE_BYTES = 10L * 1024 * 1024
 
 internal val networkModule = module {
+
+    // ---- Serialization ----
 
     single<Gson> {
         GsonBuilder().create()
@@ -56,10 +57,35 @@ internal val networkModule = module {
         DefaultTokenStore(get())
     }
 
+    // ---- Logging ----
+
+    single<LoggingInterceptor> {
+        LoggingInterceptor.Builder()
+            .setLevel(
+                if (BuildConfig.DEBUG) {
+                    Level.BASIC
+                } else {
+                    Level.NONE
+                }
+            )
+            .log(Platform.INFO)
+            .request("Request")
+            .response("Response")
+            .build()
+    }
+
+    // ---- Header interceptor ----
+
+    single {
+        HeaderInterceptor(get())
+    }
+
     // ---- Refresh client ----
+
     single<OkHttpClient>(named(REFRESH)) {
-        baseClient(logBodies = false)
+        baseClient()
             .addInterceptor(get<HeaderInterceptor>())
+            .addInterceptor(get<LoggingInterceptor>())
             .build()
     }
 
@@ -83,6 +109,9 @@ internal val networkModule = module {
         get<Retrofit>(named(REFRESH))
             .create(AuthRefreshApi::class.java)
     }
+
+    // ---- Token refresh repository ----
+
     single<TokenRefreshRepository> {
         TokenRefreshRepositoryImpl(
             refreshApi = get(),
@@ -90,54 +119,67 @@ internal val networkModule = module {
         )
     }
 
-    single { TokenAuthenticator(get(), get(), get()) }
-    single { HeaderInterceptor(get()) }
+    // ---- Authenticator ----
+
+    single {
+        TokenAuthenticator(get(), get(), get())
+    }
 
     // ---- Main client ----
+
     single<OkHttpClient> {
-        baseClient(logBodies = true)
-            // Cache lives only here: two caches on one directory are not supported.
-            .cache(Cache(File(androidContext().cacheDir, "http_cache"), HTTP_CACHE_BYTES))
+        baseClient()
+            // Cache is only configured on the main client.
+            .cache(
+                Cache(
+                    File(androidContext().cacheDir, "http_cache"),
+                    HTTP_CACHE_BYTES,
+                )
+            )
             .addInterceptor(get<HeaderInterceptor>())
+            .addInterceptor(get<LoggingInterceptor>())
             .authenticator(get<TokenAuthenticator>())
             .build()
+            .also { client ->
+                android.util.Log.d(
+                    "KaiBuild-Network",
+                    "Main client created. " +
+                            "DEBUG=${BuildConfig.DEBUG}, " +
+                            "interceptors=${client.interceptors.map { it.javaClass.simpleName }}",
+                )
+            }
     }
+
+    // ---- Main Retrofit ----
 
     single<Retrofit> {
         Retrofit.Builder()
             .baseUrl(BuildConfig.REMOTE_URL)
             .client(get<OkHttpClient>())
-            .addConverterFactory(get<Json>().asConverterFactory("application/json".toMediaType()))
+            .addConverterFactory(
+                get<Json>().asConverterFactory(
+                    "application/json".toMediaType()
+                )
+            )
             .build()
     }
 
-    single<ApiService> { get<Retrofit>().create(ApiService::class.java) }
-    single<INetworkProvider> { RetrofitNetworkProvider(get()) }
+    // ---- Main API ----
+
+    single<ApiService> {
+        get<Retrofit>().create(ApiService::class.java)
+    }
+
+    // ---- Network provider ----
+
+    single<INetworkProvider> {
+        RetrofitNetworkProvider(get())
+    }
 }
 
-private fun baseClient(logBodies: Boolean): OkHttpClient.Builder =
+private fun baseClient(): OkHttpClient.Builder =
     OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)
         .retryOnConnectionFailure(true)
-        .apply {
-            if (BuildConfig.DEBUG) {
-                addInterceptor(
-                    HttpLoggingInterceptor().apply {
-                        level = if (logBodies) {
-                            HttpLoggingInterceptor.Level.BODY
-                        } else {
-                            HttpLoggingInterceptor.Level.BASIC
-                        }
-
-                        redactHeader("Authorization")
-                        redactHeader("Cookie")
-                        redactHeader("Set-Cookie")
-                    }
-                )
-            } else {
-                // Add certificate pinning here when configured.
-                // certificatePinner(certificatePinner())  // release only; applies to BOTH clients
-            }
-        }

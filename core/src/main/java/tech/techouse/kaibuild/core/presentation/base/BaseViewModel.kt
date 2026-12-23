@@ -3,7 +3,7 @@ package tech.techouse.kaibuild.core.presentation.base
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kaitech.core.presentation.error.UiText
+import tech.techouse.kaibuild.core.presentation.error.UiText
 import tech.techouse.kaibuild.core.presentation.error.fromExceptionToMessage
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Job

@@ -1,6 +1,5 @@
 package tech.techouse.kaibuild.application
 
-
 import android.app.Application
 import androidx.compose.foundation.ComposeFoundationFlags
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -9,7 +8,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
-import tech.techouse.kaibuild.auth.di.authModule
+import tech.techouse.kaibuild.auth.di.authFeatureModule
 import tech.techouse.kaibuild.core.di.KaibuildCoreModule
 import tech.techouse.kaibuild.di.mainModule
 import tech.techouse.kaibuild.features.splash.di.splashModule
@@ -31,7 +30,7 @@ class BaseApp : Application() {
                 mainModule,
                 splashModule,
                 onBoardingModule,
-                authModule,
+                authFeatureModule,
                 KaibuildCoreModule,
                 navigationModule,
             )

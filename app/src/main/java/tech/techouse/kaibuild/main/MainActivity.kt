@@ -36,8 +36,8 @@ import tech.techouse.kaibuild.navigation.AppScaffold
 import tech.techouse.kaibuild.navigation.compose.LocalNavigator
 import tech.techouse.kaibuild.navigation.navigator.Navigator
 import tech.techouse.kaibuild.navigation.navigator.NavigatorImpl
-import tech.techouse.kaibuild.designsystem.components.toolbar.HomeNavKey
 import tech.techouse.kaibuild.designsystem.components.toolbar.LoginNavKey
+import tech.techouse.kaibuild.designsystem.components.toolbar.PulseNavKey
 import tech.techouse.kaibuild.designsystem.components.toolbar.SplashNavKey
 
 
@@ -74,9 +74,6 @@ class MainActivity : ComponentActivity() {
                     mutableStateOf<UIMessage.Dialog?>(null)
                 }
 
-                var snackbarColor by remember {
-                    mutableStateOf(Color.Gray)
-                }
 
 
                 LaunchedEffect(viewModel, snackbarHostState) {
@@ -150,7 +147,6 @@ class MainActivity : ComponentActivity() {
                         navigator = navigator,
                         isLoading = isLoading,
                         snackbarHostState = snackbarHostState,
-                        snackbarColor = snackbarColor,
                     )
                 }
             }
@@ -168,7 +164,7 @@ class MainActivity : ComponentActivity() {
             }
 
             is NavigationEvent.NavigateToHome -> {
-                navigator.navigateAndClearBackStack(HomeNavKey)
+                navigator.navigateAndClearBackStack(PulseNavKey)
             }
         }
     }

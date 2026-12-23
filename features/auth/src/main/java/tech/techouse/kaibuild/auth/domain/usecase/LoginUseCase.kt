@@ -1,9 +1,10 @@
 package tech.techouse.kaibuild.auth.domain.usecase
 
 
+import android.util.Log
 import kotlinx.coroutines.flow.Flow
 import tech.techouse.kaibuild.auth.data.model.request.LoginRequest
-import tech.techouse.kaibuild.auth.domain.errors.LoginFailure
+import tech.techouse.kaibuild.auth.domain.errors.login.LoginFailure
 import tech.techouse.kaibuild.auth.domain.model.LoginChallenge
 import tech.techouse.kaibuild.auth.domain.repo.AuthRepository
 import tech.techouse.kaibuild.core.domain.model.error.AppException
@@ -32,7 +33,10 @@ class LoginUseCase(
                     apiError = error.apiError,
                 )
 
-            else -> error
+            else -> {
+                Log.d("ISLAM", error.toString())
+
+                error}
         }
 
     override fun executeDS(

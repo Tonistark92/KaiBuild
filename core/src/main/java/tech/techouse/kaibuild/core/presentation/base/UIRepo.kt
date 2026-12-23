@@ -1,6 +1,6 @@
 package tech.techouse.kaibuild.core.presentation.base
 
-import com.kaitech.core.presentation.error.UiText
+import tech.techouse.kaibuild.core.presentation.error.UiText
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +39,8 @@ class UIRepo {
             UIMessageType.ERROR -> UIMessageDuration.STICKY
             UIMessageType.SUCCESS,
             UIMessageType.NORMAL -> UIMessageDuration.SHORT
+
+            UIMessageType.WARNING -> UIMessageDuration.SHORT
         }
     }
 
