@@ -83,4 +83,6 @@
     <string name="auth_email_required">البريد الإلكتروني مطلوب.</string>
     <string name="auth_email_invalid">يرجى إدخال بريد إلكتروني صحيح.</string>
     <string name="auth_password_required">كلمة المرور مطلوبة.</string>
+
+    <string name="auth_otp_resend_rejected">تعذر إعادة إرسال رمز التحقق. يرجى المحاولة مرة أخرى.</string>
 </resources>

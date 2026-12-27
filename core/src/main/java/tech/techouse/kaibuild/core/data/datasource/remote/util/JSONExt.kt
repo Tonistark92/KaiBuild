@@ -38,7 +38,10 @@ fun JSONArray.jsonArrayToHashMap(): HashMap<String, String> {
     return hashMap
 }
 
-val json = Json { ignoreUnknownKeys = true }
+val json = Json {
+    encodeDefaults = true
+    explicitNulls = false
+}
 
 inline fun <reified T : Any> String.fromJson(): T =
     json.decodeFromString(this)

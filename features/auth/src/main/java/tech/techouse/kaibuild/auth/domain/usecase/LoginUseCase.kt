@@ -1,6 +1,5 @@
 package tech.techouse.kaibuild.auth.domain.usecase
 
-
 import android.util.Log
 import kotlinx.coroutines.flow.Flow
 import tech.techouse.kaibuild.auth.data.model.request.LoginRequest
@@ -46,6 +45,9 @@ class LoginUseCase(
             body = body,
             requestClass = LoginRequest::class,
         )
+        Log.d("ISLAM", "LoginUC called ")
+        Log.d("ISLAM", request.toString())
+
 
         emit(repository.login(request))
     }

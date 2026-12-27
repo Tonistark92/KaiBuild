@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
 import tech.techouse.kaibuild.auth.presentation.login.LoginRoute
+import tech.techouse.kaibuild.auth.presentation.otp.OtpRoute
 import tech.techouse.kaibuild.designsystem.components.toolbar.ForgetPasswordNavKey
 import tech.techouse.kaibuild.designsystem.components.toolbar.LoginNavKey
 import tech.techouse.kaibuild.designsystem.components.toolbar.OTPNavKey
@@ -52,15 +53,33 @@ fun EntryProviderScope<NavKey>.appNavigationEntries(resultStore: ResultStore) {
 
     entry<LoginNavKey> {
         val navigator = LocalNavigator.current
-        LoginRoute(toOTPRoute = {
-            navigator.navigate(OTPNavKey)
-        }, toForgotPasswordScreen = {
-            navigator.navigate(ForgetPasswordNavKey)
-        })
+
+        LoginRoute(
+            toOTPRoute = { userId, email ->
+                navigator.navigate(
+                    OTPNavKey(
+                        userId = userId,
+                        email = email,
+                    ),
+                )
+            },
+            toForgotPasswordScreen = {
+                navigator.navigate(ForgetPasswordNavKey)
+            },
+        )
     }
 
+    entry<OTPNavKey> { key ->
+        val navigator = LocalNavigator.current
 
-
+        OtpRoute(
+            userId = key.userId,
+            email = key.email,
+            toForceResetPassword = {
+//                navigator.navigate(ResetPasswordNavKey)
+            },
+        )
+    }
 
     entry<PulseNavKey> {
         val navigator = LocalNavigator.current

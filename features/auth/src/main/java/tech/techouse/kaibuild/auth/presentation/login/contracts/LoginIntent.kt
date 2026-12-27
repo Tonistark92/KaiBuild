@@ -9,4 +9,5 @@ sealed interface LoginIntent : UiIntent {
     data class PasswordChanged(val value: String) : LoginIntent
 
     data object Submit : LoginIntent
+    data object ErrorTryAgain : LoginIntent
 }

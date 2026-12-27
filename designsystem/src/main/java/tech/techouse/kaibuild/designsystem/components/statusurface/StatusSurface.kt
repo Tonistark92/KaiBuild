@@ -30,7 +30,7 @@ fun StatusSurface(
     type: StatusType,
     modifier: Modifier = Modifier,
     emphasis: StatusEmphasis = StatusEmphasis.Soft,
-    shape: Shape = RoundedCornerShape(KaiBuildTheme.radius.large),
+    shape: Shape = RoundedCornerShape(KaiBuildTheme.radius.small),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val role = KaiBuildTheme.colors.status.of(type)

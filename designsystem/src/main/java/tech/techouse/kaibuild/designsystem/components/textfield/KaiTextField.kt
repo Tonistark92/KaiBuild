@@ -155,7 +155,8 @@ fun KaiTextField(
     val showValid = status == FieldStatus.Valid
     LaunchedEffect(showValid) {
         halo.snapTo(0f)
-        if (showValid) halo.animateTo(1f, tween(700, easing = FastOutSlowInEasing))
+        if (showValid) halo.animateTo(1f,
+            tween(700, easing = FastOutSlowInEasing))
     }
     val haloColor = colors.status.success.main
     val corner = spacing.small
@@ -190,17 +191,25 @@ fun KaiTextField(
                 drawRoundRect(
                     color = haloColor.copy(alpha = 0.35f * (1f - p)),
                     topLeft = Offset(-spread, -spread),
-                    size = Size(size.width + spread * 2, size.height + spread * 2),
+                    size = Size(
+                        size.width + spread * 2,
+                        size.height + spread * 2,
+                    ),
                     cornerRadius = CornerRadius(corner.toPx() + spread),
                     style = Stroke(width = 3.dp.toPx()),
                 )
             }
         }
-        .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+        .then(
+            if (focusRequester != null) {
+                Modifier.focusRequester(focusRequester)
+            } else {
+                Modifier
+            }
+        )
         .semantics {
-            contentDescription = label
             if (errorText != null) error(errorText)
-            if (autofillType != null) contentType = autofillType
+            autofillType?.let { contentType = it }
         }
 
     val placeholderSlot: (@Composable () -> Unit)? =

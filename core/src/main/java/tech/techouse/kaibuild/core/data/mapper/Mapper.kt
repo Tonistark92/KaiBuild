@@ -3,8 +3,6 @@ package tech.techouse.kaibuild.core.data.mapper
 import tech.techouse.kaibuild.core.data.model.base.BaseDto
 import tech.techouse.kaibuild.core.domain.model.BaseDomain
 
-//import com.icompound.core.data.model.dto.BaseDto
-//import com.icompound.core.domain.model.BaseDomain
 
 abstract class Mapper<Dto, Domain, Entity> {
     /**

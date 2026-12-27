@@ -19,9 +19,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -29,11 +30,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import tech.techouse.kaibuild.designsystem.foundations.layout.kaiWindowClassOf
+import tech.techouse.kaibuild.designsystem.components.adaptive.LocalKaiLayout
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 
 
@@ -41,29 +46,68 @@ import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 fun AuthScaffold(
     modifier: Modifier = Modifier,
     brand: @Composable () -> Unit,
+    header: @Composable ColumnScope.() -> Unit = {},
     footer: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val layout = LocalKaiLayout.current
+
+    val spec = remember(layout) {
+        layout.formSpec()
+    }
+
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .background(KaiBuildTheme.colors.background.screen)
-            // bars and cutouts, but NOT the keyboard: the layout choice must not flip while typing
-            .windowInsetsPadding(WindowInsets.safeDrawing.exclude(WindowInsets.ime)),
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.exclude(WindowInsets.ime)
+            ),
     ) {
-        val spec = formLayoutSpec(kaiWindowClassOf(maxWidth, maxHeight), KaiBuildTheme.spacing)
-
-        Box(Modifier.fillMaxSize().imePadding()) {
-            BoxWithConstraints(Modifier.fillMaxSize()) {
-                val visibleHeight = maxHeight // shrinks when the keyboard opens
+        Box(
+            Modifier
+                .fillMaxSize()
+                .imePadding()
+        ) {
+            BoxWithConstraints(
+                Modifier.fillMaxSize()
+            ) {
+                // This is the currently available content height.
+                // It can shrink when the keyboard opens.
+                val visibleHeight = maxHeight
 
                 when (spec.arrangement) {
-                    FormArrangement.SingleColumn ->
-                        SingleColumnLayout(spec, visibleHeight, brand, footer, content)
-                    FormArrangement.Card ->
-                        CardLayout(spec, visibleHeight, brand, footer, content)
-                    FormArrangement.SplitPane ->
-                        SplitPaneLayout(spec, brand, footer, content)
+                    FormArrangement.SingleColumn -> {
+                        SingleColumnLayout(
+                            spec,
+                            visibleHeight,
+                            brand,
+                            header,
+                            footer,
+                            content,
+                        )
+                    }
+
+                    FormArrangement.Card -> {
+                        CardLayout(
+                            spec,
+                            visibleHeight,
+                            brand,
+                            header,
+                            footer,
+                            content,
+                        )
+                    }
+
+                    FormArrangement.SplitPane -> {
+                        SplitPaneLayout(
+                            spec,
+                            brand,
+                            header,
+                            footer,
+                            content,
+                        )
+                    }
                 }
             }
         }
@@ -75,6 +119,7 @@ private fun SingleColumnLayout(
     spec: FormLayoutSpec,
     minHeight: Dp,
     brand: @Composable () -> Unit,
+    header: @Composable ColumnScope.() -> Unit,
     footer: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -93,6 +138,8 @@ private fun SingleColumnLayout(
             Column {
                 brand()
                 Spacer(Modifier.height(spacing.large))
+                Column(content = header)
+                Spacer(Modifier.height(spacing.large))
                 content()
             }
             Column(
@@ -109,29 +156,47 @@ private fun CardLayout(
     spec: FormLayoutSpec,
     minHeight: Dp,
     brand: @Composable () -> Unit,
+    header: @Composable ColumnScope.() -> Unit,
     footer: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val spacing = KaiBuildTheme.spacing
     val colors = KaiBuildTheme.colors
+    val cardShape = RoundedCornerShape(spacing.extraLarge)
 
-    Box(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .heightIn(min = minHeight)
-            .padding(spec.verticalPadding),
+            .padding(vertical = spec.verticalPadding),
         contentAlignment = Alignment.Center,
     ) {
+        val cardWidth = (maxWidth * spec.cardWidthFraction)
+            .coerceIn(spec.cardMinWidth, spec.cardMaxWidth)
+            .coerceAtMost(maxWidth)
+
         Surface(
-            modifier = Modifier.widthIn(max = spec.contentMaxWidth + spec.horizontalPadding * 2),
-            shape = RoundedCornerShape(spacing.extraLarge),
+            modifier = Modifier
+                .width(cardWidth)
+                .dropShadow(
+                    shape = cardShape,
+                    shadow = Shadow(
+                        radius = spacing.large,
+                        spread = 0.dp,
+                        color = colors.static.black.copy(alpha = 0.12f),
+                        offset = DpOffset(0.dp, spacing.extraSmall),
+                    ),
+                ),
+            shape = cardShape,
             color = colors.background.card,
             border = BorderStroke(1.dp, colors.border.default),
         ) {
             Column(Modifier.padding(spec.horizontalPadding)) {
                 brand()
                 Spacer(Modifier.height(spacing.large))
+                Column(content = header)
+                Spacer(Modifier.height(spacing.large))
                 content()
                 Spacer(Modifier.height(spacing.large))
                 Column(verticalArrangement = Arrangement.spacedBy(spacing.small), content = footer)
@@ -140,37 +205,85 @@ private fun CardLayout(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SplitPaneLayout(
     spec: FormLayoutSpec,
     brand: @Composable () -> Unit,
+    header: @Composable ColumnScope.() -> Unit,
     footer: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val spacing = KaiBuildTheme.spacing
+    val imeVisible = WindowInsets.isImeVisible
 
     Row(Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier.weight(spec.brandShare).fillMaxHeight(),
-            contentAlignment = Alignment.TopStart,
-        ) { brand() }
 
-        // Centered when it fits, scrolls when it doesn't
+        // Left: logo at the top, title and subtitle centered in the pane
         Box(
-            modifier = Modifier.weight(1f - spec.brandShare).fillMaxHeight(),
-            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .weight(spec.brandShare)
+                .fillMaxHeight()
+                .padding(horizontal = spec.horizontalPadding, vertical = spec.verticalPadding),
         ) {
+            Box(Modifier.align(Alignment.TopStart)) { brand() }
             Column(
-                modifier = Modifier
-                    .widthIn(max = spec.contentMaxWidth)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = spec.horizontalPadding, vertical = spec.verticalPadding),
+                modifier = Modifier.align(Alignment.CenterStart),
+                verticalArrangement = Arrangement.spacedBy(spacing.extraSmall),
+                content = header,
+            )
+        }
+
+        // Right: fields in the middle, button pinned at the bottom
+        Column(
+            modifier = Modifier
+                .weight(1f - spec.brandShare)
+                .fillMaxHeight()
+                .padding(horizontal = spec.horizontalPadding, vertical = spec.verticalPadding),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            BoxWithConstraints(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
             ) {
-                content()
-                Spacer(Modifier.height(spacing.large))
-                Column(verticalArrangement = Arrangement.spacedBy(spacing.small), content = footer)
+                val paneHeight = maxHeight
+
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .widthIn(max = spec.contentMaxWidth)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = paneHeight), // centered when short, scrolls when tall
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    content()
+
+                    // With the keyboard open there's almost no height left,
+                    // so the footer joins the scrolling content instead of taking space
+                    if (imeVisible) {
+                        Spacer(Modifier.height(spacing.medium))
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(spacing.small),
+                            content = footer,
+                        )
+                    }
+                }
+            }
+
+            if (!imeVisible) {
+                Spacer(Modifier.height(spacing.small))
+                Column(
+                    modifier = Modifier
+                        .widthIn(max = spec.contentMaxWidth)
+                        .fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(spacing.small),
+                    content = footer,
+                )
             }
         }
     }
 }
+
+

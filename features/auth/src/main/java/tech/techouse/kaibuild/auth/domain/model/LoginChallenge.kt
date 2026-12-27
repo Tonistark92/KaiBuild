@@ -1,5 +1,9 @@
 package tech.techouse.kaibuild.auth.domain.model
 
+import kotlinx.serialization.Serializable
+
+
+@Serializable
 data class LoginChallenge(
     val userId: String,
     val email: String,

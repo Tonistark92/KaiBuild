@@ -1,13 +1,19 @@
 
 package tech.techouse.kaibuild.core.di
 
+import android.content.pm.ApplicationInfo
+import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import com.ihsanbal.logging.Level
+import com.ihsanbal.logging.Logger
+import com.ihsanbal.logging.LoggingInterceptor
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.Cache
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.internal.platform.Platform
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -60,15 +66,18 @@ internal val networkModule = module {
     // ---- Logging ----
 
     single<LoggingInterceptor> {
+        // Real runtime check: true whenever the installed app is a debuggable build
+        val debuggable = (androidContext().applicationInfo.flags and
+                ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
         LoggingInterceptor.Builder()
-            .setLevel(
-                if (BuildConfig.DEBUG) {
-                    Level.BASIC
-                } else {
-                    Level.NONE
+            .setLevel(Level.BASIC)
+            .log(Log.INFO)
+            .logger(object : Logger {
+                override fun log(level: Int, tag: String?, msg: String?) {
+                    Log.println(level, "KaiBuild-Http", "${tag.orEmpty()} ${msg.orEmpty()}")
                 }
-            )
-            .log(Platform.INFO)
+            })
             .request("Request")
             .response("Response")
             .build()
@@ -179,6 +188,10 @@ internal val networkModule = module {
 
 private fun baseClient(): OkHttpClient.Builder =
     OkHttpClient.Builder()
+        .addInterceptor { chain ->
+            Log.d("KaiBuild-Net", "→ ${chain.request().method} ${chain.request().url}")
+            chain.proceed(chain.request())
+        }
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)

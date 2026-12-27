@@ -33,7 +33,10 @@ object OnBoardingNavKey : NavScreen()
 object LoginNavKey : NavScreen()
 
 @Serializable
-object OTPNavKey : NavScreen()
+data class OTPNavKey(
+    val userId: String,
+    val email: String,
+) : NavScreen()
 
 @Serializable
 object SignUpNavKey : NavScreen()

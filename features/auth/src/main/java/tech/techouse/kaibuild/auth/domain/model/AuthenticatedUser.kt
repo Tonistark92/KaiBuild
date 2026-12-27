@@ -1,6 +1,8 @@
 package tech.techouse.kaibuild.auth.domain.model
 
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class AuthenticatedUser(
     val id: String,
     val username: String,

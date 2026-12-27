@@ -76,4 +76,6 @@
     <string name="auth_email_invalid">Please enter a valid email address.</string>
     <string name="auth_password_required">Password is required.</string>
 
+    <string name="auth_otp_resend_rejected">We couldn\'t resend your verification code. Please try again.</string>
+
 </resources>

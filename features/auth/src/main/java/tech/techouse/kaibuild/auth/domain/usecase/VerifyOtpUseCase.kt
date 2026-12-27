@@ -1,5 +1,6 @@
 package tech.techouse.kaibuild.auth.domain.usecase
 
+import android.util.Log
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import tech.techouse.kaibuild.auth.data.model.request.VerifyOtpRequest
@@ -48,6 +49,9 @@ class VerifyOtpUseCase(
             body = body,
             requestClass = VerifyOtpRequest::class,
         )
+
+        Log.d("ISLAM", "verfy otp called ")
+        Log.d("ISLAM", request.toString())
 
         emit(repository.verifyOtp(request))
     }

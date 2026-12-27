@@ -104,8 +104,11 @@ open class BaseViewModel : ViewModel(), KoinComponent {
     }
 
     fun <D> Resource<D>.handle(
-        errorMapper: (AppException) -> ErrorMessageUiPresenter = { it.fromExceptionToMessage() },
+        errorMapper: (AppException) -> ErrorMessageUiPresenter = {
+            it.fromExceptionToMessage()
+        },
         showGlobalMessage: Boolean = true,
+        shouldShowErrorMessage: (ErrorMessageUiPresenter) -> Boolean = { true },
         handleUnAuthorized: Boolean = true,
         handleBlocked: Boolean = true,
         showDefaultLoading: Boolean = false,
@@ -114,7 +117,7 @@ open class BaseViewModel : ViewModel(), KoinComponent {
         onHandlingErrorMessage: (UiText, UIMessageType) -> Unit = { _, _ -> },
         onFailure: (ErrorMessageUiPresenter) -> Unit = {},
         onSuccess: (D) -> Unit,
-    ) {
+    ){
         when (this) {
             is Resource.Progress -> {
                 if (showDefaultLoading) onLoad(loading)

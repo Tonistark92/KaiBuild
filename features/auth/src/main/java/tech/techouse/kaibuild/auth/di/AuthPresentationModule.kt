@@ -16,6 +16,7 @@ val authPresentationModule = module {
     viewModel {
         OtpViewModel(
             verifyOtpUseCase = get(),
+            resendOtpUseCase = get(),
         )
     }
 }

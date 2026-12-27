@@ -46,9 +46,9 @@ class VerifyOtpRequest(
             USER_ID to FieldValidation.fromIssues(
                 AuthRules.validateUserId(userId),
             ),
-            OTP_CODE to FieldValidation.fromIssues(
-                AuthRules.validateOtpCode(otpCode),
-            ),
+//            OTP_CODE to FieldValidation.fromIssues(
+//                AuthRules.validateOtpCode(otpCode),
+//            ),
         )
 
         if (fields.values.any { !it.isValid }) {

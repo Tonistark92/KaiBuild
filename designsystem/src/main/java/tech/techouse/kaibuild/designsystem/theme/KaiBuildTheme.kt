@@ -8,6 +8,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import tech.techouse.kaibuild.designsystem.components.adaptive.ProvideKaiLayout
 import tech.techouse.kaibuild.designsystem.foundations.color.KaiBuildColors
 import tech.techouse.kaibuild.designsystem.foundations.color.KaiBuildDarkColors
 import tech.techouse.kaibuild.designsystem.foundations.color.KaiBuildLightColors
@@ -110,10 +111,12 @@ fun KaiBuildTheme(
         LocalKaiBuildRadius provides DefaultKaiBuildRadius,
         LocalKaiBuildAppIcons provides KaiBuildAppIcons,
     ) {
-        MaterialTheme(
-            colorScheme = colorScheme,
-            typography = typography,
-            content = content,
-        )
+        ProvideKaiLayout {
+            MaterialTheme(
+                colorScheme = colorScheme,
+                typography = typography,
+                content = content,
+            )
+        }
     }
 }

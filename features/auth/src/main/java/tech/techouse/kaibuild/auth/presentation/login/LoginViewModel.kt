@@ -2,18 +2,25 @@ package tech.techouse.kaibuild.auth.presentation.login
 
 import android.util.Log
 import android.util.Patterns
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import tech.techouse.kaibuild.auth.R
 import tech.techouse.kaibuild.auth.data.model.request.LoginRequest
 import tech.techouse.kaibuild.auth.domain.errors.login.fromExceptionToLoginMessage
 import tech.techouse.kaibuild.auth.domain.usecase.LoginUseCase
 import tech.techouse.kaibuild.auth.presentation.login.contracts.LoginEffect
 import tech.techouse.kaibuild.auth.presentation.login.contracts.LoginIntent
+import tech.techouse.kaibuild.auth.presentation.login.contracts.LoginPhase
 import tech.techouse.kaibuild.auth.presentation.login.contracts.LoginState
 import tech.techouse.kaibuild.core.domain.model.error.AppException
 import tech.techouse.kaibuild.core.presentation.base.mvi.MVIViewModel
+import tech.techouse.kaibuild.core.presentation.error.ErrorKind
 import tech.techouse.kaibuild.core.presentation.error.UiText
 import tech.techouse.kaibuild.core.presentation.error.fromExceptionToMessage
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 class LoginViewModel(
     private val loginUseCase: LoginUseCase,
@@ -28,6 +35,11 @@ class LoginViewModel(
             is LoginIntent.PasswordChanged -> onPasswordChanged(intent.value)
 
             LoginIntent.Submit -> submitLogin()
+            LoginIntent.ErrorTryAgain -> {
+                updateState {
+                    copy(error = null)
+                }
+            }
         }
     }
 
@@ -43,8 +55,7 @@ class LoginViewModel(
                 email = value,
                 emailError = emailError,
                 error = error?.clearFor("email"),
-                isFormValid = isValidEmail(value) &&
-                        password.isNotBlank(),
+                isFormValid = isValidEmail(value) && password.isNotBlank(),
             )
         }
     }
@@ -61,8 +72,7 @@ class LoginViewModel(
                 password = value,
                 passwordError = passwordError,
                 error = error?.clearFor("password"),
-                isFormValid = isValidEmail(email) &&
-                        value.isNotBlank(),
+                isFormValid = isValidEmail(email) && value.isNotBlank(),
             )
         }
     }
@@ -72,25 +82,9 @@ class LoginViewModel(
 
         if (state.isLoading) return
 
-        val emailError = validateEmail(
-            value = state.email,
-            required = true,
-        )
-
-        val passwordError = validatePassword(state.password)
-
-        val isValid = emailError == null && passwordError == null
-
         updateState {
-            copy(
-                hasSubmitted = true,
-                emailError = emailError,
-                passwordError = passwordError,
-                isFormValid = isValid,
-            )
+            copy(hasSubmitted = true, isSendingCode = false)
         }
-
-        if (!isValid) return
 
         cancelJobIfExist()
 
@@ -99,19 +93,19 @@ class LoginViewModel(
                 body = LoginRequest(
                     email = state.email.trim(),
                     password = state.password,
-                )
+                ),
             ).collect { resource ->
 
                 resource.handle(
-                    showDefaultLoading = true,
-
+                    showDefaultLoading = false,
+                    showGlobalMessage = false,
                     errorMapper = { exception ->
                         Log.d("ISLAM", exception.toString())
+
                         exception.fromExceptionToMessage(
-                            AppException::fromExceptionToLoginMessage
+                            AppException::fromExceptionToLoginMessage,
                         )
                     },
-
                     onLoading = { loading ->
                         updateState {
                             copy(
@@ -120,34 +114,68 @@ class LoginViewModel(
                             )
                         }
                     },
-
                     onFailure = { error ->
                         updateState {
                             copy(
                                 isLoading = false,
+                                isSendingCode = false,
                                 error = error,
                             )
                         }
                     },
                 ) { challenge ->
-
-                    updateState {
-                        copy(isLoading = false)
-                    }
-
                     if (challenge.requiresOtpVerification) {
-                        sendEffect(
-                            LoginEffect.NavigateToOtp(
-                                userId = challenge.userId,
-                                email = challenge.email,
+                        updateState {
+                            copy(
+                                isSendingCode = true,
+                                error = null,
                             )
-                        )
+                        }
+
+                        viewModelScopeWithHandler.launch {
+                            delay(10.seconds)
+
+                            updateState {
+                                copy(
+                                    isSendingCode = false,
+                                    error = null,
+                                )
+                            }
+                            sendEffect(
+                                LoginEffect.NavigateToOtp(
+                                    userId = challenge.userId,
+                                    email = challenge.email,
+                                ),
+                            )
+                        }
                     }
                 }
             }
         }
     }
 
+
+    //    private fun retryLogin() {
+//        val state = currentState
+//
+//        if (state.isLoading || state.isRetryCoolingDown) return
+//        if (state.phase != LoginPhase.SendFailed) return
+//
+//        updateState {
+//            copy(isRetryCoolingDown = true)
+//        }
+//
+//        retryCooldownJob?.cancel()
+//        retryCooldownJob = viewModelScopeWithHandler.launch {
+//            delay(RETRY_COOLDOWN_MS)
+//
+//            updateState {
+//                copy(isRetryCoolingDown = false)
+//            }
+//        }
+//
+//        submitLogin()
+//    }
     private fun validateEmail(
         value: String,
         required: Boolean,
@@ -176,7 +204,6 @@ class LoginViewModel(
     }
 
     private fun isValidEmail(value: String): Boolean {
-        return value.isNotBlank() &&
-                Patterns.EMAIL_ADDRESS.matcher(value.trim()).matches()
+        return value.isNotBlank() && Patterns.EMAIL_ADDRESS.matcher(value.trim()).matches()
     }
 }

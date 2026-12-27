@@ -101,10 +101,11 @@ fun AppException.fromExceptionToMessage(
  * Server text, all of it, any number of messages. Falls back to a string resource if the server sent nothing.
  * Field keys are already normalized by ApiError, so "Email" and "$.email" both arrive as "email".
  */
-fun ApiError.fromExceptionToMessage(
+fun ApiError?.fromExceptionToMessage(
     kind: ErrorKind,
     @StringRes messageResource: Int
 ): ErrorMessageUiPresenter {
+    if (this == null) return ErrorMessageUiPresenter.of(kind, messageResource)
     val fields = fieldErrors.mapValues { (_, t) -> t.distinct().map(UiText::Dynamic) }
     if (fields.isNotEmpty()) return ErrorMessageUiPresenter(kind, fields = fields)
     val text = firstMessage()?.let(UiText::Dynamic)

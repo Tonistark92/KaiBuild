@@ -1,11 +1,11 @@
 package tech.techouse.kaibuild.auth.domain.errors.otp
 
-import tech.techouse.kaibuild.core.presentation.error.UiText
 import tech.techouse.kaibuild.auth.R
 import tech.techouse.kaibuild.core.domain.model.error.AppException
 import tech.techouse.kaibuild.core.domain.model.error.FieldValidation
 import tech.techouse.kaibuild.core.presentation.error.ErrorKind
 import tech.techouse.kaibuild.core.presentation.error.ErrorMessageUiPresenter
+import tech.techouse.kaibuild.core.presentation.error.UiText
 import tech.techouse.kaibuild.core.presentation.error.fromExceptionToMessage
 
 fun AppException.fromExceptionToOtpMessage(): ErrorMessageUiPresenter? =
@@ -25,12 +25,28 @@ fun AppException.fromExceptionToOtpMessage(): ErrorMessageUiPresenter? =
         is VerifyOtpFailure.Validation ->
             fields.toOtpValidationUi()
 
+        is ResendOtpFailure.Rejected ->
+            apiError?.fromExceptionToMessage(
+                kind = ErrorKind.Rejected,
+                messageResource = R.string.auth_otp_resend_rejected,
+            )
+
+        is ResendOtpFailure.Validation ->
+            ErrorMessageUiPresenter(
+                kind = ErrorKind.Validation,
+                message = listOf(
+                    UiText.Dynamic(
+                        message ?: "Invalid resend OTP request.",
+                    ),
+                ),
+
+                )
+
         else -> null
     }
 
 private fun Map<String, FieldValidation>.toOtpValidationUi():
         ErrorMessageUiPresenter {
-
     val invalidFields = filterValues { !it.isValid }
         .mapKeys { (key, _) -> key.normalizeOtpFieldKey() }
         .mapValues { (_, validation) ->

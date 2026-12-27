@@ -191,8 +191,6 @@ object AuthRules {
         return buildList {
             if (code.isEmpty()) {
                 add("Verification code is required.")
-            } else if (!code.all(Char::isDigit)) {
-                add("Verification code must contain only digits.")
             }
             else if (code.length == 6) {
                 add("Verification code must contain only digits.")

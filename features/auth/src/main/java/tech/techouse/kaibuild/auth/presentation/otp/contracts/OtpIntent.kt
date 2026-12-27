@@ -14,4 +14,8 @@ sealed interface OtpIntent : UiIntent {
     ) : OtpIntent
 
     data object Verify : OtpIntent
+
+    data object Resend : OtpIntent
+
+    data object StopTimers : OtpIntent
 }

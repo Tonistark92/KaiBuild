@@ -1,6 +1,12 @@
 package tech.techouse.kaibuild.core.data.datasource.remote
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.serializer
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -8,6 +14,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.ResponseBody.Companion.toResponseBody
 import retrofit2.HttpException
 import tech.techouse.kaibuild.core.data.datasource.remote.util.getModelFromJSON
+import tech.techouse.kaibuild.core.data.datasource.remote.util.json
 import tech.techouse.kaibuild.core.data.datasource.remote.util.parseJson
 import tech.techouse.kaibuild.core.domain.model.error.AppException
 import tech.techouse.kaibuild.core.domain.model.error.guard
@@ -370,5 +377,19 @@ class RetrofitNetworkProvider(private val apiService: ApiService) :
 
 }
 
-inline fun <reified T> T.toJson(): String =
-    Json.encodeToString(this)
+private inline fun <reified T> T.toJson(): String =
+    json.encodeToString(JsonElement.serializer(), toJsonElement())
+
+private fun Any?.toJsonElement(): JsonElement = when (this) {
+    null -> JsonNull
+    is JsonElement -> this
+    is String -> JsonPrimitive(this)
+    is Boolean -> JsonPrimitive(this)
+    is Number -> JsonPrimitive(this)
+    is Char -> JsonPrimitive(toString())
+    is Enum<*> -> JsonPrimitive(name)
+    is Map<*, *> -> JsonObject(entries.associate { (k, v) -> k.toString() to v.toJsonElement() })
+    is Iterable<*> -> JsonArray(map { it.toJsonElement() })
+    is Array<*> -> JsonArray(map { it.toJsonElement() })
+    else -> json.encodeToJsonElement(serializer(javaClass), this) // @Serializable class
+}

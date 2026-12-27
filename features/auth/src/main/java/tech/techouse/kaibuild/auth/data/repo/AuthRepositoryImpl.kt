@@ -2,17 +2,22 @@ package tech.techouse.kaibuild.auth.data.repo
 
 
 import com.google.gson.reflect.TypeToken
+import kotlinx.serialization.json.JsonObject
 import tech.techouse.kaibuild.auth.data.model.request.LoginRequest
 import tech.techouse.kaibuild.auth.data.model.request.VerifyOtpRequest
 import tech.techouse.kaibuild.auth.data.model.response.AuthenticatedUserDto
 import tech.techouse.kaibuild.auth.data.model.response.LoginChallengeDto
+import tech.techouse.kaibuild.auth.data.model.response.ResendOtpDto
 import tech.techouse.kaibuild.auth.domain.model.AuthenticatedUser
 import tech.techouse.kaibuild.auth.domain.model.LoginChallenge
 import tech.techouse.kaibuild.auth.domain.repo.AuthRepository
 import tech.techouse.kaibuild.core.data.datasource.remote.INetworkProvider
-import tech.techouse.kaibuild.core.data.mapper.Mapper
-import tech.techouse.kaibuild.core.data.model.base.BaseResponse
 import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenStore
+import tech.techouse.kaibuild.core.data.mapper.Mapper
+import tech.techouse.kaibuild.core.data.mapper.OperationMapperQualifier
+import tech.techouse.kaibuild.core.data.model.base.BaseResponse
+import tech.techouse.kaibuild.core.data.model.base.OperationResponseDto
+import tech.techouse.kaibuild.core.data.model.base.OperationResult
 import tech.techouse.kaibuild.core.data.model.base.requireSuccess
 import tech.techouse.kaibuild.core.domain.model.error.AppException
 
@@ -20,6 +25,8 @@ class AuthRepositoryImpl(
     private val network: INetworkProvider,
     private val loginChallengeMapper: Mapper<LoginChallengeDto, LoginChallenge, Unit>,
     private val authenticatedUserMapper: Mapper<AuthenticatedUserDto, AuthenticatedUser, Unit>,
+    @OperationMapperQualifier
+    private val operationMapper: Mapper<OperationResponseDto, OperationResult, Unit>,
     private val tokenStore: TokenStore,
 ) : AuthRepository {
 
@@ -102,10 +109,29 @@ class AuthRepositoryImpl(
         return authenticatedUserMapper.dtoToDomain(data)
     }
 
+    override suspend fun resendOtp(
+        request: ResendOtpDto,
+    ): OperationResult {
+        val response = network.post<
+                OperationResponseDto,
+                HashMap<String, Any>
+                >(
+            responseWrappedModel = operationResponseType,
+            pathUrl = RESEND_OTP_ENDPOINT,
+            headers = request.remoteMap.requestHeaders,
+            queryParams = request.remoteMap.requestQueries,
+            requestBody = request.remoteMap.requestBody,
+        )
+
+        response.requireSuccess()
+
+        return operationMapper.dtoToDomain(response)
+    }
+
     private companion object {
         const val LOGIN_ENDPOINT = "auth/login"
         const val VERIFY_OTP_ENDPOINT = "auth/verify-otp"
-
+        private const val RESEND_OTP_ENDPOINT = "auth/resend-otp"
         val loginChallengeResponseType =
             TypeToken.getParameterized(
                 BaseResponse::class.java,
@@ -116,6 +142,13 @@ class AuthRepositoryImpl(
             TypeToken.getParameterized(
                 BaseResponse::class.java,
                 AuthenticatedUserDto::class.java,
+            ).type
+
+
+        val operationResponseType =
+            TypeToken.getParameterized(
+                BaseResponse::class.java,
+                Unit::class.java,
             ).type
     }
 }

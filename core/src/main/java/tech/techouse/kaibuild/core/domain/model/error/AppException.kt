@@ -13,7 +13,7 @@ sealed class AppException(
      * What the server said.
      * EMPTY for exceptions that did not originate from an API response.
      */
-    open val apiError: ApiError
+    open val apiError: ApiError?
         get() = ApiError.EMPTY
 
     /**
