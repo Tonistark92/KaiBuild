@@ -151,6 +151,7 @@ class OtpViewModel(
                                 .coerceAtLeast(0)
 
                             val locked = attempts == 0
+
                                 if (!state.hasAttemptsLeft){
                                     stopTimers()
                                 }

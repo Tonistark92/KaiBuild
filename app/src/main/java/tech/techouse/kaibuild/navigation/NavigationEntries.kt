@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
 import tech.techouse.kaibuild.auth.presentation.login.LoginRoute
 import tech.techouse.kaibuild.auth.presentation.otp.OtpRoute
+import tech.techouse.kaibuild.designsystem.components.animation.charts.AnimationScreenTest
 import tech.techouse.kaibuild.designsystem.components.toolbar.ForgetPasswordNavKey
 import tech.techouse.kaibuild.designsystem.components.toolbar.LoginNavKey
 import tech.techouse.kaibuild.designsystem.components.toolbar.OTPNavKey
@@ -47,8 +48,8 @@ fun EntryProviderScope<NavKey>.appNavigationEntries(resultStore: ResultStore) {
 
     entry<OnBoardingNavKey> {
         val navigator = LocalNavigator.current
-        OnBoardingRoute() { navigator.navigateAndClearBackStack(LoginNavKey) }
-
+//        OnBoardingRoute() { navigator.navigateAndClearBackStack(LoginNavKey) }
+        AnimationScreenTest()
     }
 
     entry<LoginNavKey> {

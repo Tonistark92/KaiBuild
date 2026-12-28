@@ -33,6 +33,7 @@ dependencies {
     implementation(project(":core"))
     implementation(libs.androidx.animation)
     implementation(libs.androidx.foundation)
+    implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.kotlinx.serialization.json)
     // Compose BOM
     implementation(platform(libs.androidx.compose.bom))
@@ -67,4 +68,5 @@ dependencies {
     // Debug
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    debugImplementation(libs.androidx.ui.tooling)
 }
