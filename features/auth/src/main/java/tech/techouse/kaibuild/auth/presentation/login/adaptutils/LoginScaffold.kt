@@ -1,4 +1,4 @@
-package tech.techouse.kaibuild.auth.presentation.adaptutils
+package tech.techouse.kaibuild.auth.presentation.login.adaptutils
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -43,14 +43,13 @@ import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import tech.techouse.kaibuild.auth.presentation.login.contracts.LoginPhase
 import tech.techouse.kaibuild.designsystem.components.adaptive.LocalKaiLayout
 import tech.techouse.kaibuild.designsystem.foundations.motion.KaiBuildMotion
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 
 
 @Composable
-fun AuthScaffold(
+fun LoginScaffold(
     modifier: Modifier = Modifier,
     topBar: (@Composable () -> Unit)? = null,
     centerContent: Boolean = false,

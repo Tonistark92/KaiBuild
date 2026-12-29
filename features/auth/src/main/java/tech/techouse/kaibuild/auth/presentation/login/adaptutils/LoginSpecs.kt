@@ -1,5 +1,4 @@
-
-package tech.techouse.kaibuild.auth.presentation.adaptutils
+package tech.techouse.kaibuild.auth.presentation.login.adaptutils
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp

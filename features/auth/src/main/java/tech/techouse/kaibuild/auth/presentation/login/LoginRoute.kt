@@ -48,7 +48,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import org.koin.androidx.compose.koinViewModel
 import tech.techouse.kaibuild.auth.R
-import tech.techouse.kaibuild.auth.presentation.adaptutils.AuthScaffold
+import tech.techouse.kaibuild.auth.presentation.login.adaptutils.LoginScaffold
 import tech.techouse.kaibuild.auth.presentation.components.OrganizationManagedNote
 import tech.techouse.kaibuild.auth.presentation.login.contracts.LoginEffect
 import tech.techouse.kaibuild.auth.presentation.login.contracts.LoginIntent
@@ -148,7 +148,7 @@ fun LoginScreen(
         onAction(LoginIntent.ErrorTryAgain)
     }
 
-    AuthScaffold(
+    LoginScaffold(
         centerContent = phase != LoginPhase.Form,
         brand = {
             AppLogo()

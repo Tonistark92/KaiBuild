@@ -15,7 +15,7 @@
 
     <!-- Welcome  -->
     <string name="welcome">Welcome</string>
-    <string name="welcome_to">Welcome to %1$s</string>
+    <string name="welcome_to">Welcome to</string>
     <string name="organization_account_description">Use the account provided by your organization.</string>
     <string name="work_email">Work email</string>
     <string name="email_hint">name@company.com</string>

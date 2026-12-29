@@ -15,7 +15,7 @@
 
     <!-- Welcome  -->
     <string name="welcome">مرحباً</string>
-    <string name="welcome_to">مرحباً بك في %1$s</string>
+    <string name="welcome_to">مرحباً بك في</string>
     <string name="organization_account_description">استخدم الحساب المقدم من مؤسستك.</string>
     <string name="work_email">البريد الإلكتروني للعمل</string>
     <string name="email_hint">name@company.com</string>
