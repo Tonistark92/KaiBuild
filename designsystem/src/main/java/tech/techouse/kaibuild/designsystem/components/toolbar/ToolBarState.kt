@@ -3,39 +3,17 @@ package tech.techouse.kaibuild.designsystem.components.toolbar
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 
+/** What the top bar shows. Data only: clicks are passed to KaiTopBar. */
 @Immutable
-sealed interface ToolBarState {
+sealed interface TopBarState {
 
-    data object Hidden : ToolBarState
+    data object Hidden : TopBarState
 
-    data class Title(
+    data class Back(
         val title: String? = null,
         @StringRes val titleResId: Int? = null,
-    ) : ToolBarState
+        val subtitle: String? = null,
+    ) : TopBarState
 
-    data class TitleWithBack(
-        val title: String? = null,
-        @StringRes val titleResId: Int? = null,
-        val onBackClick: () -> Unit,
-    ) : ToolBarState
-
-    data class AuthTitleWithBack(
-        val title: String? = null,
-        @StringRes val titleResId: Int? = null,
-        val onBackClick: () -> Unit,
-    ) : ToolBarState
-
-    data class TitleWithNotification(
-        val title: String? = null,
-        @StringRes val titleResId: Int? = null,
-        val onNotificationClick: () -> Unit,
-        val onBackClick: (() -> Unit)? = null,
-    ) : ToolBarState
-
-    data class TitleWithBackAndActions(
-        val title: String? = null,
-        @StringRes val titleResId: Int? = null,
-        val onBackClick: () -> Unit,
-        val actions: List<ToolbarAction> = emptyList(),
-    ) : ToolBarState
+    data object Logo : TopBarState
 }

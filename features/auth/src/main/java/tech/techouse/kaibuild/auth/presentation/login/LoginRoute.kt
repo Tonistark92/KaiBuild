@@ -1,17 +1,12 @@
 package tech.techouse.kaibuild.auth.presentation.login
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -61,9 +56,12 @@ import tech.techouse.kaibuild.auth.presentation.login.contracts.LoginPhase
 import tech.techouse.kaibuild.auth.presentation.login.contracts.LoginState
 import tech.techouse.kaibuild.core.presentation.error.ErrorMessageUiPresenter
 import tech.techouse.kaibuild.core.presentation.error.asString
+import tech.techouse.kaibuild.designsystem.components.button.ActivationStyle
+import tech.techouse.kaibuild.designsystem.components.button.activationEffect
 import tech.techouse.kaibuild.core.presentation.utils.adaptive.KaiBuildAdaptivePreviews
 import tech.techouse.kaibuild.designsystem.components.adaptive.LocalKaiLayout
 import tech.techouse.kaibuild.designsystem.components.adaptive.pick
+import tech.techouse.kaibuild.designsystem.components.animation.AnimatedPresence
 import tech.techouse.kaibuild.designsystem.components.animation.StateContent
 import tech.techouse.kaibuild.designsystem.components.animation.screenEntrance
 import tech.techouse.kaibuild.designsystem.components.button.ButtonContentTransition
@@ -79,7 +77,6 @@ import tech.techouse.kaibuild.designsystem.components.text.TitleText
 import tech.techouse.kaibuild.designsystem.components.textfield.EmailField
 import tech.techouse.kaibuild.designsystem.components.textfield.PasswordField
 import tech.techouse.kaibuild.designsystem.components.toolbar.AppLogo
-import tech.techouse.kaibuild.designsystem.foundations.motion.KaiBuildMotion
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -152,6 +149,7 @@ fun LoginScreen(
     }
 
     AuthScaffold(
+        centerContent = phase != LoginPhase.Form,
         brand = {
             AppLogo()
         },
@@ -273,16 +271,34 @@ fun LoginScreen(
                     FormError(state.error)
                 }
 
-                LoginPhase.Sending -> SendingCode(
-                    email = state.email,
-                )
+                LoginPhase.Sending -> {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
 
-                LoginPhase.SendFailed -> StatusBanner(
-                    text = stringResource(
-                        R.string.connection_retry_message,
-                    ),
-                    type = StatusType.Error,
-                )
+                    ) {
+                        SendingCode(
+                            email = state.email,
+                        )
+                    }
+                }
+
+                LoginPhase.SendFailed -> {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        StatusBanner(
+
+                            text = stringResource(
+                                R.string.connection_retry_message,
+                            ),
+                            type = StatusType.Error,
+                        )
+                    }
+                }
             }
         }
     }
@@ -328,6 +344,10 @@ private fun LoginFooter(
 ) {
     val failed = phase == LoginPhase.SendFailed
 
+    var isNavigationPending by remember {
+        mutableStateOf(false)
+    }
+
     var retryCoolingDown by remember {
         mutableStateOf(false)
     }
@@ -338,11 +358,18 @@ private fun LoginFooter(
             retryCoolingDown = false
         }
     }
-
     val buttonEnabled = when (phase) {
-        LoginPhase.Form -> state.areAllValid && !state.isLoading
+        LoginPhase.Form ->
+            state.areAllValid &&
+                    !state.isLoading &&
+                    !isNavigationPending
+
         LoginPhase.Sending -> false
-        LoginPhase.SendFailed -> !retryCoolingDown && !state.isLoading
+
+        LoginPhase.SendFailed ->
+            !retryCoolingDown &&
+                    !state.isLoading &&
+                    !isNavigationPending
     }
 
     PrimaryButton(
@@ -356,11 +383,14 @@ private fun LoginFooter(
                     retry()
                 }
             } else {
+                isNavigationPending = true
                 onSubmit()
             }
         },
         enabled = buttonEnabled,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .activationEffect(buttonEnabled, ActivationStyle.Pulse),
         leadingIcon = if (failed) Icons.Rounded.Refresh else null,
         trailingIcon = if (failed) {
             null
@@ -398,23 +428,7 @@ private fun LoginFooter(
 
 @Composable
 private fun FormError(error: ErrorMessageUiPresenter?) {
-    var lastError by remember {
-        mutableStateOf(error)
-    }
-
-    LaunchedEffect(error) {
-        if (error != null) {
-            lastError = error
-        }
-    }
-
-    AnimatedVisibility(
-        visible = error != null,
-        enter = fadeIn(tween(KaiBuildMotion.Medium)) +
-                expandVertically(tween(KaiBuildMotion.Medium)),
-        exit = fadeOut(tween(KaiBuildMotion.Short)) +
-                shrinkVertically(tween(KaiBuildMotion.Short)),
-    ) {
+    AnimatedPresence(error) { shown ->
         StatusSurface(
             type = StatusType.Error,
             emphasis = StatusEmphasis.Strong,
@@ -422,11 +436,8 @@ private fun FormError(error: ErrorMessageUiPresenter?) {
                 .fillMaxWidth()
                 .padding(top = KaiBuildTheme.spacing.medium),
         ) {
-            lastError?.message?.forEach { message ->
-                Text(
-                    text = message.asString(),
-                    style = KaiBuildTheme.typography.bodyMedium,
-                )
+            shown.message.forEach { message ->
+                Text(message.asString(), style = KaiBuildTheme.typography.bodyMedium)
             }
         }
     }

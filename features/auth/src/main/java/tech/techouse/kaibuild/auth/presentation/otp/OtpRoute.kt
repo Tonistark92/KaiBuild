@@ -1,22 +1,49 @@
 package tech.techouse.kaibuild.auth.presentation.otp
 
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,9 +57,11 @@ import tech.techouse.kaibuild.auth.presentation.otp.contracts.OtpEffect
 import tech.techouse.kaibuild.auth.presentation.otp.contracts.OtpFeedback
 import tech.techouse.kaibuild.auth.presentation.otp.contracts.OtpIntent
 import tech.techouse.kaibuild.auth.presentation.otp.contracts.OtpState
+import tech.techouse.kaibuild.core.presentation.error.asString
+import tech.techouse.kaibuild.designsystem.components.button.ActivationStyle
+import tech.techouse.kaibuild.designsystem.components.button.activationEffect
 import tech.techouse.kaibuild.designsystem.components.adaptive.ProvideKaiLayout
 import tech.techouse.kaibuild.designsystem.components.animation.OtpCountdown
-import tech.techouse.kaibuild.designsystem.components.animation.RollingDigit
 import tech.techouse.kaibuild.designsystem.components.button.PrimaryButton
 import tech.techouse.kaibuild.designsystem.components.otp.OtpField
 import tech.techouse.kaibuild.designsystem.components.otp.OtpUiStatus
@@ -60,7 +89,9 @@ fun OtpRoute(
     LaunchedEffect(viewModel) {
         viewModel.effect.collect { effect ->
             when (effect) {
-                is OtpEffect.VerificationSucceeded -> onSucceeded()
+                is OtpEffect.VerificationSucceeded -> {
+                    onSucceeded()
+                }
             }
         }
     }
@@ -75,13 +106,11 @@ fun OtpScreen(
     modifier: Modifier = Modifier,
 ) {
     val spacing = KaiBuildTheme.spacing
-
+    val buttonAlpha by animateFloatAsState(if (state.isVerified) 0f else 1f, label = "buttonAlpha")
     OtpScaffold(
         modifier = modifier,
         brand = { AppLogo() },
 
-        // Title + description live in `header`, so the split-pane layout can show them
-        // next to the logo instead of leaving that pane empty.
         header = {
             TitleText(stringResource(R.string.check_your_email))
             BodyText(
@@ -91,7 +120,6 @@ fun OtpScreen(
         },
 
         content = {
-            // Field and timer are one visual group; the notice and resend row follow.
             Column(verticalArrangement = Arrangement.spacedBy(spacing.small)) {
                 OtpField(
                     code = state.otpCode,
@@ -111,52 +139,82 @@ fun OtpScreen(
                             state.isExpired ||
                             state.isLocked,
                     onComplete = {
-                        // Deliberately do not auto-submit: the user taps Verify.
                         onIntent(OtpIntent.Verify)
                     },
                 )
 
-                OtpCountdown(
-                    remainingSeconds = state.remainingExpirySeconds,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                val countdownState = remember { MutableTransitionState(false) }
+                countdownState.targetState = state.remainingExpirySeconds > 0 &&
+                        !state.isLocked &&
+                        state.feedback != OtpFeedback.Success
+
+                AnimatedVisibility(
+                    visibleState = countdownState,
+                    enter = fadeIn(tween(350, delayMillis = 150)) +
+                            expandVertically(tween(350, delayMillis = 150)) +
+                            scaleIn(tween(350, delayMillis = 150), initialScale = 0.85f),
+                    exit = fadeOut(tween(200)) +
+                            scaleOut(tween(200), targetScale = 0.85f) +
+                            shrinkVertically(tween(300, delayMillis = 150)),
+                ) {
+                    OtpCountdown(
+                        remainingSeconds = state.remainingExpirySeconds,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
 
             OtpNoticeSurface(state)
 
-            ResendOtpRow(
-                state = state,
-                onResend = { onIntent(OtpIntent.Resend) },
-            )
+            AnimatedVisibility(
+                visible = !state.isVerified,
+                exit = fadeOut(tween(200)) + shrinkVertically(tween(300, delayMillis = 150)),
+            ) {
+                ResendOtpRow(state = state, onResend = { onIntent(OtpIntent.Resend) })
+            }
         },
 
         footer = {
             PrimaryButton(
-                text = if (state.isLoading) "Verifying..." else "Verify",
+                text = stringResource(
+                    if (state.isLoading) R.string.verifying else R.string.verify
+                ),
                 onClick = { onIntent(OtpIntent.Verify) },
                 enabled = state.canVerify,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .graphicsLayer { alpha = buttonAlpha }
+                    .activationEffect(state.canVerify, ActivationStyle.Pulse),
             )
         },
     )
 }
 
-/**
- * Idle: the static security notice (design states 1 and 2).
- * Error / success: the feedback message (design states 3 and 4).
- *
- * Needs a new string:
- *   otp_security_notice = "For your security, the code expires in 10 minutes.
- *                          This session can stay signed in for up to 7 days."
- * The separate "N attempts remaining" line is gone: the error message already says it
- * (design state 3), so showing both duplicated the information.
- */
 @Composable
 private fun OtpNoticeSurface(state: OtpState) {
-    val message = state.feedbackMessage ?: when (state.feedback) {
-        OtpFeedback.Idle -> stringResource(R.string.verification_code_security_notice)
-        else -> return
+    AnimatedContent(
+        targetState = state,
+        modifier = Modifier.fillMaxWidth(),
+        // The countdown changes state every second; only feedback changes animate
+        contentKey = { it.feedback },
+        transitionSpec = {
+            (fadeIn(tween(220, delayMillis = 90)) +
+                    slideInVertically(tween(300)) { it / 3 }) togetherWith
+                    fadeOut(tween(90)) using SizeTransform(clip = false)
+        },
+        label = "OtpNotice",
+    ) { target ->
+        OtpNotice(target)
     }
+}
+
+@Composable
+private fun OtpNotice(state: OtpState) {
+    val message = state.feedbackMessage?.asString()
+        ?: when (state.feedback) {
+            OtpFeedback.Idle -> stringResource(R.string.verification_code_security_notice)
+            else -> return
+        }
 
     val type = when (state.feedback) {
         OtpFeedback.Error,
@@ -167,17 +225,12 @@ private fun OtpNoticeSurface(state: OtpState) {
         OtpFeedback.Idle -> StatusType.Info
     }
 
-    StatusSurface(
-        type = type,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Text(
-            text = message,
-            style = KaiBuildTheme.typography.bodySmall,
-        )
+    StatusSurface(type = type, modifier = Modifier.fillMaxWidth()) {
+        Text(text = message, style = KaiBuildTheme.typography.bodySmall)
     }
 }
 
+private enum class ResendMode { Waiting, Ready, Sending }
 
 /** "Didn't get it?" on the start side, the resend action or its countdown on the end side. */
 @Composable
@@ -185,39 +238,130 @@ private fun ResendOtpRow(
     state: OtpState,
     onResend: () -> Unit,
 ) {
+    val mode = when {
+        state.isResending -> ResendMode.Sending
+        state.canResend -> ResendMode.Ready
+        else -> ResendMode.Waiting
+    }
+
     Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp), // no height jump between states
+        horizontalArrangement = Arrangement.spacedBy(KaiBuildTheme.spacing.small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Didn't get it?",
+            text = stringResource(R.string.didnt_receive_code),
+            modifier = Modifier.weight(1f), // takes the free space, pushing the action to the end
             style = KaiBuildTheme.typography.labelLarge,
             color = KaiBuildTheme.colors.text.heading,
         )
 
-        if (state.canResend && !state.isResending) {
-            Text(
-                text = "Send Code",
-                style = KaiBuildTheme.typography.labelLarge,
-                color = KaiBuildTheme.colors.text.heading,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(KaiBuildTheme.radius.extraSmall))
-                    .clickable(role = Role.Button, onClick = onResend)
-                    .minimumInteractiveComponentSize()
-                    .padding(horizontal = KaiBuildTheme.spacing.small),
-            )
-        } else {
-            Text(
-                text = if (state.isResending) {
-                    "Sending..."
-                } else {
-                    "Resend in ${state.remainingResendSeconds}s"
-                },
-                style = KaiBuildTheme.typography.bodySmall,
-                color = KaiBuildTheme.colors.text.body,
-            )
+        AnimatedContent(
+            targetState = mode,
+            transitionSpec = {
+                (slideInVertically { it } + fadeIn() + scaleIn(
+                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                    initialScale = 0.7f,
+                )) togetherWith (slideOutVertically { -it } + fadeOut()) using
+                        SizeTransform(clip = false)
+            },
+            contentAlignment = Alignment.CenterEnd,
+            label = "resendMode",
+        ) { current ->
+            when (current) {
+                ResendMode.Ready -> ResendAction(
+                    text = stringResource(R.string.send_code),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(KaiBuildTheme.radius.extraSmall))
+                        .clickable(role = Role.Button, onClick = onResend)
+                        .minimumInteractiveComponentSize()
+                        .padding(horizontal = KaiBuildTheme.spacing.small),
+                )
+
+                ResendMode.Sending -> Row(
+                    modifier = Modifier.padding(end = KaiBuildTheme.spacing.small),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(KaiBuildTheme.spacing.small),
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(14.dp),
+                        strokeWidth = 2.dp,
+                    )
+                    BodyText(text = stringResource(R.string.sending_code))
+                }
+
+                ResendMode.Waiting -> ResendCountdown(
+                    seconds = state.remainingResendSeconds,
+                    modifier = Modifier.padding(end = KaiBuildTheme.spacing.small),
+                )
+            }
         }
+    }
+}
+
+@Composable
+private fun ResendCountdown(
+    seconds: Int,
+    modifier: Modifier = Modifier,
+) {
+    val locale = LocalConfiguration.current.locales[0]
+    val full = pluralStringResource(R.plurals.resend_in_seconds, seconds, seconds)
+    val number = String.format(locale, "%d", seconds) // matches localized digits
+    val start = full.indexOf(number)
+
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.swap_ic),
+            contentDescription = null,
+            modifier = Modifier.size(16.dp),
+            tint = KaiBuildTheme.colors.text.body,
+        )
+        Spacer(Modifier.size(KaiBuildTheme.spacing.extraSmall))
+
+        if (start < 0) {
+            // Some plural forms have no number in them (common in Arabic)
+            BodyText(text = full)
+        } else {
+            BodyText(text = full.substring(0, start))
+
+            AnimatedContent(
+                targetState = number,
+                transitionSpec = {
+                    (slideInVertically { it } + fadeIn()) togetherWith
+                            (slideOutVertically { -it } + fadeOut())
+                },
+                label = "resendSeconds",
+            ) { value ->
+                BodyText(text = value)
+            }
+
+            BodyText(text = full.substring(start + number.length))
+        }
+    }
+}
+
+@Composable
+private fun ResendAction(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(KaiBuildTheme.spacing.extraSmall),
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.swap_ic),
+            contentDescription = null,
+            modifier = Modifier.size(16.dp),
+            tint = KaiBuildTheme.colors.text.body,
+        )
+        BodyText(text = text)
     }
 }
 
@@ -253,7 +397,7 @@ private val PreviewErrorState = OtpState(
     email = "radwa@example.com",
     otpCode = "475521",
     feedback = OtpFeedback.Error,
-    feedbackMessage = "Incorrect code. 2 attempts left before entry is locked.",
+//    feedbackMessage = "Incorrect code. 2 attempts left before entry is locked.",
     remainingExpirySeconds = 116,
     remainingResendSeconds = 0,
     remainingAttempts = 2,

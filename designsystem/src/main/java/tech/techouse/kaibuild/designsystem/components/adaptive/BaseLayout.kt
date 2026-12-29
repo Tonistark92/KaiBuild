@@ -4,8 +4,13 @@ package tech.techouse.kaibuild.designsystem.components.adaptive
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.structuralEqualityPolicy
+import androidx.compose.ui.ExperimentalMediaQueryApi
+import androidx.compose.ui.LocalUiMediaScope
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
@@ -156,39 +161,19 @@ val LocalKaiLayout = staticCompositionLocalOf<KaiLayout> {
     )
 }
 
+@OptIn(ExperimentalMediaQueryApi::class)
 @Composable
-fun ProvideKaiLayout(
-    content: @Composable () -> Unit,
-) {
-    val windowInfo = LocalWindowInfo.current
-    val density = LocalDensity.current
+fun ProvideKaiLayout(content: @Composable () -> Unit) {
+    val media = LocalUiMediaScope.current
     val spacing = KaiBuildTheme.spacing
-    val size = windowInfo.containerSize
 
-    val layout = remember(size, density, spacing) {
-        with(density) {
-            val width = size.width
-                .toDp()
-                .takeIf { it > 0.dp }
-                ?: 360.dp
-
-            val height = size.height
-                .toDp()
-                .takeIf { it > 0.dp }
-                ?: 800.dp
-
-            kaiLayoutOf(
-                width = width,
-                height = height,
-                spacing = spacing,
-            )
+    val layout by remember(media, spacing) {
+        derivedStateOf(structuralEqualityPolicy()) {
+            kaiLayoutOf(media.windowWidth, media.windowHeight, spacing)
         }
     }
 
-    CompositionLocalProvider(
-        LocalKaiLayout provides layout,
-        content = content,
-    )
+    CompositionLocalProvider(LocalKaiLayout provides layout, content = content)
 }
 
 

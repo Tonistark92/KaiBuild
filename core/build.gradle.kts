@@ -106,7 +106,6 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.compose.material3.window.size.class1)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.datastore.preferences.core)
 
     // Material
     implementation(libs.material)
@@ -121,6 +120,7 @@ dependencies {
     implementation(libs.material.icons)
     // Foldable devices and window layout information
     implementation(libs.androidx.window)
+    implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
 
     // Window size classes and breakpoint calculations
     implementation(libs.androidx.window.core)
@@ -177,7 +177,6 @@ dependencies {
     testImplementation(libs.turbine)
 
     // Android Testing
-    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

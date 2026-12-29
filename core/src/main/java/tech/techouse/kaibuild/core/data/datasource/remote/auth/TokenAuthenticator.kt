@@ -36,10 +36,6 @@ class TokenAuthenticator(
             return null
         }
 
-        // Requests explicitly marked as no-auth must not refresh.
-        if (response.request.header(NO_AUTH_HEADER) == "true") {
-            return null
-        }
 
         val failedToken = response.request
             .header("Authorization")

@@ -1,189 +1,156 @@
 package tech.techouse.kaibuild.core.data.repo
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import tech.techouse.kaibuild.core.data.datasource.local.preference.IPreferenceDataSource
 import tech.techouse.kaibuild.core.data.datasource.local.preference.PreferenceConstants
 import tech.techouse.kaibuild.core.domain.repo.local.IPreferenceRepository
+import tech.techouse.kaibuild.core.utils.crypto.CryptoManager
+import tech.techouse.kaibuild.core.utils.crypto.ICryptoManager
 import java.util.UUID
 
-class PreferenceRepositoryImpl (
-    private val preferenceDataSource: IPreferenceDataSource
+class PreferenceRepositoryImpl(
+    private val preferenceDataSource: IPreferenceDataSource,
+    private val crypto: ICryptoManager,
 ) : IPreferenceRepository {
 
-    override suspend fun getToken() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.TOKEN, "").collect {
-            emit(it as String)
-        }
+    // ---- Encrypted values ----
+
+    override suspend fun getToken() = readSecure(PreferenceConstants.TOKEN)
+
+    override suspend fun setToken(mToken: String) =
+        writeSecure(PreferenceConstants.TOKEN, mToken)
+
+    override suspend fun getRefreshToken(): Flow<String> =
+        readSecure(PreferenceConstants.REFRESH_TOKEN)
+
+    override suspend fun setRefreshToken(refreshToken: String) =
+        writeSecure(PreferenceConstants.REFRESH_TOKEN, refreshToken)
+
+    override suspend fun getUserId(): Flow<String> =
+        readSecure(PreferenceConstants.USER_ID)
+
+    override suspend fun setUserId(userId: String) =
+        writeSecure(PreferenceConstants.USER_ID, userId)
+
+    override suspend fun getUserData() = readSecure(PreferenceConstants.USER_DATA)
+
+    override suspend fun setUserData(userData: String) =
+        writeSecure(PreferenceConstants.USER_DATA, userData)
+
+    // ---- Plain values ----
+
+    override suspend fun getNotifyStatus() = read(NOTIFY_STATUS, "true")
+
+    override suspend fun setNotifyStatus(status: String) =
+        write(NOTIFY_STATUS, status)
+
+    override suspend fun getFirebaseToken() =
+        read(PreferenceConstants.FIREBASE_TOKEN, "")
+
+    override suspend fun setFirebaseToken(token: String) =
+        write(PreferenceConstants.FIREBASE_TOKEN, token)
+
+    override suspend fun getAvailabilityStatus() =
+        read(PreferenceConstants.AVAILABILITY, true)
+
+    override suspend fun setAvailabilityStatus(status: Boolean) =
+        write(PreferenceConstants.AVAILABILITY, status)
+
+    override suspend fun getUserType() = read(PreferenceConstants.USER_TYPE, "user")
+
+    override suspend fun setUserType(type: String) =
+        write(PreferenceConstants.USER_TYPE, type)
+
+    override suspend fun getIsFirstTime() =
+        read(PreferenceConstants.IS_FIRST_TIME, true)
+
+    override suspend fun setIsFirstTime(firstTime: Boolean) =
+        write(PreferenceConstants.IS_FIRST_TIME, firstTime)
+
+    override suspend fun getIsLogin() = read(PreferenceConstants.IS_LOGIN, false)
+
+    override suspend fun setIsLogin(isLogin: Boolean) =
+        write(PreferenceConstants.IS_LOGIN, isLogin)
+
+    override suspend fun getCountries() = read(PreferenceConstants.COUNTRIES, "")
+
+    override suspend fun setCountries(countries: String) =
+        write(PreferenceConstants.COUNTRIES, countries)
+
+    override suspend fun getCertificateNamePromptCheckedAt() =
+        read(PreferenceConstants.CERTIFICATE_NAME_PROMPT_CHECKED_AT, 0L)
+
+    override suspend fun setCertificateNamePromptCheckedAt(timestamp: Long) =
+        write(PreferenceConstants.CERTIFICATE_NAME_PROMPT_CHECKED_AT, timestamp)
+
+    override suspend fun getPendingGatewayCreatedAt() =
+        read(PreferenceConstants.PENDING_GATEWAY_CREATED_AT, 0L)
+
+    override suspend fun setPendingGatewayCreatedAt(timestamp: Long) =
+        write(PreferenceConstants.PENDING_GATEWAY_CREATED_AT, timestamp)
+
+    override suspend fun getRoles(): Flow<List<String>> {
+        TODO("Not yet implemented")
     }
 
-    override suspend fun setToken(mToken: String) {
-        preferenceDataSource.setValue(PreferenceConstants.TOKEN, mToken)
+    override suspend fun setRoles(roles: List<String>) {
+        TODO("Not yet implemented")
     }
 
-    override suspend fun getUserId(): Flow<String> = flow {
-        preferenceDataSource.getValue(PreferenceConstants.USER_ID, "").collect {
-            emit(it as String)
-        }
-    }
-    override suspend fun setUserId(userId: String) {
-        preferenceDataSource.setValue(PreferenceConstants.USER_ID, userId)
-    }
+    override suspend fun getInstallationId() =
+        read(PreferenceConstants.INSTALLATION_ID, "")
 
-    override suspend fun getNotifyStatus() = flow {
-        preferenceDataSource.getValue("notify_status", "true").collect {
-            emit(it as String)
-        }
-    }
-
-    override suspend fun setNotifyStatus(status: String) {
-        preferenceDataSource.setValue("notify_status", status)
-    }
-
-    override suspend fun getUserData() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.USER_DATA, "").collect {
-            emit(it as String)
-        }
-    }
-
-    override suspend fun setUserData(userData: String) {
-        preferenceDataSource.setValue(PreferenceConstants.USER_DATA, userData)
-    }
-
-    override suspend fun getFirebaseToken() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.FIREBASE_TOKEN, "").collect {
-            emit(it as String)
-        }
-    }
-
-    override suspend fun setFirebaseToken(token: String) {
-        preferenceDataSource.setValue(PreferenceConstants.FIREBASE_TOKEN, token)
-    }
-
-    override suspend fun getAvailabilityStatus() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.AVAILABILITY, true).collect {
-            emit(it as Boolean)
-        }
-    }
-
-    override suspend fun setAvailabilityStatus(status: Boolean) {
-        preferenceDataSource.setValue(PreferenceConstants.AVAILABILITY, status)
-    }
-
-    override suspend fun getUserType() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.USER_TYPE, "user").collect {
-            emit(it as String)
-        }
-    }
-
-    override suspend fun setUserType(type: String) {
-        preferenceDataSource.setValue(PreferenceConstants.USER_TYPE, type)
-    }
-
-    override suspend fun getIsFirstTime() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.IS_FIRST_TIME, true).collect {
-            emit(it as Boolean)
-        }
-    }
-
-    override suspend fun setIsFirstTime(firstTime: Boolean) {
-        preferenceDataSource.setValue(PreferenceConstants.IS_FIRST_TIME, firstTime)
-    }
-
-    override suspend fun getIsLogin() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.IS_LOGIN, false).collect {
-            emit(it as Boolean)
-        }
-    }
-
-    override suspend fun setIsLogin(isLogin: Boolean) {
-        preferenceDataSource.setValue(PreferenceConstants.IS_LOGIN, isLogin)
-    }
-
-    override suspend fun getCountries() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.COUNTRIES, "").collect {
-            emit(it as String)
-        }
-    }
-
-    override suspend fun setCountries(countries: String) {
-        preferenceDataSource.setValue(PreferenceConstants.COUNTRIES, countries)
-    }
-
-    override suspend fun getCertificateNamePromptCheckedAt() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.CERTIFICATE_NAME_PROMPT_CHECKED_AT, 0L).collect {
-            emit(it as Long)
-        }
-    }
-
-    override suspend fun setCertificateNamePromptCheckedAt(timestamp: Long) {
-        preferenceDataSource.setValue(PreferenceConstants.CERTIFICATE_NAME_PROMPT_CHECKED_AT, timestamp)
-    }
-
-    override suspend fun getPendingGatewayCreatedAt() = flow {
-        preferenceDataSource.getValue(PreferenceConstants.PENDING_GATEWAY_CREATED_AT, 0L).collect {
-            emit(it as Long)
-        }
-    }
-
-    override suspend fun setPendingGatewayCreatedAt(timestamp: Long) {
-        preferenceDataSource.setValue(PreferenceConstants.PENDING_GATEWAY_CREATED_AT, timestamp)
-    }
-
-    override suspend fun onLogout() {
-        setToken("")
-        setUserData("")
-        setUserId("")
-        setIsLogin(false)
-
-        setCertificateNamePromptCheckedAt(0L)
-        setPendingGatewayCreatedAt(0L)
-    }
-    override suspend fun setInstallationId(installationId: String) {
-        preferenceDataSource.setValue(
-            PreferenceConstants.INSTALLATION_ID,
-            installationId,
-        )
-    }
-
-    override suspend fun getInstallationId() = flow {
-        preferenceDataSource.getValue(
-            PreferenceConstants.INSTALLATION_ID,
-            "",
-        ).collect {
-            emit(it as String)
-        }
-    }
-
-    override suspend fun getRefreshToken(): Flow<String> = flow {
-        preferenceDataSource
-            .getValue(PreferenceConstants.REFRESH_TOKEN, "")
-            .collect {
-                emit(it as String)
-            }
-    }
-
-    override suspend fun setRefreshToken(refreshToken: String) {
-        preferenceDataSource.setValue(
-            PreferenceConstants.REFRESH_TOKEN,
-            refreshToken
-        )
-    }
-
+    override suspend fun setInstallationId(installationId: String) =
+        write(PreferenceConstants.INSTALLATION_ID, installationId)
 
     override suspend fun getOrCreateInstallationId(): String {
         val existingId = getInstallationId().first()
+        if (existingId.isNotBlank()) return existingId
 
-        if (existingId.isNotBlank()) {
-            return existingId
-        }
-
-        val newId = UUID.randomUUID().toString()
-
-        setInstallationId(newId)
-
-        return newId
+        return UUID.randomUUID().toString().also { setInstallationId(it) }
     }
 
+    // ---- Session ----
+
+    override suspend fun onLogout() {
+        setToken("")
+        setRefreshToken("")
+        setUserId("")
+        setUserData("")
+        setIsLogin(false)
+        setCertificateNamePromptCheckedAt(0L)
+        setPendingGatewayCreatedAt(0L)
+    }
+
+    // ---- Helpers ----
+
+    private suspend inline fun <reified T : Any> read(key: String, default: T): Flow<T> =
+        preferenceDataSource.getValue(key, default).map { it as T }
+
+    private suspend fun write(key: String, value: Any) {
+        preferenceDataSource.setValue(key, value)
+    }
+
+    /** Emits "" if nothing is stored or the value can't be decrypted. */
+    private suspend fun readSecure(key: String): Flow<String> =
+        read(key, "")
+            .map { if (it.isEmpty()) "" else crypto.decrypt(it).orEmpty() }
+            .flowOn(Dispatchers.IO)
+
+    /** An empty value is stored as is, which clears the entry. */
+    private suspend fun writeSecure(key: String, value: String) {
+        val stored = withContext(Dispatchers.IO) {
+            if (value.isEmpty()) "" else crypto.encrypt(value)
+        }
+        write(key, stored)
+    }
+
+    private companion object {
+        const val NOTIFY_STATUS = "notify_status"
+    }
 }

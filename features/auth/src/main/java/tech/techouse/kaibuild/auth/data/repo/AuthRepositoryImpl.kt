@@ -2,6 +2,8 @@ package tech.techouse.kaibuild.auth.data.repo
 
 
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import tech.techouse.kaibuild.auth.data.model.request.LoginRequest
 import tech.techouse.kaibuild.auth.data.model.request.VerifyOtpRequest
@@ -101,11 +103,7 @@ class AuthRepositoryImpl(
 
         // The interceptor captures the refresh cookie from Set-Cookie.
         // Saving a null refresh value must preserve the existing cookie.
-        tokenStore.save(
-            access = data.token,
-            refresh = null,
-        )
-
+        withContext(Dispatchers.IO) { tokenStore.save(access = data.token, refresh = null) }
         return authenticatedUserMapper.dtoToDomain(data)
     }
 

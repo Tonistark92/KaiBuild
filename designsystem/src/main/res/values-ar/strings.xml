@@ -10,4 +10,10 @@
     <string name="kai_password_hide">إخفاء كلمة المرور</string>
     <string name="kai_password_show">إظهار كلمة المرور</string>
     <string name="kai_password_hint">أدخل كلمة المرور</string>
+
+    <string name="my_tasks">مهامي</string>
+    <string name="team_tasks">مهام الفريق</string>
+    <string name="documents">المستندات</string>
+    <string name="pulse">مؤشرات الأداء</string>
+    <string name="reports">التقارير</string>
 </resources>

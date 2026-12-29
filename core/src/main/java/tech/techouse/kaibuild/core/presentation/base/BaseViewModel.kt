@@ -19,6 +19,7 @@ import tech.techouse.kaibuild.core.domain.model.error.AppException
 import tech.techouse.kaibuild.core.domain.repo.local.IPreferenceRepository
 import tech.techouse.kaibuild.core.presentation.error.ErrorKind
 import tech.techouse.kaibuild.core.presentation.error.ErrorMessageUiPresenter
+import tech.techouse.kaibuild.core.presentation.error.asString
 import kotlin.text.toIntOrNull
 import kotlin.text.toLongOrNull
 
@@ -167,8 +168,22 @@ open class BaseViewModel : ViewModel(), KoinComponent {
     private fun showUiText(text: UiText, type: UIMessageType) {
         viewModelScope.launch {
             when (text) {
-                is UiText.Res -> uiRepo.showMsg(text.id, type)
-                is UiText.Dynamic -> uiRepo.showMsg(text.value, type)
+                is UiText.Res -> {
+                    uiRepo.showMsg(text.id, type)
+                }
+
+                is UiText.Dynamic -> {
+                    uiRepo.showMsg(text.value, type)
+                }
+
+                is UiText.Plural -> {
+                    uiRepo.showPluralMsg(
+                        pluralResId = text.id,
+                        quantity = text.quantity,
+                        args = text.args,
+                        type = type,
+                    )
+                }
             }
         }
     }

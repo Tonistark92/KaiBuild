@@ -24,6 +24,12 @@ data class KaiBuildColors(
     val textField: TextFieldColors,
     val media: MediaColors,
     val indicator: IndicatorColors,
+    val chart: ChartColors,
+    val heatMap: HeatMapColors,
+    val logo: LogoColors,
+    val shadow: ShadowColors,
+    val motion: MotionColors,
+    val illustration: IllustrationColors,
 )
 
 /**
@@ -38,6 +44,7 @@ data class TextColors(
     val muted: Color,
     val placeholder: Color,
     val disabled: Color,
+    val link: Color,             // new: links and selected chip labels
 )
 
 
@@ -57,6 +64,7 @@ data class BackgroundColors(
     val surfaceVariant: Color,
     val elevated: Color,
     val card: Color,
+    val scrim: Color,            // new: behind bottom sheets
 )
 
 /**
@@ -69,6 +77,11 @@ data class BorderColors(
     val strong: Color,
     val focus: Color,
     val unFocus: Color,
+    val divider: Color,          // new: card outlines and row separators
+    val control: Color,          // new: text fields and outlined buttons
+    val selected: Color,         // new: selected chip and focus ring
+    val unchecked: Color,        // new: empty radio button and checkbox
+    val handle: Color,           // new: bottom sheet handle
 )
 
 /**
@@ -82,6 +95,8 @@ data class IconColors(
     val inactive: Color,
     val active: Color,
     val success: Color,          // new
+    val brand: Color,            // new
+    val systemBar: Color,        // new: time, signal and battery
 )
 
 /**
@@ -181,4 +196,105 @@ data class MediaColors(
     val indicatorInactive: Color,
     val indicatorActive: Color,
     val buttonContainer: Color,
+)
+
+/**
+ * Chart colors used by bars, lines, gauges and timelines.
+ *
+ * Use status roles for text and badges, and these roles for the drawn shapes.
+ */
+@Immutable
+data class ChartColors(
+    val actual: Color,           // work built, main series
+    val plan: Color,             // dashed plan line
+    val planBar: Color,          // plan to date, behind the actual bar
+    val critical: Color,         // late, behind plan
+    val warning: Color,          // close to plan, at risk
+    val good: Color,             // on plan, on time
+    val benchmark: Color,        // average, previous period, contract value
+    val neutral: Color,          // series that needs no attention
+    val track: Color,            // empty part of rings and gauges
+    val axis: Color,             // baseline and timeline line
+    val gap: Color,              // area between plan and actual
+    val gapCritical: Color,      // same area when the project is critical
+    val periodBand: Color,       // selected period behind the line chart
+)
+
+/**
+ * Heat map and shaded table cells.
+ */
+@Immutable
+data class HeatMapColors(
+    val actNow: Color,
+    val onActNow: Color,
+    val actSoon: Color,
+    val watch: Color,
+    val clear: Color,
+    val empty: Color,
+    val onCell: Color,           // text on every cell except actNow
+    val onEmpty: Color,
+    val selectedBorder: Color,
+    val shadeHigh: Color,        // comparison table, worst values
+    val shadeMedium: Color,
+    val shadeLow: Color,
+    val shadeNone: Color,
+)
+
+/**
+ * Logo colors.
+ */
+@Immutable
+data class LogoColors(
+    val kaidocTeal: Color,
+    val kaidocBlue: Color,
+    val kaitechTeal: Color,
+    val kaitechBlue: Color,
+)
+
+/**
+ * Shadow colors, from the lightest to the strongest elevation.
+ */
+@Immutable
+data class ShadowColors(
+    val card: Color,
+    val raised: Color,
+    val icon: Color,
+    val dialog: Color,
+    val brand: Color,            // under the round brand button
+)
+
+/**
+ * Colors that appear only while something is animating.
+ */
+@Immutable
+data class MotionColors(
+    val highlight: Color,        // row that has just changed
+    val completed: Color,        // finished item before it leaves the list
+    val buttonPulse: Color,
+    val haloPulse: Color,
+    val stepPulse: Color,
+    val stepActive: Color,
+    val stepResting: Color,
+    val shine: Color,
+    val shineSoft: Color,
+    val loader: Color,
+    val loaderTrack: Color,
+)
+
+/**
+ * Onboarding pictures and the worker figure.
+ */
+@Immutable
+data class IllustrationColors(
+    val tealContainer: Color,
+    val teal: Color,
+    val tealSoft: Color,
+    val infoContainer: Color,
+    val info: Color,
+    val blue: Color,
+    val success: Color,
+    val warning: Color,
+    val skin: Color,
+    val paperStart: Color,
+    val paperEnd: Color,
 )

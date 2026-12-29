@@ -136,7 +136,10 @@ fun OnBoardingScreen(
                     onFinished()
                 } else {
                     scope.launch {
-                        pagerState.animateScrollToPage(currentPage + 1)
+                        pagerState.animateScrollToPage(
+                            page = pagerState.targetPage + 1,
+                            animationSpec = tween(500, easing = FastOutSlowInEasing),
+                        )
                     }
                 }
             },
@@ -467,34 +470,6 @@ private fun OnboardingFooter(
             spacing = spacing.extraSmall,
         )
 
-//        PrimaryButton(
-//            onClick = onAction,
-//            modifier = Modifier
-//                .height(52.dp)
-//                .flex {
-//                    grow(1f)
-//                    alignSelf(FlexAlignSelf.Stretch)
-//                },
-//            style = PrimaryButtonStyle(
-//                height = 52.dp,
-//                shape = RoundedCornerShape(spacing.small),
-//            ),
-//        ) {
-//            SlideFadeContent(
-//                targetState = isLastPage,
-//                label = "onboarding_button_text",
-//            ) { last ->
-//                Text(
-//                    text = stringResource(
-//                        if (last) {
-//                            R.string.onboarding_get_started
-//                        } else {
-//                            R.string.onboarding_next
-//                        },
-//                    ),
-//                )
-//            }
-//        }
 
         PrimaryButton(
             onClick = onAction,

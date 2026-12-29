@@ -25,6 +25,13 @@ internal object KaiBuildPalette {
         val blue800 = Color(0xFF014876)
         val blue900 = Color(0xFF003653)
 
+        // KaiDoc mobile: in-between blue steps
+        val blue150 = Color(0xFFD1E9F7)
+        val blue250 = Color(0xFFA7D4EF)
+        val blue450 = Color(0xFF3296D0)
+        val blue650 = Color(0xFF005F9F)
+        val blue750 = Color(0xFF004D80)
+
         // Brand navy
         val navy900 = Color(0xFF021528)
         val navy800 = Color(0xFF111C2C)
@@ -32,6 +39,10 @@ internal object KaiBuildPalette {
         // Gradient banner
         val GradiantStart = Color(0xFF04385E)
         val GradiantEnd = Color(0xFF0170BA)
+
+        // KaiDoc mobile: KAITECH logo on the splash screen
+        val kaitechTeal = Color(0xFF01A199)
+        val kaitechBlue = Color(0xFF0270BD)
     }
 
     object Neutral {
@@ -61,6 +72,9 @@ internal object KaiBuildPalette {
         val textSecondary = Color(0xFF434654)
         val borderLight = Color(0xFFE3E6D6)
 
+        // KaiDoc mobile: resting color of the onboarding step dots
+        val neutral250 = Color(0xFFE3E7EC)
+
         // Dark-mode neutral values
         val dark950 = Color(0xFF101820)
         val dark900 = Color(0xFF17232D)
@@ -86,6 +100,16 @@ internal object KaiBuildPalette {
         val teal700 = Color(0xFF006E6A)
         val green100 = Color(0xFFB8E3C8)
         val greenAlpha = Color(0x9C00A0A0)
+
+        // KaiDoc mobile: in-between green steps
+        val green75 = Color(0xFFD5F0E0)
+        val green200 = Color(0xFFACE0C1)
+        val green625 = Color(0xFF1A9457)
+
+        // KaiDoc mobile: teal steps (teal500 is green500 above)
+        val teal50 = Color(0xFFE8F7F6)
+        val teal200 = Color(0xFF99F0E2)
+        val teal300 = Color(0xFF62C9C4)
     }
 
     object Slate {
@@ -99,6 +123,12 @@ internal object KaiBuildPalette {
 
         val slate900 = Color(0xFF1B2B36)
         val slate950 = Color(0xFF152B37)
+
+        // KaiDoc mobile: missing slate steps
+        val slate150 = Color(0xFFE4EBF0)
+        val slate300 = Color(0xFFB8C7D1)
+        val slate400 = Color(0xFF91A4B1)
+        val slate1000 = Color(0xFF0B1D27)
     }
 
     object Amber {
@@ -109,6 +139,10 @@ internal object KaiBuildPalette {
         val amber200 = Color(0xFFF9D890)
         val amber700 = Color(0xFF8A5A00)
         val amber900 = Color(0xFF5A3A00)
+
+        // KaiDoc mobile: missing amber steps
+        val amber150 = Color(0xFFFEEEC9)
+        val amber600 = Color(0xFFB87912)
     }
 
     object Red {
@@ -127,11 +161,19 @@ internal object KaiBuildPalette {
 
         // Existing legacy accent
         val darkRed = Color(0xFF8D2833)
+
+        // KaiDoc mobile: missing red steps
+        val red75 = Color(0xFFFEE4E2)
+        val red600 = Color(0xFFD92D20)
     }
 
     object Info {
         val blue500 = Color(0xFF50A5F1)
         val blue700 = Color(0xFF145A66)
+
+        // KaiDoc mobile: onboarding info badge
+        val blue50 = Color(0xFFEFF8FF)
+        val blue800 = Color(0xFF175CD3)
     }
 
     /**
@@ -202,5 +244,24 @@ internal object KaiBuildPalette {
         val black = Color(0xFF000000)
         val navyScrim = Color(0x73021528)
         val blackScrim = Color(0x99000000)
+
+        // KaiDoc mobile: scrim behind bottom sheets
+        val slateScrim = Color(0x660B1D27)
+
+        // KaiDoc mobile: shadows, the number is the opacity in percent
+        val slate8 = Color(0x140B1D27)
+        val slate12 = Color(0x1F0B1D27)
+        val slate14 = Color(0x240B1D27)
+        val slate18 = Color(0x2E0B1D27)
+        val blue30 = Color(0x4D016FBA)
+
+        // KaiDoc mobile: light that sweeps over bars
+        val white55 = Color(0x8CFFFFFF)
+        val white75 = Color(0xBFFFFFFF)
+
+        // KaiDoc mobile: pulse rings, they fade out to transparent
+        val buttonPulse = Color(0x731F5FAE)
+        val haloPulse = Color(0x4D137FEC)
+        val stepPulse = Color(0x8014B8A6)
     }
 }

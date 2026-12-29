@@ -49,6 +49,9 @@ interface IPreferenceRepository {
     suspend fun getPendingGatewayCreatedAt(): Flow<Long>
     suspend fun setPendingGatewayCreatedAt(timestamp: Long)
 
+
+    suspend fun getRoles(): Flow<List<String>>
+    suspend fun setRoles(roles: List<String>)
     suspend fun onLogout()
 
 }

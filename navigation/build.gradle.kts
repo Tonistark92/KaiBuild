@@ -55,6 +55,7 @@ dependencies {
     implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.window)
     implementation(libs.androidx.window.core)
+    implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
     // Koin BOM
     implementation(platform(libs.koin.bom))
 

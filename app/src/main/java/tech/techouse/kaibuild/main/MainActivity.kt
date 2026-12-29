@@ -79,17 +79,46 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(viewModel, snackbarHostState) {
                     viewModel.uiMessages.collectLatest { message ->
                         when (message) {
-                            is UIMessage.Dialog -> dialogMessage = message
+                            is UIMessage.Dialog -> {
+                                dialogMessage = message
+                            }
 
-                            is UIMessage.Text -> snackbarHostState.showSnackbar(
-                                AppSnackBarVisuals(message.message, message.type, message.duration)
-                            )
+                            is UIMessage.Text -> {
+                                snackbarHostState.showSnackbar(
+                                    AppSnackBarVisuals(
+                                        message.message,
+                                        message.type,
+                                        message.duration,
+                                    )
+                                )
+                            }
 
-                            is UIMessage.Resource -> snackbarHostState.showSnackbar(
-                                AppSnackBarVisuals(getString(message.messageResId), message.type, message.duration)
-                            )
+                            is UIMessage.Resource -> {
+                                snackbarHostState.showSnackbar(
+                                    AppSnackBarVisuals(
+                                        getString(message.messageResId),
+                                        message.type,
+                                        message.duration,
+                                    )
+                                )
+                            }
+
+                            is UIMessage.PluralResource -> {
+//                                snackbarHostState.showSnackbar(
+//                                    AppSnackBarVisuals(
+//                                        message = resources.getQuantityString(
+//                                            message.pluralResId,
+//                                            message.quantity,
+//                                            *message.args.toTypedArray(),
+//                                        ),
+//                                        type = message.type,
+//                                        duration = message.duration,
+//                                    )
+//                                )
+                            }
                         }
                     }
+
                 }
                 // Create the Navigation 3 back stack and its navigator.
                 val backStack = rememberNavBackStack(SplashNavKey)

@@ -13,7 +13,6 @@ import kotlinx.serialization.json.Json
 import okhttp3.Cache
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
-import okhttp3.internal.platform.Platform
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -30,6 +29,7 @@ import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenStore
 import tech.techouse.kaibuild.core.data.datasource.remote.headers.HeaderInterceptor
 import tech.techouse.kaibuild.core.data.repo.TokenRefreshRepositoryImpl
 import tech.techouse.kaibuild.core.domain.repo.remote.TokenRefreshRepository
+import tech.techouse.kaibuild.core.utils.crypto.CryptoManager
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -58,6 +58,9 @@ internal val networkModule = module {
     single {
         SessionEvents()
     }
+    single {
+        CryptoManager()
+    }
 
     single<TokenStore> {
         DefaultTokenStore(get())
@@ -71,7 +74,7 @@ internal val networkModule = module {
                 ApplicationInfo.FLAG_DEBUGGABLE) != 0
 
         LoggingInterceptor.Builder()
-            .setLevel(Level.BASIC)
+            .setLevel(if (debuggable) Level.BASIC else Level.NONE)
             .log(Log.INFO)
             .logger(object : Logger {
                 override fun log(level: Int, tag: String?, msg: String?) {

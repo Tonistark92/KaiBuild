@@ -39,7 +39,9 @@
     <string name="verification_code_security_notice">لحمايتك، تنتهي صلاحية الرمز خلال 10 دقائق. ويمكن أن تظل مسجّل الدخول في هذه الجلسة لمدة تصل إلى 7 أيام.</string>
     <string name="didnt_receive_code">ألم يصلك الرمز؟</string>
     <string name="verify">تحقق</string>
+    <string name="verifying">تحقيق…</string>
     <string name="send_code">إرسال الرمز</string>
+    <string name="sending_code">يتم الأرسال …</string>
     <string name="verification_code_expired">انتهت صلاحية هذا الرمز. اطلب رمزاً جديداً للمتابعة.</string>
 
     <!-- Countdown -->
@@ -54,13 +56,19 @@
 
     <!-- Verification Attempts -->
     <plurals name="incorrect_code_attempts_left">
-        <item quantity="zero">رمز غير صحيح. لم يتبقَّ أي عدد من المحاولات قبل قفل الدخول.</item>
-        <item quantity="one">رمز غير صحيح. تبقت محاولة واحدة قبل قفل الدخول.</item>
-        <item quantity="two">رمز غير صحيح. تبقت محاولتان قبل قفل الدخول.</item>
-        <item quantity="few">رمز غير صحيح. تبقت %1$d محاولات قبل قفل الدخول.</item>
-        <item quantity="many">رمز غير صحيح. تبقت %1$d محاولة قبل قفل الدخول.</item>
-        <item quantity="other">رمز غير صحيح. تبقت %1$d محاولة قبل قفل الدخول.</item>
+        <item quantity="zero">رمز غير صحيح، لا توجد محاولات متبقية قبل قفل الإدخال.</item>
+        <item quantity="one">رمز غير صحيح، متبقي محاولة واحدة قبل قفل الإدخال.</item>
+        <item quantity="two">رمز غير صحيح، متبقي محاولتان قبل قفل الإدخال.</item>
+        <item quantity="few">رمز غير صحيح، متبقي %1$d محاولات قبل قفل الإدخال.</item>
+        <item quantity="many">رمز غير صحيح، متبقي %1$d محاولة قبل قفل الإدخال.</item>
+        <item quantity="other">رمز غير صحيح، متبقي %1$d محاولة قبل قفل الإدخال.</item>
     </plurals>
+
+    <string name="verification_code_locked">تم قفل هذا الرمز الآن. يُرجى الضغط على «إرسال الرمز» والتحقق من بريدك الإلكتروني.</string>
+
+    <string name="verification_code_failed">تعذر التحقق من الرمز. يُرجى المحاولة مرة أخرى.</string>
+    <string name="verification_code_resent">تم إرسال رمز تحقق جديد إلى بريدك الإلكتروني.</string>
+    <string name="verification_successful">تم التحقق بنجاح.</string>
 
     <!-- Password Reset -->
     <string name="update_password">تحديث كلمة المرور</string>

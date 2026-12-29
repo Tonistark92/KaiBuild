@@ -11,6 +11,7 @@ import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDe
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import tech.techouse.kaibuild.designsystem.components.animation.kaiScreenTransition
 import tech.techouse.kaibuild.navigation.navigator.Navigator
 import tech.techouse.kaibuild.navigation.utils.rememberResultStore
 
@@ -28,15 +29,9 @@ fun Navigation(
         onBack = {
             navigator.popBackStack()
         },
-        transitionSpec = {
-            fadeIn(tween(300)) togetherWith fadeOut(tween(300))
-        },
-        popTransitionSpec = {
-            fadeIn(tween(300)) togetherWith fadeOut(tween(300))
-        },
-        predictivePopTransitionSpec = {
-            fadeIn(tween(300)) togetherWith fadeOut(tween(300))
-        },
+        transitionSpec = { kaiScreenTransition() },
+        popTransitionSpec = { kaiScreenTransition() },
+        predictivePopTransitionSpec = { kaiScreenTransition() },
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),

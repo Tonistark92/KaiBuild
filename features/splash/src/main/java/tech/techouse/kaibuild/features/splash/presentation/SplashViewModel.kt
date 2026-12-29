@@ -14,6 +14,8 @@ import kotlin.time.Duration.Companion.milliseconds
 class SplashViewModel (
     private val preferenceRepository: IPreferenceRepository
 ) : ViewModel() {
+
+//    prefs.getRoles().first().toUserRoles() and passes that to toHome.
     private val _route = MutableStateFlow(SplashDestination.Loading)
     val route = _route.asStateFlow()
 

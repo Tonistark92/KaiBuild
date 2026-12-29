@@ -1,9 +1,11 @@
 package tech.techouse.kaibuild.auth.presentation.otp
 
+import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import tech.techouse.kaibuild.auth.R
 import tech.techouse.kaibuild.auth.data.model.request.VerifyOtpRequest
 import tech.techouse.kaibuild.auth.data.model.response.ResendOtpDto
 import tech.techouse.kaibuild.auth.domain.errors.otp.fromExceptionToOtpMessage
@@ -15,6 +17,7 @@ import tech.techouse.kaibuild.auth.presentation.otp.contracts.OtpIntent
 import tech.techouse.kaibuild.auth.presentation.otp.contracts.OtpState
 import tech.techouse.kaibuild.core.domain.model.error.AppException
 import tech.techouse.kaibuild.core.presentation.base.mvi.MVIViewModel
+import tech.techouse.kaibuild.core.presentation.error.UiText
 import tech.techouse.kaibuild.core.presentation.error.fromExceptionToMessage
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -33,6 +36,8 @@ class OtpViewModel(
             is OtpIntent.Initialize -> initialize(intent)
 
             is OtpIntent.OtpChanged -> {
+                if (currentState.isLocked || currentState.isExpired || currentState.isLoading) return
+
                 val code = intent.value
                     .filter(Char::isDigit)
                     .take(OTP_LENGTH)
@@ -100,7 +105,7 @@ class OtpViewModel(
                         },
 
                         feedbackMessage = if (expiry == 0) {
-                            "This verification code has expired. Request a new code."
+                            UiText.Res(R.string.verification_code_expired)
                         } else {
                             feedbackMessage
                         },
@@ -118,11 +123,20 @@ class OtpViewModel(
     private fun verifyOtp() {
         val state = currentState
 
-//        if (!state.canVerify || state.userId.isBlank()) return
+        if (
+            state.userId.isBlank() ||
+            state.otpCode.length != OTP_LENGTH ||
+            state.isLoading ||
+            state.isResending ||
+            state.isLocked ||
+            state.isExpired
+        ) return
 
         requestJob?.cancel()
 
         requestJob = viewModelScopeWithHandler.launch {
+            var countsAsAttempt = false
+
             verifyOtpUseCase(
                 body = VerifyOtpRequest(
                     userId = state.userId,
@@ -133,6 +147,7 @@ class OtpViewModel(
                     showDefaultLoading = true,
                     showGlobalMessage = false,
                     errorMapper = { exception ->
+                        countsAsAttempt = exception.isRejectedCode()
                         exception.fromExceptionToMessage(
                             AppException::fromExceptionToOtpMessage,
                         )
@@ -147,57 +162,64 @@ class OtpViewModel(
                     },
                     onFailure = { error ->
                         updateState {
-                            val attempts = (remainingAttempts - 1)
-                                .coerceAtLeast(0)
-
+                            val attempts = if (countsAsAttempt) {
+                                (remainingAttempts - 1).coerceAtLeast(0)
+                            } else {
+                                remainingAttempts
+                            }
                             val locked = attempts == 0
-
-                                if (!state.hasAttemptsLeft){
-                                    stopTimers()
-                                }
 
                             copy(
                                 isLoading = false,
                                 error = error,
                                 remainingAttempts = attempts,
                                 isLocked = locked,
+                                feedback = if (locked) OtpFeedback.Locked else OtpFeedback.Error,
+                                feedbackMessage = when {
+                                    locked -> UiText.Res(
+                                        R.string.verification_code_locked,
+                                    )
 
-                                feedback = if (locked) {
-                                    OtpFeedback.Locked
-                                } else {
-                                    OtpFeedback.Error
-                                },
+                                    !countsAsAttempt -> UiText.Res(
+                                        R.string.verification_code_failed,
+                                    )
 
-                                feedbackMessage = if (locked) {
-                                    "You have used all verification attempts. Request a new code."
-                                } else {
-                                    "Incorrect code. $attempts attempts remaining."
-                                },
+                                    else -> UiText.Plural(
+                                        id = R.plurals.incorrect_code_attempts_left,
+                                        quantity = attempts,
+                                    )
+                                }
                             )
                         }
                     },
                 ) { user ->
+                    Log.d("ISLAM", "verifyOtp: $user")
                     updateState {
                         copy(
                             isLoading = false,
                             error = null,
                             feedback = OtpFeedback.Success,
-                            feedbackMessage = "Verification successful.",
+                            feedbackMessage = UiText.Res(
+                                R.string.verification_successful,
+                            )
                         )
                     }
 
                     // The access token and refresh cookie are already handled
                     // by the repository/network layer.
                     setUserIsLoggedIn(true)
-
-//                    delay(SUCCESS_MESSAGE_DURATION)
-
                     stopTimers()
-                    sendEffect(OtpEffect.VerificationSucceeded(user))
+                    viewModelScopeWithHandler.launch {
+                        delay(2_000.milliseconds) // success animation plays
+                        sendEffect(OtpEffect.VerificationSucceeded(user))
+                    }
                 }
             }
         }
     }
+
+    private fun AppException.isRejectedCode(): Boolean =
+        this is AppException.Business || this is AppException.Remote
 
     private fun resendOtp() {
         val state = currentState
@@ -234,8 +256,14 @@ class OtpViewModel(
                             copy(
                                 isResending = false,
                                 error = error,
-                                feedback = OtpFeedback.Error,
-                                feedbackMessage = "We couldn't send a new code. Please try again.",
+                                feedback = when {
+                                    isLocked -> OtpFeedback.Locked
+                                    isExpired -> OtpFeedback.Expired
+                                    else -> OtpFeedback.Error
+                                },
+                                feedbackMessage = UiText.Res(
+                                    R.string.auth_otp_resend_rejected,
+                                ),
                             )
                         }
                     },
@@ -246,7 +274,7 @@ class OtpViewModel(
                             isResending = false,
                             error = null,
                             feedback = OtpFeedback.Idle,
-                            feedbackMessage = "A new verification code has been sent to your email.",
+                            feedbackMessage = UiText.Res(R.string.verification_code_resent),
                             remainingExpirySeconds = OTP_EXPIRY_SECONDS,
                             remainingResendSeconds = RESEND_INTERVAL_SECONDS,
                             canResend = false,
@@ -262,7 +290,6 @@ class OtpViewModel(
         }
     }
 
-    private var otpResetJob: Job? = null
 
     private companion object {
         const val OTP_LENGTH = 6
@@ -272,6 +299,5 @@ class OtpViewModel(
         const val RESEND_INTERVAL_SECONDS = 30
 
         const val ONE_SECOND = 1_000L
-        const val OTP_ERROR_DISPLAY_DURATION = 1_500L
     }
 }

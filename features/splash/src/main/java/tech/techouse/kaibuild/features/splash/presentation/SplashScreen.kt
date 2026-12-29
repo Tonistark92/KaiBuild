@@ -41,6 +41,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
+import tech.techouse.kaibuild.core.domain.model.UserRole
 import tech.techouse.kaibuild.designsystem.components.text.TitleText
 import tech.techouse.kaibuild.designsystem.theme.KaiBuildTheme
 import tech.techouse.kaibuild.features.splash.R
@@ -60,6 +61,7 @@ fun SplashScreen(
     toLoginScreen: () -> Unit,
     toOnBoardingScreen: () -> Unit,
     toPulseScreen: () -> Unit,
+    toHome: (Set<UserRole>) -> Unit,
 ) {
     val splashDestination by viewModel.route.collectAsStateWithLifecycle()
 

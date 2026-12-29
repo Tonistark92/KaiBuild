@@ -1,5 +1,7 @@
 [versions]
 agp = "9.4.1"
+coilComposeVersion = "3.7.0"
+coilNetworkOkhttp = "3.6.3"
 kotlin = "2.5.0"
 ksp = "2.3.6"
 
@@ -100,6 +102,8 @@ androidx-window = "1.5.1"
 uiUnit = "1.13.1"
 foundation = "1.13.1"
 firebaseCrashlyticsBuildtools = "3.0.8"
+ui = "1.13.1"
+material3AdaptiveNavigationSuite = "1.5.0"
 
 
 [libraries]
@@ -108,6 +112,9 @@ firebaseCrashlyticsBuildtools = "3.0.8"
 # Koin - Dependency Injection
 # -----------------------------------------------
 
+androidx-compose-material3-adaptive-navigation-suite = { module = "androidx.compose.material3:material3-adaptive-navigation-suite" }
+coil-network-okhttp-v363 = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilNetworkOkhttp" }
+coil3-coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilComposeVersion" }
 koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin" }
 koin-core = { module = "io.insert-koin:koin-core" }
 koin-android = { module = "io.insert-koin:koin-android" }
@@ -292,6 +299,8 @@ androidx-window = { module = "androidx.window:window", version.ref = "androidx-w
 androidx-ui-unit = { group = "androidx.compose.ui", name = "ui-unit", version.ref = "uiUnit" }
 androidx-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
 firebase-crashlytics-buildtools = { group = "com.google.firebase", name = "firebase-crashlytics-buildtools", version.ref = "firebaseCrashlyticsBuildtools" }
+androidx-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "ui" }
+androidx-material3-adaptive-navigation-suite = { group = "androidx.compose.material3", name = "material3-adaptive-navigation-suite", version.ref = "material3AdaptiveNavigationSuite" }
 [plugins]
 
 android-application = { id = "com.android.application", version.ref = "agp" }

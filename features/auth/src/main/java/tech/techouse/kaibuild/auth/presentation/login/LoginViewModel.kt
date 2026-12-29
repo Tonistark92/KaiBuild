@@ -129,6 +129,7 @@ class LoginViewModel(
                             copy(
                                 isSendingCode = true,
                                 error = null,
+                                hasSubmitted = true
                             )
                         }
 

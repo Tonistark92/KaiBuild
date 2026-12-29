@@ -39,9 +39,11 @@
     <string name="verification_code_security_notice">For your security, the code expires in 10 minutes. This session can stay signed in for up to 7 days.</string>
     <string name="didnt_receive_code">Didn’t get it?</string>
     <string name="verify">Verify</string>
+    <string name="verifying">Verifying…</string>
     <string name="send_code">Send Code</string>
+    <string name="sending_code">Sending …</string>
     <string name="verification_code_expired">This code has expired. Request a new code to continue.</string>
-
+    <string name="verification_successful">Verification successful.</string>
     <!-- Countdown -->
     <plurals name="resend_in_seconds">
         <item quantity="one">Resend in %1$d second</item>
@@ -53,6 +55,11 @@
         <item quantity="one">Incorrect code, %1$d attempt left before entry is locked.</item>
         <item quantity="other">Incorrect code, %1$d attempts left before entry is locked.</item>
     </plurals>
+
+    <string name="verification_code_locked">This code is locked now. Please click Send Code and check your email.</string>
+
+    <string name="verification_code_failed">We couldn\'t verify the code. Please try again.</string>
+
 
     <!-- Password Reset -->
     <string name="update_password">Update Password</string>
@@ -71,6 +78,7 @@
     <string name="auth_otp_invalid_code">The verification code is incorrect. Please try again.</string>
 
     <string name="auth_otp_verification_rejected">OTP verification was rejected. Please request a new code.</string>
+    <string name="verification_code_resent">A new verification code has been sent to your email.</string>
 
     <string name="auth_email_required">Email address is required.</string>
     <string name="auth_email_invalid">Please enter a valid email address.</string>

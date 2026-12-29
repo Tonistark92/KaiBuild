@@ -1,6 +1,8 @@
 
 package tech.techouse.kaibuild.core.di
 
+import android.app.Application
+import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -22,6 +24,8 @@ import tech.techouse.kaibuild.core.domain.repo.local.IPreferenceRepository
 import tech.techouse.kaibuild.core.domain.util.coroutine.DefaultDispatcherProvider
 import tech.techouse.kaibuild.core.domain.util.coroutine.DispatcherProvider
 import tech.techouse.kaibuild.core.presentation.base.UIRepo
+import tech.techouse.kaibuild.core.utils.crypto.CryptoManager
+import tech.techouse.kaibuild.core.utils.crypto.ICryptoManager
 
 val KaibuildCoreModule = module {
 
@@ -29,6 +33,7 @@ val KaibuildCoreModule = module {
         networkModule,
         coroutineModule,
     )
+    single<Context> { get<Application>() }
 
     single<DataStore<Preferences>> {
         PreferenceDataStoreFactory.create(
@@ -48,8 +53,11 @@ val KaibuildCoreModule = module {
     single<IPreferenceRepository> {
         PreferenceRepositoryImpl(
             preferenceDataSource = get<IPreferenceDataSource>(),
+            crypto = get<ICryptoManager>()
         )
     }
+
+    single <ICryptoManager>{ CryptoManager() }
 
     // Mappers.
     single<Mapper<OperationResponseDto, OperationResult, Unit>>(

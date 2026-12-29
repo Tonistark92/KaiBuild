@@ -1,8 +1,10 @@
 package tech.techouse.kaibuild.core.data.datasource.remote.headers
 
+import android.util.Log
 import okhttp3.Cookie
 import okhttp3.Interceptor
 import okhttp3.Response
+import tech.techouse.kaibuild.core.BuildConfig
 import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenStore
 import tech.techouse.kaibuild.core.data.datasource.remote.request.NetworkHeaders
 
@@ -61,7 +63,9 @@ class HeaderInterceptor(
                 )
             }
         }.build()
-
+        if (BuildConfig.DEBUG && useRefreshCookie) {
+            Log.d("KaiBuild-Cookie", "Cookie attached: ${request.header(COOKIE) != null}")
+        }
         val response = chain.proceed(request)
 
         // Capture the refresh cookie only for OTP/refresh responses.
@@ -81,6 +85,7 @@ class HeaderInterceptor(
             ) ?: return@forEach
 
             if (cookie.name == REFRESH_COOKIE_NAME) {
+                Log.d("ISLAM", "Captured refresh cookie: ${cookie.value}")
                 tokenStore.saveRefreshToken(cookie.value)
             }
         }

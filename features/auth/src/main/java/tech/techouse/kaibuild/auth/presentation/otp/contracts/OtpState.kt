@@ -2,6 +2,7 @@ package tech.techouse.kaibuild.auth.presentation.otp.contracts
 
 import tech.techouse.kaibuild.core.presentation.base.mvi.UiState
 import tech.techouse.kaibuild.core.presentation.error.ErrorMessageUiPresenter
+import tech.techouse.kaibuild.core.presentation.error.UiText
 
 enum class OtpFeedback {
     Idle,
@@ -22,7 +23,7 @@ data class OtpState(
     val error: ErrorMessageUiPresenter? = null,
 
     val feedback: OtpFeedback = OtpFeedback.Idle,
-    val feedbackMessage: String? = null,
+    val feedbackMessage: UiText? = null,
 
     val remainingExpirySeconds: Int = 600,
     val remainingResendSeconds: Int = 30,

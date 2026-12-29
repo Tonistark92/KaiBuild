@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import tech.techouse.kaibuild.core.presentation.error.asString
 import java.util.concurrent.atomic.AtomicBoolean
 
 class UIRepo {
@@ -72,10 +73,27 @@ class UIRepo {
         )
     }
 
-    suspend fun showMsg(text: UiText, type: UIMessageType = UIMessageType.NORMAL) {
+    suspend fun showMsg(
+        text: UiText,
+        type: UIMessageType = UIMessageType.NORMAL,
+    ) {
         when (text) {
-            is UiText.Res -> showMsg(text.id, type)
-            is UiText.Dynamic -> showMsg(text.value, type)
+            is UiText.Res -> {
+                showMsg(text.id, type)
+            }
+
+            is UiText.Dynamic -> {
+                showMsg(text.value, type)
+            }
+
+            is UiText.Plural -> {
+                showPluralMsg(
+                    pluralResId = text.id,
+                    quantity = text.quantity,
+                    args = text.args,
+                    type = type,
+                )
+            }
         }
     }
 
@@ -98,6 +116,24 @@ class UIRepo {
                 positiveButtonResId = positiveButtonResId,
                 onPositiveAction = onPositiveAction
             )
+        )
+    }
+
+    suspend fun showPluralMsg(
+        pluralResId: Int,
+        quantity: Int,
+        args: List<Any> = listOf(quantity),
+        type: UIMessageType = UIMessageType.NORMAL,
+        duration: UIMessageDuration = defaultDuration(type),
+    ) {
+        _uiMessage.emit(
+            UIMessage.PluralResource(
+                pluralResId = pluralResId,
+                quantity = quantity,
+                args = args,
+                type = type,
+                duration = duration,
+            ),
         )
     }
 
