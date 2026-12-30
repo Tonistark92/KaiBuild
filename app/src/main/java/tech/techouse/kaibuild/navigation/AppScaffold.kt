@@ -88,31 +88,17 @@ fun AppScaffold(
             Scaffold(
                 modifier = Modifier.fillMaxSize(),
                 snackbarHost = { AppSnackbarHost(snackbarHostState) },
-                topBar = {
-                    when (topBar) {
-                        is TopBarState.Back -> BackTopBar(
-                            state = topBar,
-                            onBackClick = { navigator.popBackStack() },
-                        )
-
-                        TopBarState.Logo -> LogoTopBar()
-                        TopBarState.Hidden -> Unit
-                    }
-                },
             ) { innerPadding ->
-                val contentPadding = PaddingValues(
-                    top = if (currentScreen?.hasTopPadding == true) {
-                        innerPadding.calculateTopPadding()
-                    } else 0.dp,
-                    bottom = if (currentScreen?.hasBottomPadding == true) {
-                        innerPadding.calculateBottomPadding()
-                    } else 0.dp,
-                )
 
                 Navigation(
                     modifier = Modifier
-                        .padding(contentPadding)
-                        .consumeWindowInsets(contentPadding)
+                        .padding(innerPadding)
+                        .consumeWindowInsets(innerPadding)
+                        .fillMaxSize()
+                        .then(
+                            if (topBar == TopBarState.Hidden) Modifier
+                            else Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
+                        )
                         .fillMaxSize(),
                     navigator = navigator,
                 )

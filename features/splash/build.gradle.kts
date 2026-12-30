@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.ui)
     implementation(libs.datastore.preferences.core)
     implementation(libs.androidx.animation)
     implementation(libs.androidx.compose.foundation)
