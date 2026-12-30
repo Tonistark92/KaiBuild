@@ -12,7 +12,6 @@
     <string name="req_match">Passwords match</string>
 
 
-
     <!-- Welcome  -->
     <string name="welcome">Welcome</string>
     <string name="welcome_to">Welcome to</string>
@@ -71,6 +70,11 @@
     <string name="password_updated">Password updated</string>
     <string name="password_updated_description">Your password is ready. Sign in to continue to %1$s.</string>
     <string name="back_to_sign_in">Back to sign in</string>
+
+    <string name="get_temporary_password">Get your temporary password</string>
+    <string name="temporary_password_description">Enter an email you can easily access and we’ll send you a temporary password to sign in to KAIDOC.</string>
+    <string name="email">Email</string>
+    <string name="email_reset_hint">Enter your Email</string>
 
 
     <string name="auth_login_invalid_credentials">Invalid email or password. Please try again.</string>

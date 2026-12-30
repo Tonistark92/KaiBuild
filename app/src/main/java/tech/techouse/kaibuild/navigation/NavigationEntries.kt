@@ -7,8 +7,10 @@ import androidx.compose.animation.togetherWith
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
+import tech.techouse.kaibuild.auth.presentation.forgetpassword.ForgetPasswordRoute
 import tech.techouse.kaibuild.auth.presentation.login.LoginRoute
 import tech.techouse.kaibuild.auth.presentation.otp.OtpRoute
+import tech.techouse.kaibuild.auth.presentation.passwordreset.ResetPasswordRoute
 import tech.techouse.kaibuild.core.domain.model.UserRole
 import tech.techouse.kaibuild.designsystem.components.adaptive.toShell
 import tech.techouse.kaibuild.designsystem.components.toolbar.ForgetPasswordNavKey
@@ -86,9 +88,17 @@ fun EntryProviderScope<NavKey>.appNavigationEntries(resultStore: ResultStore) {
         )
     }
 
-    entry<ResetPasswordNavKey> { key ->
-        val navigator = LocalNavigator.current
 
+    entry<ResetPasswordNavKey> {
+        val navigator = LocalNavigator.current
+        ResetPasswordRoute(
+            onPasswordUpdated = { navigator.navigateAndClearBackStack(LoginNavKey) },
+        )
+    }
+
+    entry<ForgetPasswordNavKey> {
+        val navigator = LocalNavigator.current
+        ForgetPasswordRoute(onPasswordSent = { navigator.popBackStack() })
     }
 
     entry<PulseNavKey> {

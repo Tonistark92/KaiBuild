@@ -81,6 +81,11 @@
     <string name="password_updated_description">كلمة المرور جاهزة الآن. سجّل الدخول للمتابعة إلى %1$s.</string>
     <string name="back_to_sign_in">العودة إلى تسجيل الدخول</string>
 
+    <string name="get_temporary_password">احصل على كلمة مرور مؤقتة</string>
+    <string name="temporary_password_description">أدخل بريدًا إلكترونيًا يمكنك الوصول إليه بسهولة، وسنرسل إليك كلمة مرور مؤقتة لتسجيل الدخول إلى KAIDOC.</string>
+
+    <string name="email">البريد الإلكتروني</string>
+    <string name="email_reset_hint">أدخل بريدك الإلكتروني</string>
 
     <string name="auth_login_invalid_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة. يُرجى المحاولة مرة أخرى.</string>
 
