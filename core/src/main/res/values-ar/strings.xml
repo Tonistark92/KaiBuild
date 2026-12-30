@@ -25,17 +25,41 @@
     <string name="error_server">حدث خطأ في الخادم. يُرجى المحاولة لاحقًا.</string>
     <string name="error_generic">حدث خطأ غير متوقع. يُرجى المحاولة مرة أخرى.</string>
 
-    <!-- أخطاء التحقق من الحقول -->
-    <string name="error_field_required">هذا الحقل مطلوب.</string>
-    <string name="error_field_invalid">يُرجى إدخال قيمة صحيحة.</string>
-    <string name="error_field_too_short">القيمة المدخلة أقصر من المطلوب.</string>
-    <string name="error_field_too_long">القيمة المدخلة أطول من المسموح به.</string>
-    <string name="error_field_weak">القيمة المدخلة ضعيفة.</string>
-    <string name="error_field_mismatch">القيم المدخلة غير متطابقة.</string>
 
     <!-- أخطاء التخزين والجهاز -->
     <string name="error_storage">حدث خطأ أثناء الوصول إلى البيانات أو تخزينها. يُرجى المحاولة مرة أخرى.</string>
     <string name="error_device">حدث خطأ متعلق بالجهاز. يُرجى التحقق من إعدادات الجهاز.</string>
+
+    <string name="error_must_contain">يجب أن يحتوي على %1$d أحرف على الأقل.</string>
+
+    <string name="error_security_encryption_failed">تعذّر حفظ بياناتك بشكل آمن.</string>
+
+    <string name="error_security_decryption_failed">تعذّرت قراءة بياناتك المخزنة بشكل آمن.</string>
+
+    <string name="error_security_key_unavailable">التخزين الآمن غير متاح مؤقتًا.</string>
+
+    <string name="error_security_key_invalidated">يحتاج التخزين الآمن إلى إعادة التهيئة.</string>
+
+    <string name="error_security_key_generation_failed">تعذّرت تهيئة التخزين الآمن.</string>
+
+    <!-- أخطاء التحقق من الحقول -->
+    <string name="error_field_required">هذا الحقل مطلوب.</string>
+    <string name="error_field_invalid">يرجى إدخال قيمة صحيحة.</string>
+
+    <string name="error_invalid_email">يرجى إدخال بريد إلكتروني صحيح.</string>
+    <string name="error_invalid_phone">يرجى إدخال رقم هاتف صحيح يتكون من 8 إلى 15 رقمًا.</string>
+    <string name="error_invalid_name">يرجى إدخال اسم صحيح.</string>
+    <string name="error_invalid_username">يمكن أن يحتوي اسم المستخدم على الحروف والأرقام والنقاط والشرطة السفلية فقط.</string>
+    <string name="error_invalid_otp">يرجى إدخال رمز تحقق صحيح مكون من 6 أرقام.</string>
+
+    <string name="error_field_too_short">يجب ألا يقل عن %1$d أحرف.</string>
+    <string name="error_field_too_long">يجب ألا يزيد عن %1$d أحرف.</string>
+    <string name="error_field_weak">هذه القيمة ضعيفة جدًا.</string>
+    <string name="error_field_mismatch">القيم غير متطابقة.</string>
+
+    <string name="error_password_missing_letter">يجب أن تحتوي كلمة المرور على حرف واحد على الأقل.</string>
+    <string name="error_password_missing_number">يجب أن تحتوي كلمة المرور على رقم واحد على الأقل.</string>
+    <string name="error_password_missing_special_character">يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل.</string>
 
     <string name="alert">تنبيه</string>
     <string name="ok">حسنًا</string>

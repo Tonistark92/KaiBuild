@@ -14,6 +14,7 @@ import tech.techouse.kaibuild.core.data.model.base.Resource
 import tech.techouse.kaibuild.core.data.datasource.remote.request.IRequestValidation
 import tech.techouse.kaibuild.core.domain.model.error.AppException
 import tech.techouse.kaibuild.core.domain.model.error.ErrorHandler
+import tech.techouse.kaibuild.core.domain.model.error.ExceptionReason
 import kotlin.reflect.KClass
 
 abstract class BaseUseCase<Domain, in Body>(
@@ -27,8 +28,9 @@ abstract class BaseUseCase<Domain, in Body>(
     ): @UnsafeVariance Body =
         body ?: throw AppException.Programming.InvalidRequestContract(
             requestClass = requestClass,
-            reason = "UseCase body is required but was null."
+            reason = ExceptionReason.USE_CASE_BODY_MISSING,
         )
+
     protected abstract fun executeDS(body: Body? = null): Flow<Domain>
 
     /**
@@ -82,9 +84,8 @@ abstract class BaseUseCase<Domain, in Body>(
             }
         }
 
-    private val source = this::class.simpleName.orEmpty()        // "LoginUC": the scope, for free
+    private val source = this::class.simpleName.orEmpty()
 
-    /** Feature hook: give generic errors a business meaning. Default: unchanged. */
     protected open fun mapError(error: AppException): AppException = error
 
     private fun <M> runFlow(

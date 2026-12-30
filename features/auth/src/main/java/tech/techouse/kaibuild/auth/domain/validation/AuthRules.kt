@@ -1,4 +1,8 @@
+
 package tech.techouse.kaibuild.auth.domain.validation
+
+import tech.techouse.kaibuild.core.domain.model.error.FieldError
+import tech.techouse.kaibuild.core.domain.model.error.FieldIssue
 
 object AuthRules {
 
@@ -13,15 +17,6 @@ object AuthRules {
     private val USERNAME =
         Regex("""^[A-Za-z0-9._]+$""")
 
-    /*
-     * Supports:
-     * +201012345678
-     * +966501234567
-     * +971501234567
-     * 01012345678
-     *
-     * Maximum 15 digits, optional leading +.
-     */
     private val PHONE =
         Regex("""^\+?[0-9]{8,15}$""")
 
@@ -35,16 +30,16 @@ object AuthRules {
     // Email
     // --------------------------------------------------
 
-    fun validateEmail(value: String): List<String> = buildList {
+    fun validateEmail(value: String): List<FieldIssue> = buildList {
         val email = value.trim()
 
         if (email.isBlank()) {
-            add("Email is required.")
+            add(FieldIssue(FieldError.Required))
             return@buildList
         }
 
         if (!EMAIL.matches(email)) {
-            add("Please enter a valid email address.")
+            add(FieldIssue(FieldError.Invalid))
         }
     }
 
@@ -55,45 +50,48 @@ object AuthRules {
     // Password - Login
     // --------------------------------------------------
 
-    /**
-     * Login must not enforce new-password strength rules.
-     * Existing accounts may have passwords that don't
-     * satisfy the current password creation policy.
-     */
-    fun validateLoginPassword(value: String): List<String> = buildList {
-        if (value.isBlank()) {
-            add("Password is required.")
+    fun validateLoginPassword(value: String): List<FieldIssue> =
+        buildList {
+            if (value.isBlank()) {
+                add(FieldIssue(FieldError.Required))
+            }
         }
-    }
 
     // --------------------------------------------------
     // Password - Creation / Registration
     // --------------------------------------------------
 
-    fun validateNewPassword(value: String): List<String> = buildList {
-        if (value.isBlank()) {
-            add("Password is required.")
-            return@buildList
-        }
+    fun validateNewPassword(value: String): List<FieldIssue> =
+        buildList {
+            if (value.isBlank()) {
+                add(FieldIssue(FieldError.Required))
+                return@buildList
+            }
 
-        if (value.length < MIN_PASSWORD_LENGTH) {
-            add("Password must contain at least $MIN_PASSWORD_LENGTH characters.")
-        }
+            if (value.length < MIN_PASSWORD_LENGTH) {
+                add(
+                    FieldIssue(
+                        code = FieldError.TooShort,
+                        arguments = listOf(MIN_PASSWORD_LENGTH),
+                    ),
+                )
+            }
 
-        if (value.none(Char::isLetter)) {
-            add("Password must contain at least one letter.")
-        }
+            if (value.none(Char::isLetter)) {
+                add(FieldIssue(FieldError.MissingLetter))
+            }
 
-        if (value.none(Char::isDigit)) {
-            add("Password must contain at least one number.")
+            if (value.none(Char::isDigit)) {
+                add(FieldIssue(FieldError.MissingNumber))
+            }
+
+            if (value.none {
+                    !it.isLetterOrDigit() && !it.isWhitespace()
+                }
+            ) {
+                add(FieldIssue(FieldError.MissingSpecialCharacter))
+            }
         }
-//        if (value.none { !it.isLetterOrDigit() }) {
-//            add("Password must contain at least one special character.")
-//        }
-        if (value.none { !it.isLetterOrDigit() && !it.isWhitespace() }) {
-            add("Password must contain at least one special character.")
-        }
-    }
 
     fun isValidNewPassword(value: String): Boolean =
         validateNewPassword(value).isEmpty()
@@ -102,18 +100,19 @@ object AuthRules {
     // Names
     // --------------------------------------------------
 
-    fun validateNamePart(value: String): List<String> = buildList {
-        val name = value.trim()
+    fun validateNamePart(value: String): List<FieldIssue> =
+        buildList {
+            val name = value.trim()
 
-        if (name.isBlank()) {
-            add("Name is required.")
-            return@buildList
-        }
+            if (name.isBlank()) {
+                add(FieldIssue(FieldError.Required))
+                return@buildList
+            }
 
-        if (!NAME_PART.matches(name)) {
-            add("Please enter a valid name.")
+            if (!NAME_PART.matches(name)) {
+                add(FieldIssue(FieldError.Invalid))
+            }
         }
-    }
 
     fun isValidNamePart(value: String): Boolean =
         validateNamePart(value).isEmpty()
@@ -122,26 +121,37 @@ object AuthRules {
     // Username
     // --------------------------------------------------
 
-    fun validateUsername(value: String): List<String> = buildList {
-        val username = value.trim()
+    fun validateUsername(value: String): List<FieldIssue> =
+        buildList {
+            val username = value.trim()
 
-        if (username.isBlank()) {
-            add("Username is required.")
-            return@buildList
-        }
+            if (username.isBlank()) {
+                add(FieldIssue(FieldError.Required))
+                return@buildList
+            }
 
-        if (username.length < MIN_USERNAME_LENGTH) {
-            add("Username must contain at least $MIN_USERNAME_LENGTH characters.")
-        }
+            if (username.length < MIN_USERNAME_LENGTH) {
+                add(
+                    FieldIssue(
+                        code = FieldError.TooShort,
+                        arguments = listOf(MIN_USERNAME_LENGTH),
+                    ),
+                )
+            }
 
-        if (username.length > MAX_USERNAME_LENGTH) {
-            add("Username cannot exceed $MAX_USERNAME_LENGTH characters.")
-        }
+            if (username.length > MAX_USERNAME_LENGTH) {
+                add(
+                    FieldIssue(
+                        code = FieldError.TooLong,
+                        arguments = listOf(MAX_USERNAME_LENGTH),
+                    ),
+                )
+            }
 
-        if (!USERNAME.matches(username)) {
-            add("Username can only contain letters, numbers, dots, and underscores.")
+            if (!USERNAME.matches(username)) {
+                add(FieldIssue(FieldError.Invalid))
+            }
         }
-    }
 
     fun isValidUsername(value: String): Boolean =
         validateUsername(value).isEmpty()
@@ -150,18 +160,19 @@ object AuthRules {
     // Phone
     // --------------------------------------------------
 
-    fun validatePhone(value: String): List<String> = buildList {
-        val phone = value.trim().replace(PHONE_SEPARATORS, "")
+    fun validatePhone(value: String): List<FieldIssue> =
+        buildList {
+            val phone = value.trim().replace(PHONE_SEPARATORS, "")
 
-        if (phone.isBlank()) {
-            add("Phone number is required.")
-            return@buildList
-        }
+            if (phone.isBlank()) {
+                add(FieldIssue(FieldError.Required))
+                return@buildList
+            }
 
-        if (!PHONE.matches(phone)) {
-            add("Please enter a valid phone number containing 8 to 15 digits.")
+            if (!PHONE.matches(phone)) {
+                add(FieldIssue(FieldError.Invalid))
+            }
         }
-    }
 
     fun isValidPhone(value: String): Boolean =
         validatePhone(value).isEmpty()
@@ -170,31 +181,35 @@ object AuthRules {
     // WhatsApp
     // --------------------------------------------------
 
-    fun validateWhatsappNumber(value: String): List<String> =
+    fun validateWhatsappNumber(value: String): List<FieldIssue> =
         validatePhone(value)
 
     fun isValidWhatsappNumber(value: String): Boolean =
         validateWhatsappNumber(value).isEmpty()
 
+    // --------------------------------------------------
+    // User ID
+    // --------------------------------------------------
 
-    fun validateUserId(value: String): List<String> {
-        return buildList {
+    fun validateUserId(value: String): List<FieldIssue> =
+        buildList {
             if (value.isBlank()) {
-                add("User ID is required.")
+                add(FieldIssue(FieldError.Required))
             }
         }
-    }
 
-    fun validateOtpCode(value: String): List<String> {
-        val code = value.trim()
+    // --------------------------------------------------
+    // OTP
+    // --------------------------------------------------
 
-        return buildList {
+    fun validateOtpCode(value: String): List<FieldIssue> =
+        buildList {
+            val code = value.trim()
+
             if (code.isEmpty()) {
-                add("Verification code is required.")
-            }
-            else if (code.length == 6) {
-                add("Verification code must contain only digits.")
+                add(FieldIssue(FieldError.Required))
+            } else if (code.length != 6 || code.any { !it.isDigit() }) {
+                add(FieldIssue(FieldError.Invalid))
             }
         }
-    }
 }

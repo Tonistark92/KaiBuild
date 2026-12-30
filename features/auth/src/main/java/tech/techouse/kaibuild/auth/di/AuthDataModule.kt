@@ -14,7 +14,7 @@ val authDataModule = module {
             loginChallengeMapper = get(named(LOGIN_CHALLENGE_MAPPER)),
             authenticatedUserMapper = get(named(AUTHENTICATED_USER_MAPPER)),
             operationMapper = get(named("operationMapper")),
-            tokenStore = get(),
+            sessionTokenStore = get(),
         )
     }
 }

@@ -24,17 +24,43 @@
     <string name="error_server">A server error occurred. Please try again later.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
 
-    <!-- Field validation -->
-    <string name="error_field_required">This field is required.</string>
-    <string name="error_field_invalid">Please enter a valid value.</string>
-    <string name="error_field_too_short">This value is too short.</string>
-    <string name="error_field_too_long">This value is too long.</string>
-    <string name="error_field_weak">This value is too weak.</string>
-    <string name="error_field_mismatch">The values do not match.</string>
 
     <!-- Storage / device errors -->
     <string name="error_storage">A storage error occurred. Please try again.</string>
     <string name="error_device">A device-related error occurred. Please check your device settings.</string>
+
+    <string name="error_must_contain">Must contain at least %1$d characters.</string>
+
+    <string name="error_security_encryption_failed">Could not securely save your data.</string>
+
+    <string name="error_security_decryption_failed">Could not read your securely stored data.</string>
+
+    <string name="error_security_key_unavailable">Secure storage is temporarily unavailable.</string>
+
+    <string name="error_security_key_invalidated">Secure storage needs to be reset.</string>
+
+    <string name="error_security_key_generation_failed">Could not initialize secure storage.</string>
+
+    <!-- Field validation -->
+
+    <string name="error_field_required">This field is required.</string>
+    <string name="error_field_invalid">Please enter a valid value.</string>
+
+    <string name="error_invalid_email">Please enter a valid email address.</string>
+    <string name="error_invalid_phone">Please enter a valid phone number containing 8 to 15 digits.</string>
+    <string name="error_invalid_name">Please enter a valid name.</string>
+    <string name="error_invalid_username">Username can only contain letters, numbers, dots, and underscores.</string>
+    <string name="error_invalid_otp">Please enter a valid 6-digit verification code.</string>
+
+    <string name="error_field_too_short">Must contain at least %1$d characters.</string>
+    <string name="error_field_too_long">Cannot exceed %1$d characters.</string>
+    <string name="error_field_weak">This value is too weak.</string>
+    <string name="error_field_mismatch">The values do not match.</string>
+
+    <string name="error_password_missing_letter">Password must contain at least one letter.</string>
+    <string name="error_password_missing_number">Password must contain at least one number.</string>
+    <string name="error_password_missing_special_character">Password must contain at least one special character.</string>
+
 
     <string name="alert">Alert</string>
     <string name="ok">OK</string>

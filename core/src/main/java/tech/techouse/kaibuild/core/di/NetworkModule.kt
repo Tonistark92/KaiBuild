@@ -22,10 +22,10 @@ import tech.techouse.kaibuild.core.data.datasource.remote.ApiService
 import tech.techouse.kaibuild.core.data.datasource.remote.INetworkProvider
 import tech.techouse.kaibuild.core.data.datasource.remote.RetrofitNetworkProvider
 import tech.techouse.kaibuild.core.data.datasource.remote.auth.AuthRefreshApi
-import tech.techouse.kaibuild.core.data.datasource.remote.auth.DefaultTokenStore
+import tech.techouse.kaibuild.core.data.datasource.remote.auth.DefaultSessionTokenStore
 import tech.techouse.kaibuild.core.data.datasource.remote.auth.SessionEvents
 import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenAuthenticator
-import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenStore
+import tech.techouse.kaibuild.core.data.datasource.remote.auth.SessionTokenStore
 import tech.techouse.kaibuild.core.data.datasource.remote.headers.HeaderInterceptor
 import tech.techouse.kaibuild.core.data.repo.TokenRefreshRepositoryImpl
 import tech.techouse.kaibuild.core.domain.repo.remote.TokenRefreshRepository
@@ -62,8 +62,8 @@ internal val networkModule = module {
         CryptoManager()
     }
 
-    single<TokenStore> {
-        DefaultTokenStore(get())
+    single<SessionTokenStore> {
+        DefaultSessionTokenStore(get())
     }
 
     // ---- Logging ----

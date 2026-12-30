@@ -1,8 +1,23 @@
-package tech.techouse.kaibuild.core.domain.model.error
 
+package tech.techouse.kaibuild.core.domain.model.error
 
 import tech.techouse.kaibuild.core.data.model.error.ApiError
 import kotlin.reflect.KClass
+
+/**
+ * Stable, language-independent diagnostic identifiers.
+ *
+ * These values are for internal diagnostics only.
+ * Never display them directly to users.
+ */
+object ExceptionReason {
+    const val VALIDATION_FAILED = "validation_failed"
+    const val INVALID_REQUEST_CONTRACT = "invalid_request_contract"
+    const val INVALID_RESPONSE = "invalid_response"
+    const val REMOTE_FAILURE = "remote_failure"
+
+    const val USE_CASE_BODY_MISSING = "use_case_body_missing"
+}
 
 sealed class AppException(
     message: String?,
@@ -10,7 +25,7 @@ sealed class AppException(
 ) : Exception(message, cause) {
 
     /**
-     * What the server said.
+     * Backend response information.
      * EMPTY for exceptions that did not originate from an API response.
      */
     open val apiError: ApiError?
@@ -22,7 +37,7 @@ sealed class AppException(
     open val isReportable: Boolean
         get() = false
 
-    fun isUnauthorized() = this is Remote.Unauthorized
+    fun isUnauthorized(): Boolean = this is Remote.Unauthorized
 
     // -------------------------------------------------------------------------
     // NETWORK
@@ -34,19 +49,22 @@ sealed class AppException(
         cause: Throwable? = null,
     ) : AppException(message, cause) {
 
-        class NoConnection(cause: Throwable? = null) :
-            Network("No internet connection.", cause)
+        class NoConnection(
+            cause: Throwable? = null,
+        ) : Network("no_connection", cause)
 
-        class Timeout(cause: Throwable? = null) :
-            Network("The request timed out.", cause)
+        class Timeout(
+            cause: Throwable? = null,
+        ) : Network("request_timeout", cause)
 
         class RequestFailed(
             val retryable: Boolean = true,
             cause: Throwable? = null,
-        ) : Network("The network request failed.", cause)
+        ) : Network("network_request_failed", cause)
 
-        class UntrustedConnection(cause: Throwable? = null) :
-            Network("The connection is not trusted.", cause) {
+        class UntrustedConnection(
+            cause: Throwable? = null,
+        ) : Network("untrusted_connection", cause) {
 
             override val isReportable: Boolean
                 get() = true
@@ -62,53 +80,83 @@ sealed class AppException(
         val statusCode: Int?,
         final override val apiError: ApiError = ApiError.EMPTY,
         cause: Throwable? = null,
-        detail: String? = null,
     ) : AppException(
-        detail ?: apiError.firstMessage() ?: "HTTP ${statusCode ?: "?"}",
-        cause,
+        message = ExceptionReason.REMOTE_FAILURE,
+        cause = cause,
     ) {
 
         class Unauthorized(
             apiError: ApiError = ApiError.EMPTY,
             cause: Throwable? = null,
-        ) : Remote(401, apiError, cause)
+        ) : Remote(
+            statusCode = 401,
+            apiError = apiError,
+            cause = cause,
+        )
 
         class SessionExpired(
             cause: Throwable? = null,
-        ) : Remote(401, ApiError.EMPTY, cause)
+        ) : Remote(
+            statusCode = 401,
+            cause = cause,
+        )
 
         class Blocked(
             apiError: ApiError = ApiError.EMPTY,
             statusCode: Int = 403,
             cause: Throwable? = null,
-        ) : Remote(statusCode, apiError, cause)
+        ) : Remote(
+            statusCode = statusCode,
+            apiError = apiError,
+            cause = cause,
+        )
 
         class Forbidden(
             apiError: ApiError = ApiError.EMPTY,
             cause: Throwable? = null,
-        ) : Remote(403, apiError, cause)
+        ) : Remote(
+            statusCode = 403,
+            apiError = apiError,
+            cause = cause,
+        )
 
         class NotFound(
             apiError: ApiError = ApiError.EMPTY,
             cause: Throwable? = null,
-        ) : Remote(404, apiError, cause)
+        ) : Remote(
+            statusCode = 404,
+            apiError = apiError,
+            cause = cause,
+        )
 
         class Conflict(
             apiError: ApiError = ApiError.EMPTY,
             cause: Throwable? = null,
-        ) : Remote(409, apiError, cause)
+        ) : Remote(
+            statusCode = 409,
+            apiError = apiError,
+            cause = cause,
+        )
 
         class RateLimited(
             val retryAfterSeconds: Int? = null,
             apiError: ApiError = ApiError.EMPTY,
             cause: Throwable? = null,
-        ) : Remote(429, apiError, cause)
+        ) : Remote(
+            statusCode = 429,
+            apiError = apiError,
+            cause = cause,
+        )
 
         class ValidationFailure(
             apiError: ApiError,
             statusCode: Int = 400,
             cause: Throwable? = null,
-        ) : Remote(statusCode, apiError, cause) {
+        ) : Remote(
+            statusCode = statusCode,
+            apiError = apiError,
+            cause = cause,
+        ) {
 
             val errors: Map<String, String>
                 get() = apiError.firstPerField()
@@ -118,13 +166,21 @@ sealed class AppException(
             apiError: ApiError,
             statusCode: Int? = null,
             cause: Throwable? = null,
-        ) : Remote(statusCode, apiError, cause)
+        ) : Remote(
+            statusCode = statusCode,
+            apiError = apiError,
+            cause = cause,
+        )
 
         class ServerFailure(
             apiError: ApiError = ApiError.EMPTY,
             statusCode: Int = 500,
             cause: Throwable? = null,
-        ) : Remote(statusCode, apiError, cause) {
+        ) : Remote(
+            statusCode = statusCode,
+            apiError = apiError,
+            cause = cause,
+        ) {
 
             override val isReportable: Boolean
                 get() = true
@@ -134,21 +190,23 @@ sealed class AppException(
             statusCode: Int,
             apiError: ApiError = ApiError.EMPTY,
             cause: Throwable? = null,
-        ) : Remote(statusCode, apiError, cause) {
+        ) : Remote(
+            statusCode = statusCode,
+            apiError = apiError,
+            cause = cause,
+        ) {
 
             override val isReportable: Boolean
                 get() = true
         }
 
         class InvalidResponse(
-            val reason: String,
+            val reason: String = ExceptionReason.INVALID_RESPONSE,
             statusCode: Int? = null,
             cause: Throwable? = null,
         ) : Remote(
             statusCode = statusCode,
-            apiError = ApiError.EMPTY,
             cause = cause,
-            detail = reason,
         ) {
 
             override val isReportable: Boolean
@@ -168,10 +226,10 @@ sealed class AppException(
 
         class InputValidation(
             val requestClass: KClass<*>,
-            val reason: String,
+            val reason: String = ExceptionReason.VALIDATION_FAILED,
             val fields: Map<String, FieldValidation> = emptyMap(),
         ) : Business(
-            "Input validation failed in ${requestClass.simpleName}: $reason"
+            message = reason,
         )
     }
 
@@ -188,7 +246,10 @@ sealed class AppException(
         class Database(
             val operation: String,
             cause: Throwable? = null,
-        ) : Storage("Database operation failed: $operation", cause) {
+        ) : Storage(
+            message = "database_operation_failed: $operation",
+            cause = cause,
+        ) {
 
             override val isReportable: Boolean
                 get() = true
@@ -197,7 +258,10 @@ sealed class AppException(
         class Preferences(
             val operation: String,
             cause: Throwable? = null,
-        ) : Storage("Preferences operation failed: $operation", cause) {
+        ) : Storage(
+            message = "preferences_operation_failed: $operation",
+            cause = cause,
+        ) {
 
             override val isReportable: Boolean
                 get() = true
@@ -215,7 +279,10 @@ sealed class AppException(
         class FileIO(
             val operation: String,
             cause: Throwable? = null,
-        ) : Storage("File operation failed: $operation", cause) {
+        ) : Storage(
+            message = "file_operation_failed: $operation",
+            cause = cause,
+        ) {
 
             override val isReportable: Boolean
                 get() = true
@@ -227,12 +294,64 @@ sealed class AppException(
          */
         class DataNotFound(
             val source: String,
-        ) : Storage("Required data was not found: $source")
+        ) : Storage(
+            message = "required_data_not_found: $source",
+        )
 
         class DataCorruption(
             val source: String,
             cause: Throwable? = null,
-        ) : Storage("Invalid local data: $source", cause) {
+        ) : Storage(
+            message = "data_corruption: $source",
+            cause = cause,
+        ) {
+
+            override val isReportable: Boolean
+                get() = true
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // SECURITY
+    // Cryptographic operations and secure key management.
+    // -------------------------------------------------------------------------
+
+    sealed class Security(
+        message: String?,
+        cause: Throwable? = null,
+    ) : AppException(message, cause) {
+
+        class EncryptionFailed(
+            cause: Throwable? = null,
+        ) : Security("encryption_failed", cause) {
+
+            override val isReportable: Boolean
+                get() = true
+        }
+
+        class DecryptionFailed(
+            cause: Throwable? = null,
+        ) : Security("decryption_failed", cause)
+
+        class KeyUnavailable(
+            cause: Throwable? = null,
+        ) : Security("encryption_key_unavailable", cause) {
+
+            override val isReportable: Boolean
+                get() = true
+        }
+
+        class KeyInvalidated(
+            cause: Throwable? = null,
+        ) : Security("encryption_key_invalidated", cause) {
+
+            override val isReportable: Boolean
+                get() = true
+        }
+
+        class KeyGenerationFailed(
+            cause: Throwable? = null,
+        ) : Security("encryption_key_generation_failed", cause) {
 
             override val isReportable: Boolean
                 get() = true
@@ -253,7 +372,7 @@ sealed class AppException(
             val requestClass: KClass<*>,
             val reason: String,
         ) : Programming(
-            "Invalid request contract in ${requestClass.simpleName}: $reason"
+            message = ExceptionReason.INVALID_REQUEST_CONTRACT,
         ) {
 
             override val isReportable: Boolean
@@ -274,20 +393,20 @@ sealed class AppException(
         class PermissionDenied(
             val permission: String,
             val permanentlyDenied: Boolean = false,
-        ) : Device("Permission denied: $permission")
+        ) : Device("permission_denied")
 
         class FeatureUnavailable(
             val feature: String,
-        ) : Device("Feature unavailable: $feature")
+        ) : Device("feature_unavailable")
 
         class FeatureDisabled(
             val feature: String,
-        ) : Device("Feature disabled: $feature")
+        ) : Device("feature_disabled")
 
         class SensorFailure(
             val sensor: String,
             cause: Throwable? = null,
-        ) : Device("Sensor failure: $sensor", cause) {
+        ) : Device("sensor_failure", cause) {
 
             override val isReportable: Boolean
                 get() = true
@@ -309,13 +428,28 @@ sealed class AppException(
     }
 }
 
+// -----------------------------------------------------------------------------
+// FIELD VALIDATION
+// -----------------------------------------------------------------------------
+
 enum class FieldError {
     Required,
     Invalid,
+
+    InvalidEmail,
+    InvalidPhone,
+    InvalidName,
+    InvalidUsername,
+    InvalidOtp,
+
     TooShort,
     TooLong,
     Weak,
     Mismatch,
+
+    MissingLetter,
+    MissingNumber,
+    MissingSpecialCharacter,
 }
 
 data class FieldIssue(

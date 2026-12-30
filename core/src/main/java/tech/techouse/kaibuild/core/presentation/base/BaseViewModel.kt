@@ -19,7 +19,6 @@ import tech.techouse.kaibuild.core.domain.model.error.AppException
 import tech.techouse.kaibuild.core.domain.repo.local.IPreferenceRepository
 import tech.techouse.kaibuild.core.presentation.error.ErrorKind
 import tech.techouse.kaibuild.core.presentation.error.ErrorMessageUiPresenter
-import tech.techouse.kaibuild.core.presentation.error.asString
 import kotlin.text.toIntOrNull
 import kotlin.text.toLongOrNull
 

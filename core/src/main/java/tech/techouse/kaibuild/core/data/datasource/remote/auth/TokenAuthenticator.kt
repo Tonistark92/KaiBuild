@@ -21,7 +21,7 @@ import tech.techouse.kaibuild.core.domain.repo.remote.TokenRefreshRepository
 
 
 class TokenAuthenticator(
-    private val tokenStore: TokenStore,
+    private val sessionTokenStore: SessionTokenStore,
     private val refreshRepository: TokenRefreshRepository,
     private val sessionEvents: SessionEvents,
 ) : Authenticator {
@@ -43,7 +43,7 @@ class TokenAuthenticator(
             ?: return null
 
         synchronized(this) {
-            val currentToken = tokenStore.accessToken
+            val currentToken = sessionTokenStore.accessToken
 
             // Another concurrent request may already have refreshed it.
             if (!currentToken.isNullOrBlank() &&
@@ -54,7 +54,7 @@ class TokenAuthenticator(
                     .build()
             }
 
-            if (tokenStore.refreshToken.isNullOrBlank()) {
+            if (sessionTokenStore.refreshToken.isNullOrBlank()) {
                 expireSession()
                 return null
             }
@@ -62,7 +62,7 @@ class TokenAuthenticator(
             return when (val result = refreshRepository.refresh()) {
 
             is TokenRefreshResult.Success -> {
-            tokenStore.save(
+            sessionTokenStore.save(
                 access = result.accessToken,
                 refresh = null,
             )
@@ -95,7 +95,7 @@ class TokenAuthenticator(
     }
 
     private fun expireSession() {
-        tokenStore.clear()
+        sessionTokenStore.clear()
         sessionEvents.notifyExpired()
     }
 

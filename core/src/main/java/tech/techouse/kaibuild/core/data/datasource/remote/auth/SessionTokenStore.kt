@@ -14,7 +14,7 @@ import tech.techouse.kaibuild.core.domain.repo.local.IPreferenceRepository
  * never through IPreferenceRepository directly,
  * otherwise the in-memory copy can become stale.
  */
-interface TokenStore {
+interface SessionTokenStore {
 
     val accessToken: String?
 
@@ -35,9 +35,9 @@ interface TokenStore {
     fun clear()
 }
 
-class DefaultTokenStore(
+class DefaultSessionTokenStore(
     private val prefs: IPreferenceRepository,
-) : TokenStore {
+) : SessionTokenStore {
 
     @Volatile
     private var _access: String? = null
@@ -66,12 +66,6 @@ class DefaultTokenStore(
 
     @Synchronized
     override fun save(access: String, refresh: String?) {
-        _access = access
-
-        if (refresh != null) {
-            _refresh = refresh
-        }
-
         runBlocking {
             prefs.setToken(access)
 
@@ -79,8 +73,13 @@ class DefaultTokenStore(
                 prefs.setRefreshToken(it)
             }
         }
-    }
 
+        _access = access
+
+        if (refresh != null) {
+            _refresh = refresh
+        }
+    }
     @Synchronized
     override fun saveRefreshToken(refresh: String) {
         require(refresh.isNotBlank()) {

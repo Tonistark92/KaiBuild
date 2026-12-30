@@ -91,6 +91,7 @@
 
     <string name="auth_otp_invalid_code">رمز التحقق غير صحيح. يُرجى المحاولة مرة أخرى.</string>
 
+
     <string name="auth_otp_verification_rejected">تعذّر التحقق من رمز التحقق. يُرجى طلب رمز جديد.</string>
 
     <string name="auth_email_required">البريد الإلكتروني مطلوب.</string>
@@ -98,4 +99,6 @@
     <string name="auth_password_required">كلمة المرور مطلوبة.</string>
 
     <string name="auth_otp_resend_rejected">تعذر إعادة إرسال رمز التحقق. يرجى المحاولة مرة أخرى.</string>
+
+    <string name="error_check_input_general">يرجى مراجعة البيانات المدخلة وتصحيح الحقول المحددة.</string>
 </resources>

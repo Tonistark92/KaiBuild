@@ -7,6 +7,7 @@ import tech.techouse.kaibuild.core.domain.model.error.FieldValidation
 import tech.techouse.kaibuild.core.presentation.error.ErrorKind
 import tech.techouse.kaibuild.core.presentation.error.ErrorMessageUiPresenter
 import tech.techouse.kaibuild.core.presentation.error.fromExceptionToMessage
+import tech.techouse.kaibuild.core.presentation.error.toUiText
 
 fun AppException.fromExceptionToLoginMessage(): ErrorMessageUiPresenter? =
     when (this) {
@@ -25,16 +26,28 @@ fun AppException.fromExceptionToLoginMessage(): ErrorMessageUiPresenter? =
 private fun Map<String, FieldValidation>.toLoginValidationUi():
         ErrorMessageUiPresenter {
 
-    val invalidFields = filterValues { !it.isValid }
-        .mapKeys { (key, _) -> key.normalizeAuthFieldKey() }
-        .mapValues { (_, validation) ->
-            validation.issues
-                .distinct()
-                .map(UiText::Dynamic)
-        }
+    val invalidFields: Map<String, List<UiText>> =
+        filterValues { !it.isValid }
+            .mapKeys { [key, _] ->
+                key.normalizeAuthFieldKey()
+            }
+            .mapValues { [_, validation] ->
+                validation.issues
+                    .distinct()
+                    .map { issue -> issue.toUiText() }
+            }
+            .filterValues { it.isNotEmpty() }
+
+    if (invalidFields.isEmpty()) {
+        return ErrorMessageUiPresenter.of(
+            kind = ErrorKind.Validation,
+            res = R.string.error_check_input_general,
+        )
+    }
 
     return ErrorMessageUiPresenter(
         kind = ErrorKind.Validation,
+        message = invalidFields.values.flatten().distinct(),
         fields = invalidFields,
     )
 }

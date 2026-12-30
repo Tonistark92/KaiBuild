@@ -5,11 +5,12 @@ import okhttp3.Cookie
 import okhttp3.Interceptor
 import okhttp3.Response
 import tech.techouse.kaibuild.core.BuildConfig
-import tech.techouse.kaibuild.core.data.datasource.remote.auth.TokenStore
+import tech.techouse.kaibuild.core.data.datasource.remote.auth.SessionTokenStore
 import tech.techouse.kaibuild.core.data.datasource.remote.request.NetworkHeaders
+import tech.techouse.kaibuild.core.domain.util.AppLogger
 
 class HeaderInterceptor(
-    private val tokenStore: TokenStore,
+    private val sessionTokenStore: SessionTokenStore,
 ) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
@@ -30,7 +31,7 @@ class HeaderInterceptor(
             removeHeader(NetworkHeaders.CAPTURE_REFRESH_COOKIE)
 
             // Attach Bearer token only to authenticated requests.
-            val accessToken = tokenStore.accessToken
+            val accessToken = sessionTokenStore.accessToken
 
             if (
                 !noAuth &&
@@ -45,7 +46,7 @@ class HeaderInterceptor(
 
             // Attach refresh cookie only to requests explicitly requesting it.
             if (useRefreshCookie) {
-                val refreshToken = tokenStore.refreshToken
+                val refreshToken = sessionTokenStore.refreshToken
 
                 if (!refreshToken.isNullOrBlank()) {
                     header(
@@ -64,7 +65,7 @@ class HeaderInterceptor(
             }
         }.build()
         if (BuildConfig.DEBUG && useRefreshCookie) {
-            Log.d("KaiBuild-Cookie", "Cookie attached: ${request.header(COOKIE) != null}")
+            AppLogger.d("Cookie attached: ${request.header(COOKIE) != null}")
         }
         val response = chain.proceed(request)
 
@@ -85,8 +86,9 @@ class HeaderInterceptor(
             ) ?: return@forEach
 
             if (cookie.name == REFRESH_COOKIE_NAME) {
-                Log.d("ISLAM", "Captured refresh cookie: ${cookie.value}")
-                tokenStore.saveRefreshToken(cookie.value)
+                AppLogger.d("Captured refresh cookie: ${cookie.value}")
+
+                sessionTokenStore.saveRefreshToken(cookie.value)
             }
         }
     }

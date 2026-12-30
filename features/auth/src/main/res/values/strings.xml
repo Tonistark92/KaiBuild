@@ -90,4 +90,5 @@
 
     <string name="auth_otp_resend_rejected">We couldn\'t resend your verification code. Please try again.</string>
 
+    <string name="error_check_input_general">Please check your input and correct the highlighted fields.</string>
 </resources>

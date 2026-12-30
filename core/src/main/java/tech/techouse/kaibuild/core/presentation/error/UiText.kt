@@ -26,20 +26,6 @@ sealed interface UiText {
     ) : UiText
 }
 
-fun UiText.asString(context: Context): String = when (this) {
-    is UiText.Dynamic -> value
-
-    is UiText.Res -> context.getString(
-        id,
-        *args.toTypedArray(),
-    )
-
-    is UiText.Plural -> context.resources.getQuantityString(
-        id,
-        quantity,
-        *args.toTypedArray(),
-    )
-}
 
 @Composable
 fun UiText.asString(): String = when (this) {
